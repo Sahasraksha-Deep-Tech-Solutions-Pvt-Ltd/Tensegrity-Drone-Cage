@@ -59,8 +59,6 @@ Protective cage research for UAVs has grown alongside the use of drones in confi
 - Rigid cages transmit full shock to the airframe and do not recover shape after large deformations-the core gap that a compliant tensegrity cage addresses.
 - Controller re-tuning is required after cage integration due to inertia changes (Augugliaro 2013).
 
-
-
 ## Imapct Mechanics:
 When the cage hits a pipe wall, kinetic energy must be absorbed by the cage structure rather than transmitted to the drone. The goal is to maximize the energy absorbed by the cage (through elastic or plastic deformation) and minimize the peak force reaching the drone body. This requires understanding elastic buckling in slender struts, viscoelastic damping in polymer tendons, and crashworthiness principles.
 
@@ -88,3 +86,61 @@ When the cage hits a pipe wall, kinetic energy must be absorbed by the cage stru
 - Quasi-static design is adequate: Dynamic amplification at typical pipeline inspection speeds is small; standard Euler buckling analysis with a modest safety factor is sufficient (Budiansky, Amaro).
 - Tendon damping matters: Polymer tendons (Dyneema/aramid) add viscoelastic energy dissipation, reducing the peak rebound force reaching the drone body.
 
+## Synthesis: Tensegrity Cage Design for Oil Pipeline Inspection Drones
+
+### Operational Constraints
+
+| Constraint | Implication for Design |
+|---|---|
+| Pipeline Inner Dia: 48 inches | Cage outer diameter = ~85% of pipe ID; strut length scales accordingly |
+| No GPS | LiDAR/camera must be shock-isolated; sensor FOV must not be obstructed by cage members |
+| Repeated collisions at 2-5 m/s | Struts must buckle elastically and recover; no brittle fracture |
+| Explosive atmosphere (ATEX Zone 1) | No sparking materials; outer cage surface must be non-conductive (no bare CFRP) |
+| Propeller clearance | Cage inner diameter must exceed propeller disc diameter plus safety margin |
+
+### Material Selection
+
+| Component | Material | Reason |
+|---|---|---|
+| Struts | Braided GFRP tube, 14 mm OD × 1.2 mm wall | Non-sparking, high failure strain (~2.5%), recoverable elastic buckling |
+| Tendons | Dyneema (UHMWPE) braid, 2 mm dia. | Non-sparking, high specific stiffness, viscoelastic damping |
+| End fittings | Copper-beryllium (CuBe) alloy | Standard non-sparking ATEX-rated material |
+| Inner suspension ring | 3D-printed PEEK | Dimensionally stable, ATEX-rated, mountable |
+| Sensor isolators | Polymer-sheathed wire rope isolators | Non-sparking, dual-frequency attenuation |
+
+CFRP is excluded from the outer cage because it is electrically conductive and can produce incendive sparks on contact with the metallic pipe wall.
+
+### Structural Geometry
+A 6-strut icosahedral tensegrity (Class 1) is selected:
+- Omnidirectional protection: Three approximately orthogonal strut pairs provide near-uniform stiffness in all directions-essential when the drone can contact the pipe from any angle.
+- Pipeline-compatible form factor: The approximately spherical envelope fits naturally inside a cylindrical pipe. Cage OD is set to 85% of pipe ID, giving 5-7 cm wall standoff.
+- Literature-validated: The GimBall (Briod 2013) demonstrated icosahedral cage viability in tunnel environments with only ~15-20% drag penalty. Stiffness and form-finding for this topology are fully characterized (Motro, Pellegrino, Skelton).
+- Scalable: Strut length L ≈ 0.52 × D_pipe (from icosahedral geometry). For a 610 mm (24") pipe: L ≈ 317 mm.
+
+Pre-stress is set using Pellegrino's stiffness condition: cable tension T₀ is chosen so the minimum geometric stiffness eigenvalue exceeds the maximum aerodynamic load during flight, preventing the cage from entering a mechanism (floppy) mode.
+
+### Payload Isolation
+Shock isolation uses three stages:
+* Stage 1 - Tensegrity elasticity: GFRP struts absorb 60-75% of collision energy through elastic buckling. Dyneema tendons maintain structural integrity and restore shape. Peak force transmitted inward is reduced to ~20-30% of contact force.
+* Stage 2 - Inner suspension mount: The drone body mounts to the PEEK inner ring via four silicone-elastomer isolators (target natural frequency 15-25 Hz, ~15-20% damping ratio). This attenuates transmitted shock acceleration by 3-5× at typical collision impulse durations of 5-20 ms.
+* Stage 3 - Sensor soft mount: LiDAR and cameras mount on polymer-sheathed wire rope isolators that attenuate both propeller-frequency vibration (80-200 Hz) and residual collision shock. Target: peak acceleration at sensors below 5g for wall contacts up to 3 m/s.
+
+### Design Parameter Summary
+| Parameter | Value |
+|---|---|
+| Topology | 6-strut icosahedral tensegrity |
+| Cage OD / pipeline ID ratio | 0.85 |
+| Strut length (24" pipe) | ~317 mm |
+| Strut material | Braided GFRP, 14 mm OD × 1.2 mm wall |
+| Tendon material | Dyneema 2 mm braid |
+| Tendon pre-stress | 18-22% of break load |
+| End fittings | CuBe alloy |
+| Inner mount isolation frequency | 15-25 Hz |
+| Max sensor acceleration (3 m/s impact) | < 5g |
+| Design collision velocity | 3 m/s nominal / 5 m/s survival |
+
+### Open Research Questions
+1. Fatigue life of GFRP struts under repeated sub-buckling loads - the existing literature covers single-event crushing; long-duration inspection campaigns may involve thousands of wall contacts.
+2. Cage aerodynamics in confined pipe flow - the GimBall drag estimate was measured in open air; pipe-wall proximity effects need CFD validation.
+3. ATEX spark testing - GFRP and Dyneema are inherently non-sparking, but the full cage assembly must pass IEC 60079-0 friction and impact spark tests before operational deployment.
+4. Nonlinear FEA validation - Pellegrino's linear stiffness model is valid for small deformations; large-deformation collision scenarios require a nonlinear FEA model to validate strut buckling and energy absorption predictions.
