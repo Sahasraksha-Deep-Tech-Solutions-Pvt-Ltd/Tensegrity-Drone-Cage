@@ -126,11 +126,14 @@ Shock isolation uses three stages:
 * Stage 3 - Sensor soft mount: LiDAR and cameras mount on polymer-sheathed wire rope isolators that attenuate both propeller-frequency vibration (80-200 Hz) and residual collision shock. Target: peak acceleration at sensors below 5g for wall contacts up to 3 m/s.
 
 ### Design Parameter Summary
+
+These are just made up numbers. The actua values are to be calculated in the next sprint.
+
 | Parameter | Value |
 |---|---|
 | Topology | 6-strut icosahedral tensegrity |
 | Cage OD / pipeline ID ratio | 0.85 |
-| Strut length (24" pipe) | ~317 mm |
+| Strut length (48" pipe) | ~640 mm |
 | Strut material | Braided GFRP, 14 mm OD × 1.2 mm wall |
 | Tendon material | Dyneema 2 mm braid |
 | Tendon pre-stress | 18-22% of break load |
@@ -138,9 +141,3 @@ Shock isolation uses three stages:
 | Inner mount isolation frequency | 15-25 Hz |
 | Max sensor acceleration (3 m/s impact) | < 5g |
 | Design collision velocity | 3 m/s nominal / 5 m/s survival |
-
-### Open Research Questions
-1. Fatigue life of GFRP struts under repeated sub-buckling loads - the existing literature covers single-event crushing; long-duration inspection campaigns may involve thousands of wall contacts.
-2. Cage aerodynamics in confined pipe flow - the GimBall drag estimate was measured in open air; pipe-wall proximity effects need CFD validation.
-3. ATEX spark testing - GFRP and Dyneema are inherently non-sparking, but the full cage assembly must pass IEC 60079-0 friction and impact spark tests before operational deployment.
-4. Nonlinear FEA validation - Pellegrino's linear stiffness model is valid for small deformations; large-deformation collision scenarios require a nonlinear FEA model to validate strut buckling and energy absorption predictions.
