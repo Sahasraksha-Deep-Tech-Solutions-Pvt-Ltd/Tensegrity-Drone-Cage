@@ -1,17 +1,17 @@
 # Tensegrity Cage Design for Pipeline Inspection Quadcopter
 ---
 # SECTION 1: MISSION REQUIREMENTS DEFINITION
----
 ## 1.1 Why a Tensegrity Cage for an Inspection Drone
-A standard quadcopter operating inside a pipeline is operating in one of the most hostile environments possible for a flying vehicle. The pipe interior is a confined cylindrical space. The drone must fly close to walls to capture useful imagery. At 4 feet (approximately 1219 mm) internal diameter, and with your drone spanning 450 mm diagonally, you have roughly 385 mm of clearance on each side if the drone is perfectly centered. In practice, it never is. Turbulence from the rotor wash reflecting off curved walls, sensor latency, GPS denial (GPS does not work underground or inside metal pipes), and limited pilot situational awareness all conspire to cause contact with walls.
+The pipe interior is a confined cylindrical space. Turbulence from the rotor wash reflecting off curved walls, sensor latency, GPS denial (GPS does not work underground or inside metal pipes), and limited pilot situational awareness all are sources to possible collisions with the walls.
 
 When contact happens, the rotor blades are the most vulnerable component on the drone. A single blade strike against a pipe wall at even 1 m/s shatters the blade, unbalances the rotor, causes a violent yaw moment, and crashes the drone. Without protection, one contact event ends the mission and likely destroys the drone.
 
-A rigid cage solves the blade protection problem but introduces its own problems. A rigid cage of sufficient strength to survive repeated impacts is heavy. It also transmits impact forces directly into the drone body as a sharp impulse, which can damage electronics, dislodge battery connectors, crack the main frame, or destabilize the flight controller. Rigid cages also tend to trap the drone against a wall after contact, because the cage edge catches rather than bouncing.
+A rigid cage of sufficient strength to survive repeated impacts is heavy. It also transmits impact forces directly into the drone body as a sharp impulse, which can damage electronics, dislodge battery connectors, crack the main frame, or destabilize the flight controller.
 
-A tensegrity cage solves these problems through a fundamentally different structural philosophy. Instead of rigidly resisting impact force, a tensegrity structure elastically deforms, absorbs energy through elastic strain energy stored in cables and rods, and then recovers its original geometry. The impact is softened. The drone sees a lower peak force. The structure self-restores without permanent deformation. And because tensegrity structures are inherently lightweight due to their efficient load path topology, you can protect the drone without violating your 300 g mass budget.
+Instead of rigidly resisting impact force, a tensegrity structure elastically deforms, absorbs energy through elastic strain energy stored in cables and rods, and then recovers its original geometry. The impact is softened. The drone sees a lower peak force. The structure self-restores without permanent deformation. And because tensegrity structures are inherently lightweight due to their efficient load path topology, the mass addition needed remains low.
 
-Additionally, tensegrity cages have large open areas between members. This preserves rotor downwash efficiency, allows cameras and sensors unobstructed lines of sight, and reduces aerodynamic drag compared to a solid or mesh cage.
+Tensegrity cages have large open areas between members. This preserves rotor downwash efficiency, allows cameras and sensors unobstructed lines of sight, and reduces aerodynamic drag compared to a solid or mesh cage.
+
 ---
 ## 1.2 Typical Operational Environment
 Your environment is the interior of a 4-foot diameter pipeline. You must think about this environment in engineering terms.
@@ -329,8 +329,6 @@ Counterintuitively, a softer cage is better for impact performance (lower peak f
 
 ## 3.4 Comparison with Rigid Cages
 
-Rigid cages are structurally simpler and well-studied. They have predictable behavior. But for your application, rigid cages have three key disadvantages.
-
 First, mass. A rigid cage that can survive repeated impacts at 4 m/s will be significantly heavier than 300 g, because it must have sufficient section modulus to resist bending without yielding. A tensegrity cage can absorb the same energy elastically with less material mass.
 
 Second, transmitted force. A rigid cage transmits the impact force to the drone body as a near-instantaneous impulse. The impact duration is very short (milliseconds), meaning the average force during impact is high. Your drone body must withstand this impulse. A tensegrity cage extends the impact duration (because it deforms elastically before rebounding), which reduces peak force even at the same impact energy. This is the physics of crumple zones applied to drone cages.
@@ -410,7 +408,7 @@ The list of measurements needed and their significance are as follows:
 
 ## 4.8 Drone Body Structural Stiffness
 
-**Need:** The cage transmits a force to the drone body at the attachment points. You need to know how much force the drone body can withstand without structural damage, because this sets the maximum allowable transmitted force from the cage, which then drives the cage energy absorption design.
+**Need:** The cage transmits a force to the drone body at the attachment points. We need to know how much force the drone body can withstand without structural damage, because this sets the maximum allowable transmitted force from the cage, which then drives the cage energy absorption design.
 
 **How to estimate it:** Apply a known force (using a calibrated push gauge or hanging weights) to the drone frame at the cage attachment points and measure deflection. Calculate the effective stiffness k = F/δ. Test until you reach the manufacturer's claimed maximum load or until you observe yielding.
 
