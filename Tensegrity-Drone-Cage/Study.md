@@ -1810,15 +1810,10 @@ Strut vs. buckling: (695.8 / 556.5) × (P_cr_actual / P_strut_design) = structur
 Strut vs. stress: 200 / 16.2 = 12.3 (extremely conservative; stress does not govern)
 Cable vs. rupture: 4100 / 945 = 4.34 (exceeds required SF = 3.5)
 Energy absorption: Need to verify from FEA
-
 ---
-
 # SECTION 13: SIMULATION PREPARATION
-
 ---
-
 ## 13.1 What to Validate with FEA
-
 Finite element analysis validates the assumptions made in your hand calculations. For a tensegrity cage, the key FEA validations are:
 
 **Validation 1: Eigenvalue buckling analysis**
@@ -1841,11 +1836,8 @@ Expected outcome: First three natural frequencies plotted against rotor harmonic
 Objective: Confirm the cage can absorb E_absorbed = 12.24 J (from Section 12.3) elastically.
 Method: Apply displacement to the impact node corresponding to δ_max and integrate the force-displacement curve; area under the curve equals the strain energy stored.
 Expected outcome: Strain energy at δ_max ≥ E_absorbed without any member failure.
-
 ---
-
 ## 13.2 Multibody Dynamics Simulation
-
 Multibody dynamics (MBD) simulation treats the drone as a rigid body and the cage as a flexible structure connected to it.
 
 Key parameters:
@@ -1863,11 +1855,8 @@ The MBD simulation predicts:
 This is more accurate than the SDOF model used in hand calculations because it captures the spatial distribution of forces and the rotational dynamics of the drone during impact.
 
 Software tools: MSC Adams, Simpack, or even a custom Python simulation using a rigid-body dynamics library with a spring-damper contact model.
-
 ---
-
 ## 13.3 Explicit Impact Simulation
-
 Explicit time integration (as opposed to implicit) is used for very short, high-rate events like impact. Implicit FEA assumes quasi-static behavior; explicit FEA integrates the equations of motion forward in small time steps.
 
 For your cage impact:
@@ -1887,11 +1876,8 @@ What to look for:
 - Maximum cage deformation vs. clearance requirement (must be ≤ available clearance)
 - Member stress peaks vs. allowable (must include SF)
 - Cable tension vs. zero (flag any slack cable events)
-
 ---
-
 ## 13.4 Parameters to Validate Against Physical Testing
-
 Before final design sign-off, conduct physical testing:
 
 **Drop test (Section 6.2 scenario):** Drop the caged drone from a defined height onto a steel curved surface (a section of 4-foot diameter steel pipe). Measure cage deformation (high-speed camera) and transmitted acceleration (IMU in the drone). Compare with simulation predictions.
@@ -1899,15 +1885,10 @@ Before final design sign-off, conduct physical testing:
 **Wall impact test:** Propel the drone toward a wall at a defined speed using a controlled launch rig. Measure impact force with a load cell in the wall and transmitted acceleration with the drone IMU.
 
 **Fatigue test:** Subject the cage to 20,000 impact cycles at 50 percent of the design impact energy (representing grazing contacts). Inspect for cable fraying, connector loosening, or strut damage.
-
 ---
-
 # SECTION 14: ENGINEERING WORKFLOW
-
 ---
-
 ## 14.1 Complete Design Workflow
-
 The complete design workflow from mission requirements to manufactured cage is as follows.
 
 **Phase 1: Requirements (Section 1)**
@@ -1945,11 +1926,8 @@ Conduct drop tests, wall impact tests, and fatigue tests. Compare with simulatio
 
 **Phase 12: Mission Qualification**
 Conduct full-mission simulation testing in a representative pipe section. Verify that the drone can complete a realistic inspection mission without cage failure.
-
 ---
-
 ## 14.2 Calculation Sequence
-
 When you sit down to do the math, do it in this order:
 
 1. Total system mass m (including cage estimate)
@@ -1967,11 +1945,8 @@ When you sit down to do the math, do it in this order:
 13. Total mass check
 14. Natural frequency check (compare with rotor harmonics)
 15. Safety factor review for each failure mode
-
 ---
-
 ## 14.3 Decision Tree
-
 At each stage, if you cannot meet a requirement, here is the decision tree:
 
 **Cannot meet mass budget:**
@@ -2004,11 +1979,8 @@ At each stage, if you cannot meet a requirement, here is the decision tree:
 → Increase strut diameter (increase I)
 → Reduce strut length (split into shorter struts with intermediate nodes)
 → Increase number of struts to reduce load per strut
-
 ---
-
 ## 14.4 Common Mistakes
-
 **Mistake 1: Designing for static loads only.**
 Impact is a dynamic event. Static analysis at the impact force does not capture dynamic amplification, contact duration effects, or energy distribution. Always validate with dynamic analysis.
 
@@ -2032,22 +2004,18 @@ A flat wall and a cylindrical wall produce different contact geometries, differe
 
 **Mistake 8: Overlooking fatigue at cable terminations.**
 Most cable failures in service occur at the terminations where bending is combined with tension. Ensure minimum bend radius is respected, use proper swaged terminations, and derate for fatigue.
-
 ---
-
 ## 14.5 Validation Strategy
-
 Your validation strategy has three levels:
 
-**Level 1: Hand calculation verification**
-After each calculation, do a sanity check. Does the answer have the right units? Is the magnitude physically reasonable? Check energy balances (energy in = energy out + energy absorbed). Check equilibrium (sum of forces at every node = 0). If something does not make sense physically, find the error before proceeding.
+Level 1: Hand calculation verification
+After each calculation, check the units of the results. 
+Check if the magnitude is physically reasonable. 
+Check energy balances (energy in = energy out + energy absorbed). 
+Check equilibrium (sum of forces at every node = 0). 
 
 **Level 2: Simulation validation against hand calculations**
 Build your FEA model and run it under the same loading as your hand calculations. The results should agree within 10 to 20 percent for simple load cases. If they differ by more, find the source: is it model setup, boundary conditions, material properties, or a genuine error in one of the two approaches?
 
 **Level 3: Physical test validation against simulation**
 Conduct the tests described in Section 13.4. Compare test data with simulation predictions. Acceptable agreement is within 20 to 30 percent for peak forces (due to variability in test conditions and material properties). If the test fails at a lower load than predicted, investigate the failure mode, update your model, and revise the design.
-
-After completing all three levels of validation, you have an engineering-quality justified design that you can present with confidence.
-
----
