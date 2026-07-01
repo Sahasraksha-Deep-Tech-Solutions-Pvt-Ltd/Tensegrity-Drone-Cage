@@ -662,26 +662,17 @@ This calculation immediately tells you that the clearance margin choice is not a
 ---
 
 # SECTION 6: LOAD CASES
-
----
-
 ## 6.1 Engineering Load Cases vs. Physical Events
-
-A load case is a formal engineering construct. It translates a physical event (the drone hits a wall) into a specific set of applied forces and boundary conditions that you use to check your structural design. Each load case has a defined load magnitude, direction, distribution, and whether it is static or dynamic.
-
-The reason you formalize load cases is reproducibility and exhaustiveness. You want to ensure that no realistic loading scenario is overlooked, and you want to be able to systematically check your design against each case.
-
 Load cases are typically multiplied by a load factor before comparison with structural capacity. The load factor accounts for uncertainty in load estimation. For aerospace applications, load factors typically range from 1.25 to 1.5 for well-characterized loads and up to 3.0 for poorly characterized dynamic loads.
-
 ---
-
 ## 6.2 Load Case 1: Vertical Drop
-
 The drone loses thrust and falls freely, then hits the pipe floor.
 
 The impact velocity from a free fall of height h is:
 
-v_impact = √(2 × g × h)
+$$
+v_{\text{impact}} = \sqrt{2gh}
+$$
 
 where g = 9.81 m/s².
 
@@ -939,7 +930,6 @@ This gives the minimum required prestress. The maximum prestress is bounded by t
 You select a prestress level between these bounds, typically at 1.5 to 2 times the minimum required prestress to provide a margin against unexpected loads.
 ---
 # SECTION 8: DESIGN MATHEMATICS
----
 ## 8.1 Member Sizing Approach
 Member sizing follows this sequence:
 1. Determine the design force in each member from the load case analysis (Section 7).
@@ -1123,16 +1113,16 @@ Justification: You must be able to absorb twice the calculated design impact ene
 
 **Transmitted force to drone body: SF = 1.5**
 Justification: The drone body failure force is well-characterized (you measure it), and the consequence of failure is loss of mission rather than injury, so a lower factor is acceptable here.
-
 ---
-
 # SECTION 9: MATERIAL SELECTION
-
----
-
 ## 9.1 Material Selection Framework
+The material selection is to be doen for two completely different parts of the cage:
+- The struts
+- The strings
 
-You are selecting materials for two components: the compression struts and the tension cables. These have opposite requirements. Struts must resist compression and buckling; high modulus and compressive strength are primary. Cables must resist tension; high tensile strength and low mass are primary.
+These have opposite requirements. 
+Struts must resist compression and buckling; high modulus and compressive strength are primary. 
+Cables must resist tension; high tensile strength and low mass are primary.
 
 The key design variables for material comparison in a mass-constrained structure are specific strength and specific stiffness:
 
@@ -1306,10 +1296,7 @@ The prestress level t₀ (the cable tension in the self-stressed rest state) is 
 
 From Section 7.6, the minimum required prestress in any cable is:
 
-$$
-t_{0,\min} \ge \max_{\text{all load cases}}
-\left\{ -\Delta t_{\text{cable, impact}} \right\}
-$$
+$t_{0,\min} \ge \max_{\text{all load cases}} \left\{ -\Delta t_{\text{cable, impact}} \right\}$
 
 where Δt_cable,impact is the change in cable tension due to an impact load (which can be negative, meaning the cable tension decreases).
 
