@@ -1301,16 +1301,15 @@ Dyneema is the clear winner for tensile efficiency. PBO (Zylon) is marginally be
 ---
 
 # SECTION 10: TENSEGRITY-SPECIFIC ANALYSIS
-
----
-
 ## 10.1 Prestress Design
-
 The prestress level t₀ (the cable tension in the self-stressed rest state) is a design variable that controls the cage stiffness, stability, and impact response.
 
 From Section 7.6, the minimum required prestress in any cable is:
 
-t₀,min ≥ max over all load cases { -Δt_cable,impact }
+$$
+t_{0,\min} \ge \max_{\text{all load cases}}
+\left\{ -\Delta t_{\text{cable, impact}} \right\}
+$$
 
 where Δt_cable,impact is the change in cable tension due to an impact load (which can be negative, meaning the cable tension decreases).
 
@@ -1887,42 +1886,84 @@ Before final design sign-off, conduct physical testing:
 **Fatigue test:** Subject the cage to 20,000 impact cycles at 50 percent of the design impact energy (representing grazing contacts). Inspect for cable fraying, connector loosening, or strut damage.
 ---
 # SECTION 14: ENGINEERING WORKFLOW
----
 ## 14.1 Complete Design Workflow
 The complete design workflow from mission requirements to manufactured cage is as follows.
 
-**Phase 1: Requirements (Section 1)**
-Define mission environment in detail. Identify all collision scenarios. Set quantitative performance metrics. This phase produces the mission requirements document.
+**Phase 1: Requirements**
+- Define mission environment in detail. 
+- Identify all collision scenarios. 
+- Set quantitative performance metrics. 
 
-**Phase 2: Measurements (Section 4)**
-Measure all drone parameters. Weigh the drone, battery, and payload separately. Measure CG location. Measure motor-to-motor span and verify propeller diameter. Identify drone body damage threshold by testing or analysis. This phase produces a drone parameter data sheet.
+Based on the above produce the mission requirements document.
 
-**Phase 3: Impact Load Calculation (Sections 5 and 6)**
-Calculate kinetic energy for each scenario. Calculate impulse and peak force. Establish a load case table with load factors applied. This phase produces the design load envelope.
+**Phase 2: Measurements**
+- Measure all drone parameters. 
+- Weigh the drone, battery, and payload separately. 
+- Measure CG location. 
+- Measure motor-to-motor span and verify propeller diameter. 
+- Identify drone body damage threshold by testing or analysis. 
 
-**Phase 4: Cage Geometry Selection (Section 3)**
-Select topology. Compute cage inner diameter requirement (rotor tip-to-tip + propeller flex + deformation clearance). Select outer diameter. Choose number of struts and cables. This phase produces the cage topology and nominal geometry.
+This phase produces a drone parameter data sheet.
 
-**Phase 5: Structural Analysis (Sections 7 and 8)**
-Build the equilibrium matrix. Find the self-stress state. Apply each load case and find member forces. Size members for strength, buckling, and mass. Verify that all cable tensions remain positive under all load cases. Verify total mass is within budget. Iterate as needed. This phase produces member sizes and prestress level.
+**Phase 3: Impact Load Calculation**
+- Calculate kinetic energy for each collision scenario. 
+- Calculate impulse and peak force. 
+- Establish a load case table with load factors applied. 
 
-**Phase 6: Material Selection (Section 9)**
-Confirm material selection against the requirements. Source commercial materials. Verify availability and cost. This phase produces a materials list.
+This phase produces the design load envelope.
+
+**Phase 4: Cage Geometry Selection**
+- Select topology. 
+- Compute cage inner diameter requirement (rotor tip-to-tip + propeller flex + deformation clearance). 
+- Select outer diameter. 
+- Choose number of struts and cables. 
+
+This phase produces the cage topology and nominal geometry.
+
+**Phase 5: Structural Analysis**
+- Build the equilibrium matrix. 
+- Find the self-stress state. 
+- Apply each load case and find member forces. 
+- Size members for strength, buckling, and mass. 
+- Verify that all cable tensions remain positive under all load cases.
+- Verify total mass is within budget and iterate as needed. 
+
+This phase produces member sizes and prestress level.
+
+**Phase 6: Material Selection**
+- Confirm material selection against the requirements. 
+- Source commercial materials. 
+- Verify availability and cost. 
+
+This phase produces a materials list.
 
 **Phase 7: Connector Design**
-Design the node connectors that join strut ends to cables. Stress-analyze each connector. This is detailed design work typically done in CAD and verified by FEA.
+- Design the node connectors that join strut ends to cables.
+- Stress-analyze each connector.
 
-**Phase 8: FEA Validation (Section 13)**
-Build the full FEA model. Run eigenvalue buckling, static nonlinear, modal, and explicit impact analyses. Compare with hand calculations. Revise design if necessary. This phase validates the structural design.
+**Phase 8: FEA Validation**
+- Build the full FEA model. 
+- Run eigenvalue buckling, static nonlinear, modal, and explicit impact analyses. 
+- Compare with hand calculations. 
+- Revise design if necessary. 
+
+This phase validates the structural design.
 
 **Phase 9: Detailed CAD and Drawing**
-Model the final cage in CAD. Generate manufacturing drawings. Define tolerances (particularly for node geometry, which affects pretension). Define assembly procedure and pretension levels.
+- Model the final cage in CAD. 
+- Generate manufacturing drawings. 
+- Define tolerances (particularly for node geometry, which affects pretension). 
+- Define assembly procedure and pretension levels.
 
 **Phase 10: Prototype Fabrication**
-Fabricate the cage. Measure actual mass and compare with predicted. Assemble per the drawing procedure. Set pretension using calibrated torque wrenches or strain gauges on cables.
+- Fabricate the cage. 
+- Measure actual mass and compare with predicted. 
+- Assemble per the drawing procedure. 
+- Set pretension using calibrated torque wrenches or strain gauges on cables.
 
-**Phase 11: Physical Testing (Section 13.4)**
-Conduct drop tests, wall impact tests, and fatigue tests. Compare with simulation predictions. If results diverge significantly, revise the model and repeat.
+**Phase 11: Physical Testing**
+- Conduct drop tests, wall impact tests, and fatigue tests. 
+- Compare with simulation predictions and if results diverge significantly, revise the model and repeat.
 
 **Phase 12: Mission Qualification**
 Conduct full-mission simulation testing in a representative pipe section. Verify that the drone can complete a realistic inspection mission without cage failure.
@@ -2008,7 +2049,7 @@ Most cable failures in service occur at the terminations where bending is combin
 ## 14.5 Validation Strategy
 Your validation strategy has three levels:
 
-Level 1: Hand calculation verification
+- **Level 1: Hand calculation verification**
 After each calculation, check the units of the results. 
 Check if the magnitude is physically reasonable. 
 Check energy balances (energy in = energy out + energy absorbed). 
