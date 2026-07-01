@@ -669,22 +669,20 @@ Load cases are typically multiplied by a load factor before comparison with stru
 The drone loses thrust and falls freely, then hits the pipe floor.
 
 The impact velocity from a free fall of height h is:
-
 $$
 v_{\text{impact}} = \sqrt{2gh}
 $$
-
 where g = 9.81 m/s².
 
-For your drone, the drop height is not decided. I will develop the equations and leave h as a variable to be specified later.
+For our drone the drop height will be no more than 0.4m.
 
-At h = 0.5 m: v_impact = √(2 × 9.81 × 0.5) = √9.81 = 3.13 m/s
-At h = 1.0 m: v_impact = √(2 × 9.81 × 1.0) = √19.62 = 4.43 m/s
-At h = 2.0 m: v_impact = √(2 × 9.81 × 2.0) = √39.24 = 6.26 m/s
+At h = 0.5 m: $v_{\text{impact}} = 3.2132 m/s$
+At h = 1.0 m: $v_{\text{impact}} = 4.4294 m/s$
+At h = 2.0 m: $v_{\text{impact}} = 6.2642 m/s$
 
 The kinetic energy at impact is:
 
-KE = m × g × h
+$KE = mgh$
 
 where the equality holds because all gravitational potential energy converts to kinetic energy (neglecting air resistance, which is valid for short falls).
 
