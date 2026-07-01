@@ -343,33 +343,26 @@ The disadvantage of tensegrity over rigid cages is complexity of analysis and ma
 
 # SECTION 4: MEASUREMENT AND DATA COLLECTION
 
----
-
-## 4.1 Why Measurements Come First
-
-No structural design calculation is valid without correct input data. Every equation in Sections 6, 7, and 8 requires measured drone parameters as inputs. You cannot assume these values from datasheets alone; datasheets are often nominal, not actual. You must measure the actual hardware you are designing around.
-
-Here is every measurement you need, what it means structurally, and how to obtain it.
-
+The list of measurements needed and their significance are as follows:
 ---
 
 ## 4.2 Total System Mass
 
-**Why you need it:** Mass determines kinetic energy in a collision (KE = ½mv²) and determines the impulse during impact. The total system mass is the drone plus battery plus payload plus cage. You are designing the cage, so you need to know the drone-plus-battery-plus-payload mass to calculate cage design loads.
+**Need:** Mass determines kinetic energy in a collision and the impulse during impact. The total system mass is the drone + battery + payload + cage.
 
-**What to measure:** Weigh the drone with its battery installed and any mission payload (camera, gimbal, lights, sensor array). Use a calibrated scale with 1 gram resolution.
+**What to measure:** Weigh the complete drone with the battery and the payloads installed. Use a calibrated scale with 1 gram resolution.
 
-**Expected value:** Your specification says 2 to 2.5 kg. Design for the upper bound, 2.5 kg. Add 300 g for the cage. Total system mass for load calculation: 2.8 kg. I round up to 3.0 kg for calculations, treating this as an additional conservative margin.
+**Expected value:** The mass with an estimate values and small margine along with the 400g for the  cage brings the total mass up to 2.5kg. It cna be rounded up to 2.7kg for the final mass with all margines considered.
 
-**Structural implication:** A 20 percent increase in mass increases collision kinetic energy by 20 percent and increases impact force proportionally. Do not underestimate this.
+**Structural implication:** An increase in the mass is directly proportional to the increase in the kinetic energy and the impact force.
 
 ---
 
 ## 4.3 Center of Gravity Location
 
-**Why you need it:** The CG location determines how the drone tumbles and rotates during a collision. An off-center CG means that an impact on the cage produces both a linear impulse on the drone (linear acceleration) and a moment about the CG (angular acceleration). The moment loads different parts of the cage differently. If the battery is slung below the CG, the CG is low, which is actually stabilizing during horizontal flight but means the drone tends to pitch during a lateral cage impact.
+**Need:** The CG location determines how the drone tumbles and rotates during a collision. An off-center CG means that an impact on the cage produces both a linear impulse on the drone (linear acceleration) and a moment about the CG (angular acceleration). The moment loads different parts of the cage differently. If the battery is slung below the CG, the CG is low, which is actually stabilizing during horizontal flight but means the drone tends to pitch during a lateral cage impact.
 
-**What to measure:** Suspend the drone from a single point and observe where it balances. Do this in two orthogonal orientations to find the horizontal CG position. For vertical CG, you can use the two-scale method: place the drone on two scales separated by a known distance and compute the CG height from the moment balance.
+**What to measure:** Suspend the drone from a single point and observe where it balances. Do this in two orthogonal orientations to find the horizontal CG position. For vertical CG, we can use the two-scale method: place the drone on two scales separated by a known distance and compute the CG height from the moment balance.
 
 **Design implication:** Ideally the CG is at the geometric center of the cage. Attach the drone to the cage structure at or very near the CG to minimize rotational acceleration during impact.
 
@@ -377,9 +370,9 @@ Here is every measurement you need, what it means structurally, and how to obtai
 
 ## 4.4 Motor-to-Motor Diagonal
 
-**Why you need it:** This defines the propeller disc layout and therefore the minimum cage inner diameter. You already know this is 450 mm for your drone.
+**Need:** This defines the propeller disc layout and therefore the minimum cage inner diameter.
 
-**What to measure:** Measure center-to-center distance between diagonally opposite motor shafts. Do this on the actual hardware because manufacturing tolerances on carbon fiber frames can be several millimeters from the nominal.
+**What to measure:** Measure center-to-center distance between diagonally opposite motor shafts.
 
 **Design implication:** The cage inner diameter in the propeller disc plane must exceed the tip-to-tip dimension with margin.
 
@@ -387,37 +380,37 @@ Here is every measurement you need, what it means structurally, and how to obtai
 
 ## 4.5 Rotor Diameter
 
-**Why you need it:** You already know this is 9.4 inches (238.76 mm). The rotor diameter directly sets the minimum cage internal clearance radius.
+**Need:** Currently using 9.4 inches (238.76 mm). The rotor diameter directly sets the minimum cage internal clearance radius.
 
-**What to measure:** Measure blade tip-to-tip when the propellers are mounted. Note: propellers flex under thrust. At full thrust, a 9.4-inch propeller can flex upward at the tips by several millimeters. Measure or estimate tip deflection at maximum thrust, and add this to your clearance budget.
+**What to measure:** Measure blade tip-to-tip when the propellers are mounted. Note: propellers flex under thrust. At full thrust, a 9.4-inch propeller can flex upward at the tips by several millimeters. Measure or estimate tip deflection at maximum thrust, and add this to clearance budget.
 
-**Design implication:** Propeller flap amplitude under maximum thrust is an additional clearance requirement. If you cannot measure it directly, estimate 5 to 10 mm and include it as a margin.
+**Design implication:** Propeller flap amplitude under maximum thrust is an additional clearance requirement. If cannot be measured directly, estimate 5 to 10 mm and include it as a margin.
 
 ---
 
 ## 4.6 Payload
 
-**Why you need it:** The inspection payload adds mass that increases collision energy. For a pipeline inspection drone, the payload may include a gimbal-stabilized camera, additional sensors, or a lighting array.
+**Need:** The inspection payload adds mass that increases collision energy.
 
 **What to measure:** Weigh the payload separately. Identify its CG location relative to the drone CG. If the payload is mounted below the drone, it lowers the combined CG, which affects impact dynamics.
 
-**Design implication:** Include payload mass in all impact energy calculations. If the payload adds 200 g at 150 mm below the drone CG, it increases the moment of inertia about the horizontal axis significantly, which affects rotational dynamics during impact.
+**Design implication:** Include payload mass in all impact energy calculations. If the payload adds weight at some distance below the drone CG, it increases the moment of inertia about the horizontal axis significantly, which affects rotational dynamics during impact.
 
 ---
 
 ## 4.7 Battery Mass and Position
 
-**Why you need it:** The battery is typically the heaviest single component on a small drone. For a 2 to 2.5 kg drone, the battery is likely 400 to 600 g. Its position relative to the CG significantly affects impact dynamics.
+**Need:** The battery is typically the heaviest single component on a small drone. For a 2.7kg total drome mass the battery is likely 500 to 600 g. Its position relative to the CG significantly affects impact dynamics.
 
 **What to measure:** Weigh the battery. Measure its mounting position relative to the CG. Note whether it is internal or external and whether it can shift during a crash (if poorly constrained, a free battery becomes a projectile inside the drone that can cause internal damage).
 
-**Design implication:** Ensure the battery is mechanically secured in a way that survives the maximum expected deceleration during impact. Calculate the maximum deceleration from your impact analysis (Section 6) and verify that battery mounting screws or straps can withstand the resulting inertial force.
+**Design implication:** Ensuring the battery is mechanically secured in a way that survives the maximum expected deceleration during impact is extreamly crucial. Calculate the maximum deceleration from impact analysis and verify that battery mounting screws or straps can withstand the resulting inertial force.
 
 ---
 
 ## 4.8 Drone Body Structural Stiffness
 
-**Why you need it:** The cage transmits a force to the drone body at the attachment points. You need to know how much force the drone body can withstand without structural damage, because this sets the maximum allowable transmitted force from the cage, which then drives the cage energy absorption design.
+**Need:** The cage transmits a force to the drone body at the attachment points. You need to know how much force the drone body can withstand without structural damage, because this sets the maximum allowable transmitted force from the cage, which then drives the cage energy absorption design.
 
 **How to estimate it:** Apply a known force (using a calibrated push gauge or hanging weights) to the drone frame at the cage attachment points and measure deflection. Calculate the effective stiffness k = F/δ. Test until you reach the manufacturer's claimed maximum load or until you observe yielding.
 
@@ -429,7 +422,7 @@ Here is every measurement you need, what it means structurally, and how to obtai
 
 ## 4.9 Expected Operating Speed
 
-**Why you need it:** The operating speed directly determines the kinetic energy available in a collision. Your specification gives 7 to 8 m/s maximum flight speed and 2 to 4 m/s target collision speed. Design for the collision speed, not the maximum flight speed, because the drone slows down before wall contact in most scenarios. However, you must also check the full-speed scenario for an uncontrolled strike.
+**Need:** The operating speed directly determines the kinetic energy available in a collision. Your specification gives 7 to 8 m/s maximum flight speed and 2 to 4 m/s target collision speed. Design for the collision speed, not the maximum flight speed, because the drone slows down before wall contact in most scenarios. However, you must also check the full-speed scenario for an uncontrolled strike.
 
 **Design implication:** At 4 m/s collision speed with a 3 kg total system mass:
 
@@ -455,18 +448,18 @@ Vibration during transport is a low-amplitude, broadband excitation. Ensure no c
 
 # SECTION 5: IMPACT MECHANICS FROM FIRST PRINCIPLES
 
----
-
 ## 5.1 Momentum
 
 Momentum is the product of mass and velocity. For a drone of mass m moving at velocity v, the linear momentum is:
 
-p = m × v
+$$
+p = mv
+$$
 
 Variables:
-- p: linear momentum (kg·m/s)
-- m: total system mass (kg)
-- v: velocity vector (m/s)
+- $p$: linear momentum (kg·m/s)
+- $m$: total system mass (kg)
+- $v$: velocity vector (m/s)
 
 Momentum is a vector quantity; its direction is the direction of motion.
 
@@ -474,7 +467,9 @@ Physical interpretation: Momentum represents the quantity of motion. A heavier o
 
 Derivation context: Newton's second law in its most fundamental form is:
 
-F = dp/dt
+$$
+F = \frac{dp}{dt}
+$$
 
 Force equals the rate of change of momentum. This is more general than F = ma because it applies even when mass is changing. For your drone (constant mass during impact), F = m × (dv/dt) = m × a.
 
@@ -669,16 +664,18 @@ Load cases are typically multiplied by a load factor before comparison with stru
 The drone loses thrust and falls freely, then hits the pipe floor.
 
 The impact velocity from a free fall of height h is:
+
 $$
 v_{\text{impact}} = \sqrt{2gh}
 $$
+
 where g = 9.81 m/s².
 
-For our drone the drop height will be no more than 0.4m.
+For our case the vertile drop height will be no more than 0.4m.
 
-At h = 0.5 m: $v_{\text{impact}} = 3.2132 m/s$
-At h = 1.0 m: $v_{\text{impact}} = 4.4294 m/s$
-At h = 2.0 m: $v_{\text{impact}} = 6.2642 m/s$
+At h = 0.5 m: $v_{\text{impact}} = 3.2132  m/s$   
+At h = 1.0 m: $v_{\text{impact}} = 4.4294  m/s$   
+At h = 2.0 m: $v_{\text{impact}} = 6.2642  m/s$   
 
 The kinetic energy at impact is:
 
@@ -734,16 +731,16 @@ Design this load case for 1 kN applied at the cage equator.
 
 ## 6.4 Load Case 3: Oblique Impact
 
-The drone approaches the wall at an angle θ to the wall normal. This decomposes into a normal component and a tangential component.
+The drone approaches the wall at an angle $\theta$ to the wall normal. This decomposes into a normal component and a tangential component.
 
-F_normal = F × cos(θ)
-F_tangential = F × sin(θ)
+F_normal = F × cos($\theta$)
+F_tangential = F × sin($\theta$)
 
 where F is the total force magnitude.
 
 The tangential component tries to slide the cage along the wall. If the cage surface has any irregularity (weld ring, protrusion), the tangential component can also create a tipping moment about the contact point.
 
-For θ = 45 degrees:
+For $\theta$ = 45 degrees:
 
 F_normal = F / √2 ≈ 0.707 × F
 F_tangential = F / √2 ≈ 0.707 × F
@@ -769,41 +766,33 @@ For a first-order analysis, bound the rolling impact by the wall collision load 
 ---
 
 ## 6.6 Load Case 5: Repeated Impacts
-
 This is a fatigue load case. Define:
-- N_cycles: number of expected impact cycles over the drone's service life
-- F_repeated: force per cycle
+- $N_\text{cycles}$: number of expected impact cycles over the drone's service life
+- $F_\text{repeated}$: force per cycle
 
 For a pipeline inspection mission, assume:
-- 10 flights per day
-- 20 wall contacts per flight (conservative for a narrow pipe)
+- 8 flights per day
+- 25 wall contacts per flight (conservative for a narrow pipe)
 - 100 days of service life
-- Total cycles: 10 × 20 × 100 = 20,000 cycles
+- Total cycles: 20,000 cycles
 
-At F_repeated = 100 N (low-speed grazing contact), the fatigue stress in each member is well below the ultimate strength but must be below the fatigue limit of the material over 20,000 cycles.
+At $F_\text{repeated}$ = 100 N (low-speed grazing contact), the fatigue stress in each member is well below the ultimate strength but must be below the fatigue limit of the material over 20,000 cycles.
 
-For carbon fiber, the fatigue limit at 10⁷ cycles is approximately 60 to 70 percent of the ultimate tensile strength. At 20,000 cycles, you are in the low-cycle fatigue regime where you can use higher stress levels (approximately 80 to 90 percent of UTS) while still achieving adequate life.
+For carbon fiber, the fatigue limit at 10⁷ cycles is approximately 60 to 70 percent of the ultimate tensile strength. 20,000 cycles is in the low-cycle fatigue regime where you can use higher stress levels (approximately 80 to 90 percent of UTS) while still achieving adequate life.
 
 For Dyneema cables, fatigue behavior is dominated by creep and bending at terminations. The allowable fatigue stress for Dyneema at bend terminations is typically 20 to 30 percent of the rated breaking load to achieve adequate life.
-
 ---
-
 ## 6.7 Load Case 6: Transportation
-
 During transport to the inspection site, the drone and cage are placed in a hard case. Vibration from a vehicle and drops of the case (handled carelessly) can load the cage in unpredictable directions.
 
-Use a transportation load of 10 g in any direction as a standard handling envelope. This means:
+Therefore a load case with a load of 10 g in any direction is considered as a standard handelling envelope. This means:
 
-F_transport = 10 × g × m_cage = 10 × 9.81 × 0.3 = 29.4 N
+$F_{\text{transport}} = 10gm_{\text{cage}} = 10 \times 9.81 \times 2.5 = 245.25~\text{N}$
 
-This is much lower than the impact load cases and is unlikely to govern the design. However, check that the drone-to-cage attachment does not loosen or fret under the repeated low-amplitude vibration of transport.
-
+This is generally much lower than the impact load cases and is unlikely to govern the design. However, it needs to be checked that the drone-to-cage attachment does not loosen or fret under the repeated low-amplitude vibration of transport.
 ---
-
 # SECTION 7: STRUCTURAL MODELLING
-
 ---
-
 ## 7.1 Free Body Diagrams for Tensegrity
 
 A free body diagram (FBD) isolates a body or component, shows all forces acting on it, and allows you to apply equilibrium equations to find unknown forces.
@@ -1713,9 +1702,9 @@ t_cable,max = t₀ (prestress) + Δt (impact)
 
 Estimate: The change in cable tension during impact is on the order of the impact force at the node distributed through the cable network. For a 6-strut tensegrity with 24 cables, the maximum tension change in any cable under a 1602 N impact is approximately:
 
-Δt_cable_max ≈ F_design / (N_cables_active × cos(θ)) 
+Δt_cable_max ≈ F_design / (N_cables_active × cos($\theta$)) 
 
-For N_cables_active = 6 cables contributing to resistance in the impact direction, θ = 45 degrees:
+For N_cables_active = 6 cables contributing to resistance in the impact direction, $\theta$ = 45 degrees:
 
 Δt_cable_max ≈ 1602 / (6 × cos(45°)) = 1602 / (6 × 0.707) = 1602 / 4.24 = 378 N
 
