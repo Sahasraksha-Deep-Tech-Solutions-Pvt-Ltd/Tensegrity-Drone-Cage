@@ -1,5 +1,4 @@
 # Tensegrity Cage Design for Pipeline Inspection Quadcopter
----
 # SECTION 1: MISSION REQUIREMENTS DEFINITION
 ## 1.1 Why a Tensegrity Cage for an Inspection Drone
 The pipe interior is a confined cylindrical space. Turbulence from the rotor wash reflecting off curved walls, sensor latency, GPS denial (GPS does not work underground or inside metal pipes), and limited pilot situational awareness all are sources to possible collisions with the walls.
@@ -12,41 +11,34 @@ Instead of rigidly resisting impact force, a tensegrity structure elastically de
 
 Tensegrity cages have large open areas between members. This preserves rotor downwash efficiency, allows cameras and sensors unobstructed lines of sight, and reduces aerodynamic drag compared to a solid or mesh cage.
 
----
 ## 1.2 Typical Operational Environment
-Your environment is the interior of a 4-foot diameter pipeline. You must think about this environment in engineering terms.
+The operating environment is the interior of a 4-foot diameter pipeline.  
 
 The pipe is likely steel. The wall is hard, smooth, and curved. Curvature matters because a flat wall presents a planar contact surface during a glancing collision, but a curved wall presents a changing contact angle. The contact area is also small because two curved surfaces meeting at an angle produce a nearly point contact initially.
 
-Inside an active or recently active pipeline, you may have residue coatings on the walls. These change the coefficient of friction and the surface hardness locally. In a gas pipeline, the atmosphere may be flammable, which rules out spark-generating failures. You must be aware of this even if structural design does not change because it affects material selection.
+There may also be residue coatings on the walls. These change the coefficient of friction and the surface hardness locally. In a gas pipeline, the atmosphere may be flammable, which rules out spark-generating failures. Even though this does noe affect the structural design the material selection is affected.
 
-The temperature inside a pipeline varies. Buried pipelines maintain near-ground temperature year-round, roughly 15 to 25 degrees Celsius in most regions. Above-ground pipes in desert or Arctic environments span a much wider range. For this project you can initially assume ambient temperature near 20 degrees Celsius, but you must note this assumption explicitly.
+The temperature inside a pipeline varies. Buried pipelines maintain near-ground temperature year-round, roughly 15 to 25 degrees Celsius in most regions. Above-ground pipes in desert or Arctic environments span a much wider range. For this project an initial assumption of 20 degrees Celcius is made.
 
-Humidity inside a pipeline can be high, particularly for water or crude oil lines. Moisture affects material properties, particularly for composite materials and cable systems.
+Humidity inside a pipeline can be high and this moisture affects material properties, particularly for composite materials and cable systems. The pipe presents obstacles. Welds create raised circumferential rings every few meters. Branch connections, valves, and flanges create protrusions.
 
-Lighting is essentially zero. The drone carries its own illumination. This affects camera placement but not structural design.
-
-The pipe presents obstacles. Welds create raised circumferential rings every few meters. Branch connections, valves, and flanges create protrusions. Your cage must be able to contact these features without catastrophic failure.
----
 ## 1.3 Expected Collision Scenarios
-As an engineer, you need to translate the vague concept of "collision" into specific, quantifiable events that you can load-test your structure against. Each scenario becomes a load case in Section 6. Here I describe them qualitatively so you understand the physical situation first.
-
-**Scenario A: Wall Grazing**
+**Scenario A: Wall Grazing**  
 The drone drifts sideways toward the pipe wall while flying forward. One side of the cage contacts the curved wall at a shallow angle. The contact is brief, the drone deflects away. This is the most common scenario and the lowest energy event. The cage must deflect, rebound, and leave the drone's flight path essentially unchanged.
 
-**Scenario B: Straight Wall Strike**
-The drone is flying perpendicular to the pipe wall and strikes it directly. The entire cage face contacts the wall simultaneously. This is higher energy than a graze but less likely in normal operation. It may occur during uncontrolled descent or sensor-induced overcorrection.
+**Scenario B: Straight Wall Strike**   
+The drone is flying perpendicular to the pipe wall and strikes it directly. The entire cage face contacts the wall simultaneously. This is higher energy than a graze but less likely in normal operation.
 
-**Scenario C: Vertical Drop**
-The drone loses power and falls. Inside a pipe, it will fall toward the pipe floor, which is curved. The bottom of the cage strikes first. At 300 g mass allowance and the total system mass of 2 to 2.5 kg, the drop scenario drives your energy absorption requirement if drop height is significant.
+**Scenario C: Vertical Drop**   
+The drone loses power and falls. Inside a pipe, it will fall toward the pipe floor, which is curved. The bottom of the cage strikes first.
 
-**Scenario D: Oblique Corner Strike**
+**Scenario D: Oblique Corner Strike**   
 The drone strikes a weld ring or pipe protrusion at an angle. A small area of the cage contacts a hard, sharp-edged feature. This is the most severe local stress scenario because the contact area is small, which concentrates stress.
 
-**Scenario E: Repeated Low-Energy Contacts**
+**Scenario E: Repeated Low-Energy Contacts**   
 A pilot manually keeps the drone pressed lightly against the wall while inspecting a section. The cage experiences dozens of low-energy contacts per minute for an extended time. This is a fatigue scenario, not a strength scenario.
 
-**Scenario F: Transportation**
+**Scenario F: Transportation**   
 The drone in its cage is transported to the site in a vehicle. It may be placed in a case that is dropped or subjected to vibration. The cage must protect the drone during handling.
 ---
 ## 1.4 Design Objectives
