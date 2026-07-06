@@ -42,22 +42,20 @@ A pilot manually keeps the drone pressed lightly against the wall while inspecti
 The drone in its cage is transported to the site in a vehicle. It may be placed in a case that is dropped or subjected to vibration. The cage must protect the drone during handling.
 ---
 ## 1.4 Design Objectives
-Design objectives are measurable targets derived from mission requirements. They are not vague goals. An objective without a number is not an engineering objective; it is a wish.
-
 **Primary Objective:** Prevent rotor blade contact with any pipe surface or obstacle under all expected collision scenarios.
 
-**Secondary Objective:** Keep peak impact force transmitted to the drone body below a value that would cause structural or electronic damage. You will derive this value from the drone body's tolerance, which requires measuring or estimating the drone's structural stiffness.
+**Secondary Objective:** Keep peak impact force transmitted to the drone body below a value that would cause structural or electronic damage.
 
-**Tertiary Objective:** Keep total cage mass at or below 300 g, including all fasteners, attachment hardware, and surface treatment.
+**Tertiary Objective:** Keep total cage mass at or below 400g, including all fasteners, attachment hardware, and surface treatment.
 
-**Quaternary Objective:** Maintain open area ratio above a minimum threshold for aerodynamic efficiency. I will define this more precisely in Section 3.
+**Quaternary Objective:** Maintain open area ratio above a minimum threshold for aerodynamic efficiency.
 
 **Quinary Objective:** Maintain structural integrity through at least a defined number of repeated impacts before requiring inspection or replacement.
 ---
 ## 1.5 Performance Metrics
 These are the specific quantities you will calculate and verify.
 
-**Cage Clearance Margin:** The minimum distance between the outermost rotor arc and the inner face of any cage member. This must be positive under maximum elastic deformation. Your rotor diameter is 9.4 inches (238.76 mm). The motor-to-motor diagonal is 450 mm. The motors are at the tips of the diagonal, so the rotor tip-to-tip dimension in the diagonal direction is 450 + 238.76 = 688.76 mm, treating the motor as a point for now. You need your cage inner clearance to exceed this plus a safety margin.
+**Cage Clearance Margin:** The minimum distance between the outermost rotor arc and the inner face of any cage member. This must be positive under maximum elastic deformation. Your rotor diameter is 9.4 inches (238.76 mm). The motor-to-motor diagonal is 450 mm. The motors are at the tips of the diagonal, so the rotor tip-to-tip dimension in the diagonal direction is 450 + 238.76 = 688.76 mm. The cage inner clearance to exceed this plus a safety margin.
 
 **Peak Transmitted Force:** Measured in Newtons. Must be below the damage threshold of the drone body.
 
