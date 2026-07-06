@@ -433,7 +433,7 @@ Follow this sequence in order without skipping steps.
 
 2. $$v = \text{maximum collision speed for governing scenario}$$
 
-3. \text{KE} = \frac{1}{2} m v^2
+3. $$\text{KE} = \frac{1}{2} m v^2$$
 
 4. $$J = m \cdot v \cdot (1 + e), \quad \text{use } e = 0.70$$
 
