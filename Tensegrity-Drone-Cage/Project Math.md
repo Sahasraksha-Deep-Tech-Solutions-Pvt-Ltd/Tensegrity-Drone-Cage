@@ -1,7 +1,5 @@
 # Design Mathematics Summary: Tensegrity Cage for Pipeline Inspection Quadcopter
 
----
-
 # PART 1: INPUT PARAMETERS
 
 Before any calculation begins, establish these values from measurement.
@@ -429,74 +427,40 @@ Converged when:
 
 Follow this sequence in order without skipping steps.
 
-1. $$m = m_{\text{drone}} + m_{\text{battery}} + m_{\text{payload}} + 0.300 \quad \text{(initial cage estimate)}$$
-
-2. $$v = \text{maximum collision speed for governing scenario}$$
-
-3. $$\text{KE} = \frac{1}{2} m v^2$$
-
-4. $$J = m \cdot v \cdot (1 + e), \quad \text{use } e = 0.70$$
-
-5. $$E_{\text{abs}} = \text{KE} \cdot (1 - e^2)$$
-
-6. $$\text{Assume } \Delta t = 0.040 \text{ s as starting value}$$
-
-7. $$F_{\text{peak}} = \frac{\pi}{2} \cdot \frac{J}{\Delta t}$$
-
-8. $$k_{\text{cage}} = \frac{F_{\text{peak}}^2}{2 E_{\text{abs}}} \quad \left[\text{from: } E_{\text{abs}} = \frac{F_{\text{peak}}^2}{2k}, \text{ derived from } \frac{1}{2}k\delta^2 \text{ and } F = k\delta\right]$$
-
-9. $$\Delta t_{\text{new}} = \pi \sqrt{\frac{m}{k_{\text{cage}}}}$$
-
-10. $$\text{If } \frac{|\Delta t_{\text{new}} - \Delta t|}{\Delta t} > 0.01, \text{ set } \Delta t = \Delta t_{\text{new}} \text{ and return to step 7}$$
-
-11. $$F_{\text{design}} = 1.5 \cdot F_{\text{peak}}$$
-
-12. $$\delta_{\text{max}} = \frac{F_{\text{design}}}{k_{\text{cage}}}$$
-
-13. $$R_{\text{inner}} = \frac{D_{\text{tip\_tip}}}{2} + \Delta_{\text{propflex}} + \delta_{\text{max}} + 20 \text{ mm margin}$$
-
-14. $$R_{\text{outer}} \approx R_{\text{inner}} + 20 \text{ mm}$$
-
-15. $$L_{\text{strut}} \approx 0.816 \cdot R_{\text{outer}} \quad \text{(topology-dependent; adjust per actual geometry)}$$
-
-16. $$\text{Build node position matrix } [\mathbf{r}_1, \mathbf{r}_2, \dots, \mathbf{r}_n] \text{ in 3D}$$
-
-17. $$\text{Compute } \hat{\mathbf{u}}_j \text{ and } l_j \text{ for all members}$$
-
-18. $$\text{Assemble equilibrium matrix } \mathbf{A} \, (3n \times b)$$
-
-19. $$\text{Compute null space of } \mathbf{A} \text{ via SVD} \rightarrow \text{self-stress mode } \mathbf{S}$$
-
-20. $$\text{Apply load } \mathbf{f}_{\text{ext}} \text{ for governing load case} \rightarrow \text{solve } \mathbf{A}\mathbf{t} = \mathbf{f}_{\text{ext}} \text{ for } \Delta t \text{ per member}$$
-
-21. $$t_{0\text{\_min}} = \max_{\text{all cases}} \left(-\Delta t_{\text{cable\_min}}\right)$$
-
-22. $$t_0 = 1.5 \cdot t_{0\text{\_min}}$$
-
-23. $$t_{\text{cable\_max}} = t_0 + \Delta t_{\text{cable\_max}}$$
-
-24. $$A_{\text{cable}} \ge \frac{t_{\text{cable\_max}} \cdot 3.5}{\sigma_{u\text{\_cable}}} \rightarrow \text{select } d_{\text{cable}}$$
-
-25. $$P_{\text{strut\_max}} = \max_{\text{all cases}} \left(P_{\text{compressive}}\right)$$
-
-26. $$I_{\text{strut\_min}} = \frac{P_{\text{strut\_max}} \cdot 3.0 \cdot L_{\text{strut}}^2}{\pi^2 E}$$
-
-27. $$A_{\text{strut\_min}} = \frac{P_{\text{strut\_max}} \cdot 2.5}{\sigma_c}$$
-
-28. $$\text{Select tube } (D, d) \text{ satisfying both } I \text{ and } A \text{ requirements}$$
-
-29. $$\text{Verify Euler regime: } \lambda = \frac{L_{\text{strut}}}{r_g}, \text{ check } \lambda > \lambda_c$$
-
-30. $$\text{Compute } m_{\text{cage\_total}}; \text{ verify } \le 300 \text{ g}$$
-
-31. $$U_{\text{total}} = \sum \frac{T_j^2 L_j}{2 A_j E_j}; \text{ verify } U_{\text{total}} \ge 2.0 \cdot E_{\text{abs}}$$
-
-32. $$\text{Assemble } \mathbf{K}_T = \mathbf{K}_E + \mathbf{K}_G; \text{ verify all eigenvalues positive}$$
-
-33. $$\text{Compute natural frequencies } f_n; \text{ verify separation from rotor harmonics}$$
-
-34. $$\text{Compute all utilization ratios (Part 10); verify all } \le 1.0$$
-
-35. $$\text{Check } k_{\text{eff\_actual}} \text{ vs. } k_{\text{cage}} \text{ from step 8; if } > 10\%, \text{ update and repeat from step 7}$$
+1. m = m_drone + m_battery + m_payload + 0.300 (initial cage estimate)
+2. v = maximum collision speed for governing scenario
+3. KE = ½ × m × v²
+4. J = m × v × (1 + e), use e = 0.70
+5. E_abs = KE × (1 - e²)
+6. Assume Δt = 0.040 s as starting value
+7. F_peak = (π/2) × J / Δt
+8. k_cage = F_peak² / (2 × E_abs)  [from: E_abs = F_peak² / (2k), derived from (1/2)kδ² and F = kδ]
+9. Δt_new = π × √(m / k_cage)
+10. If |Δt_new - Δt| / Δt > 0.01, set Δt = Δt_new and return to step 7
+11. F_design = 1.5 × F_peak
+12. δ_max = F_design / k_cage
+13. R_inner = D_tip_tip / 2 + Δ_propflex + δ_max + 20 mm margin
+14. R_outer ≈ R_inner + 20 mm
+15. L_strut ≈ 0.816 × R_outer (topology-dependent; adjust per actual geometry)
+16. Build node position matrix [r₁, r₂, ..., rₙ] in 3D
+17. Compute û_j and l_j for all members
+18. Assemble equilibrium matrix A (3n × b)
+19. Compute null space of A via SVD → self-stress mode S
+20. Apply load f_ext for governing load case → solve A × t = f_ext for Δt per member
+21. t₀_min = max over all load cases of {-Δt_cable_min}
+22. t₀ = 1.5 × t₀_min
+23. t_cable_max = t₀ + Δt_cable_max
+24. A_cable ≥ t_cable_max × 3.5 / σ_u_cable → select d_cable
+25. P_strut_max = max compressive force in any strut across all load cases
+26. I_strut_min = P_strut_max × 3.0 × L_strut² / (π² × E)
+27. A_strut_min = P_strut_max × 2.5 / σ_c
+28. Select tube (D, d) satisfying both I and A requirements
+29. Verify Euler regime: λ = L_strut / r_g, check λ > λ_c
+30. Compute m_cage_total; verify ≤ 300 g
+31. Compute U_total = Σ (T_j² × L_j / (2 A_j E_j)); verify U_total ≥ 2.0 × E_abs
+32. Assemble K_T = K_E + K_G; verify all eigenvalues positive
+33. Compute natural frequencies f_n; verify separation from rotor harmonics
+34. Compute all utilization ratios (Part 10); verify all ≤ 1.0
+35. Check k_eff_actual vs. k_cage from step 8; if different by more than 10%, update and repeat from step 7
 
 When all steps pass without iteration revision, the mathematical design is complete and ready for FEA validation.

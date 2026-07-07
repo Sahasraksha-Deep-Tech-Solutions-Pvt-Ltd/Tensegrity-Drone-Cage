@@ -1,13 +1,13 @@
 # Tensegrity Cage Design for Pipeline Inspection Quadcopter
 # SECTION 1: MISSION REQUIREMENTS DEFINITION
 ## 1.1 Why a Tensegrity Cage for an Inspection Drone
-The pipe interior is a confined cylindrical space. Turbulence from the rotor wash reflecting off curved walls, sensor latency, GPS denial (GPS does not work underground or inside metal pipes), and limited pilot situational awareness all are sources to possible collisions with the walls.
+The pipe interior is a confined cylindrical space. Turbulence from the rotor wash reflecting off curved walls, sensor latency, GPS denial, and limited pilot situational awareness all are sources to possible collisions with the walls.
 
-When contact happens, the rotor blades are the most vulnerable component on the drone. A single blade strike against a pipe wall at even 1 m/s shatters the blade, unbalances the rotor, causes a violent yaw moment, and crashes the drone. Without protection, one contact event ends the mission and likely destroys the drone.
+When contact happens, the rotor blades are the most vulnerable component on the drone. A single blade strike against a pipe wall at even 1 m/s can shatter the blade, unbalances the rotor, causes a violent yaw moment, and crashes the drone. Without protection, one contact event ends the mission and likely destroys the drone.
 
 A rigid cage of sufficient strength to survive repeated impacts is heavy. It also transmits impact forces directly into the drone body as a sharp impulse, which can damage electronics, dislodge battery connectors, crack the main frame, or destabilize the flight controller.
 
-Instead of rigidly resisting impact force, a tensegrity structure elastically deforms, absorbs energy through elastic strain energy stored in cables and rods, and then recovers its original geometry. The impact is softened. The drone sees a lower peak force. The structure self-restores without permanent deformation. And because tensegrity structures are inherently lightweight due to their efficient load path topology, the mass addition needed remains low.
+Instead of rigidly resisting impact force, a tensegrity structure elastically deforms, absorbs energy through elastic strain energy stored in cables and rods, and then recovers its original geometry. The impact is softened. The drone experiences a lower peak force. The structure self-restores without permanent deformation. And because tensegrity structures are inherently lightweight due to their efficient load path topology, the mass addition needed remains low.
 
 Tensegrity cages have large open areas between members. This preserves rotor downwash efficiency, allows cameras and sensors unobstructed lines of sight, and reduces aerodynamic drag compared to a solid or mesh cage.
 
@@ -16,7 +16,7 @@ The operating environment is the interior of a 4-foot diameter pipeline.
 
 The pipe is likely steel. The wall is hard, smooth, and curved. Curvature matters because a flat wall presents a planar contact surface during a glancing collision, but a curved wall presents a changing contact angle. The contact area is also small because two curved surfaces meeting at an angle produce a nearly point contact initially.
 
-There may also be residue coatings on the walls. These change the coefficient of friction and the surface hardness locally. In a gas pipeline, the atmosphere may be flammable, which rules out spark-generating failures. Even though this does noe affect the structural design the material selection is affected.
+There may also be residue coatings on the walls. These change the coefficient of friction and the surface hardness locally. In a gas pipeline, the atmosphere may be flammable, which rules out spark-generating failures. Even though this does not affect the structural design it has significance in the material selection.
 
 The temperature inside a pipeline varies. Buried pipelines maintain near-ground temperature year-round, roughly 15 to 25 degrees Celsius in most regions. Above-ground pipes in desert or Arctic environments span a much wider range. For this project an initial assumption of 20 degrees Celcius is made.
 
@@ -27,7 +27,7 @@ Humidity inside a pipeline can be high and this moisture affects material proper
 The drone drifts sideways toward the pipe wall while flying forward. One side of the cage contacts the curved wall at a shallow angle. The contact is brief, the drone deflects away. This is the most common scenario and the lowest energy event. The cage must deflect, rebound, and leave the drone's flight path essentially unchanged.
 
 **Scenario B: Straight Wall Strike**   
-The drone is flying perpendicular to the pipe wall and strikes it directly. The entire cage face contacts the wall simultaneously. This is higher energy than a graze but less likely in normal operation.
+The drone is flying perpendicular to the pipe wall and strikes it directly. The nodes have a direct and normal collision with the pipeline surface. This is higher energy than a graze but less likely in normal operation.
 
 **Scenario C: Vertical Drop**   
 The drone loses power and falls. Inside a pipe, it will fall toward the pipe floor, which is curved. The bottom of the cage strikes first.
@@ -36,39 +36,36 @@ The drone loses power and falls. Inside a pipe, it will fall toward the pipe flo
 The drone strikes a weld ring or pipe protrusion at an angle. A small area of the cage contacts a hard, sharp-edged feature. This is the most severe local stress scenario because the contact area is small, which concentrates stress.
 
 **Scenario E: Repeated Low-Energy Contacts**   
-A pilot manually keeps the drone pressed lightly against the wall while inspecting a section. The cage experiences dozens of low-energy contacts per minute for an extended time. This is a fatigue scenario, not a strength scenario.
+A pilot manually keeps the drone pressed lightly against the wall while inspecting a section. The cage experiences dozens of low-energy contacts per minute for an extended time. This is a fatigue scenario, not a strength scenario. {This case is notincluded in the calculations in this design iteration as it is primarily a proof of concept preperation.}  
 
 **Scenario F: Transportation**   
-The drone in its cage is transported to the site in a vehicle. It may be placed in a case that is dropped or subjected to vibration. The cage must protect the drone during handling.
----
+The drone in its cage is transported to the site in a vehicle. It may be placed in a case that is dropped or subjected to vibration. The cage must protect the drone during handling. {This case is notincluded in the calculations in this design iteration as it is primarily a proof of concept preperation.}  
+
 ## 1.4 Design Objectives
-**Primary Objective:** Prevent rotor blade contact with any pipe surface or obstacle under all expected collision scenarios.
+**Objective 1:** Prevent rotor blade contact with any pipe surface or obstacle under all expected collision scenarios.
 
-**Secondary Objective:** Keep peak impact force transmitted to the drone body below a value that would cause structural or electronic damage.
+**Objective 2:** Keep peak impact force transmitted to the drone body below a value that would cause structural or electronic damage.
 
-**Tertiary Objective:** Keep total cage mass at or below 400g, including all fasteners, attachment hardware, and surface treatment.
+**Objective 3:** Keep total cage mass at or below 400g, including all fasteners, attachment hardware, and surface treatment {in case any reactive material is used for the cage which might not survive teh interior of the pipeline; not included in this phase}.
 
-**Quaternary Objective:** Maintain open area ratio above a minimum threshold for aerodynamic efficiency.
+**Objective 4:** Ensure adequate aerodynamic efficiency after the attachement of the cage.  
 
-**Quinary Objective:** Maintain structural integrity through at least a defined number of repeated impacts before requiring inspection or replacement.
----
 ## 1.5 Performance Metrics
-These are the specific quantities you will calculate and verify.
 
-**Cage Clearance Margin:** The minimum distance between the outermost rotor arc and the inner face of any cage member. This must be positive under maximum elastic deformation. Your rotor diameter is 9.4 inches (238.76 mm). The motor-to-motor diagonal is 450 mm. The motors are at the tips of the diagonal, so the rotor tip-to-tip dimension in the diagonal direction is 450 + 238.76 = 688.76 mm. The cage inner clearance to exceed this plus a safety margin.
+- **Cage Clearance Margin:** The minimum distance between the outermost rotor arc and the inner face of any cage member must be positive under maximum elastic deformation.
+ The rotor diameter is 9.4 inches (238.76 mm), motor-to-motor diagonal is 450 mm. The motors are at the tips of the diagonal, so the rotor tip-to-tip dimension in the diagonal direction is 450 + 238.76 = 688.76 mm. The cage inner clearance to exceed this plus a safety margin.
 
-**Peak Transmitted Force:** Measured in Newtons. Must be below the damage threshold of the drone body.
+- **Peak Transmitted Force:** Measured in Newtons. Must be below the damage threshold of the drone body.
 
-**Energy Absorption Capacity:** Measured in Joules. Must exceed the kinetic energy of the worst-case collision scenario with a safety factor applied.
+- **Energy Absorption Capacity:** Measured in Joules. Must exceed the kinetic energy of the worst-case collision scenario with a safety factor applied.
 
-**Elastic Recovery:** The cage must return to its original geometry after impact. Quantified as residual deformation after unloading, which should be essentially zero for all impacts within the design envelope.
+- **Elastic Recovery:** The cage must return to its original geometry after impact. Quantified as residual deformation after unloading, which should be essentially zero for all impacts within the design envelope.
 
-**Mass:** Self-explanatory. 300 g hard limit.
+- **Mass:** 400 g hard limit.
 
-**Natural Frequency:** The cage has its own vibration modes. These must not coincide with the rotor frequency harmonics to avoid resonance amplification during normal flight.
----
+- **Natural Frequency:** The cage has its own vibration modes. These must not coincide with the rotor frequency harmonics to avoid resonance amplification during normal flight. {Not taken into account for now. Will be considered during the final fine tuning of the drone.}  
+
 # SECTION 2: FUNDAMENTALS OF TENSEGRITY STRUCTURES
----
 ## 2.1 What Tensegrity Is, From First Principles
 The word tensegrity is a portmanteau of tensional integrity. It was developed by Buckminster Fuller and the sculptor Kenneth Snelson in the mid-twentieth century. The engineering formalization was largely the work of researchers like René Motro and Skelton in the late twentieth century.
 
