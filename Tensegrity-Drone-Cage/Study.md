@@ -98,10 +98,17 @@ In tensegrity, strut ends are typically modeled as pinned because they connect t
 
 **Invalid when:** The Euler formula becomes invalid for short, stocky columns where the material reaches its compressive yield stress before elastic instability occurs.  
 This boundary is defined by the slenderness ratio 
+
 $$
 \lambda = \frac{K L}{r}
 $$
-where $r = \sqrt{\frac{I}{A}}$ is the radius of Gyration.   
+
+where, the radius of Gyration is given by
+
+$$
+r = \sqrt{\frac{I}{A}}
+$$
+   
 When $\lambda$ is small (short column), use material strength. When $\lambda$ is large (slender column), use Euler. The transition depends on material and is given by the column curves in structural design standards.  
 
 ## 2.3 Tension Members
