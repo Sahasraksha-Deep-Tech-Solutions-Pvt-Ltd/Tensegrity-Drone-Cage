@@ -152,8 +152,8 @@ The self-stress state S is a vector of member forces (tension positive, compress
 
 A × S = 0
 
-where A is the equilibrium matrix that maps member forces to node forces. Finding S is an eigenvector problem. We will address the formulation in Section 7.
----
+where $A$ is the equilibrium matrix that maps member forces to node forces. Finding $\vec{S}$ is an eigenvector problem.
+
 ## 2.5 Stability Conditions
 A tensegrity structure is stable if and only if it has a proper self-stress state that stiffens all of its mechanisms. This was rigorously established by Connelly and Whiteley in the 1990s using the concept of super-stability and rigidity theory.
 
@@ -165,7 +165,7 @@ For your practical design purposes, stability means:
 If any cable goes slack, the structure loses a member, which changes its self-stress state, potentially destabilizing it further. Slack cables are the first failure mode to check in analysis.
 
 If any strut buckles, it loses its compressive capacity, which causes catastrophic redistribution of forces throughout the structure. Strut buckling is typically the terminal failure mode.
----
+
 ## 2.6 Degrees of Freedom
 In a rigid structure, the degrees of freedom (DOF) are zero after constraints are applied. In a tensegrity structure, you deliberately have mechanisms that are stiffened by prestress. These mechanisms are often called infinitesimal mechanisms because they do not actually allow finite movement at zero load, only infinitesimal displacement that requires increasing force as the prestress is engaged.
 
@@ -174,14 +174,14 @@ For your cage design, the key consequence of having infinitesimal mechanisms is 
 This behavior is called geometric nonlinearity. The stiffness of the structure changes as it deforms. You cannot use a simple linear spring model for your energy absorption calculations. You must either use an equivalent nonlinear spring model derived from analysis, or use simulation (FEA with large deformation enabled) for precise calculations.
 
 For preliminary sizing, you will use linearized analysis (treating the structure as linear about the prestressed equilibrium) and then apply a correction factor based on known tensegrity behavior. This is conservative and appropriate for a first design iteration.
----
+
 ## 2.7 Load Paths
 In a conventional rigid structure, load paths follow the stiffest routes. In a tensegrity structure, load paths are more complex because the cables and struts interact through the self-stress state.
 
 When an external force is applied to a tensegrity node, the force is distributed throughout the entire structure through changes in member forces. Cables near the loaded node see increased tension. Cables on the opposite side may see decreased tension (potentially going slack if the impact is large). Struts nearest the loading point see increased compression.
 
 The cable network acts as a three-dimensional force redistribution system. This is why tensegrity structures distribute impact energy over a large volume of structure, rather than concentrating it locally. Local damage is less likely. The structure degrades gracefully rather than failing catastrophically.
----
+
 ## 2.8 Failure Mechanisms
 Understanding failure mechanisms is essential before you can define your safety factors. There are four primary failure modes for a tensegrity cage:
 
@@ -204,7 +204,7 @@ Prevention: Design connectors with appropriate stress concentration analysis, te
 Repeated cycling of cable tension causes progressive damage in the cable material, particularly at the terminations. Cables are most likely to fail at their end fittings where bending and tension combine during impact deflection.
 
 Prevention: Specify minimum bend radius for cable terminations, use swaged fittings rather than clamped, derate allowable stress for fatigue life based on expected cycle count.
----
+
 # SECTION 3: DRONE CAGE DESIGN ARCHITECTURE
 
 ---
