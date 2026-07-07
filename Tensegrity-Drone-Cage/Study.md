@@ -138,21 +138,13 @@ If a cable is sized only for the prestress force, it will go slack when an impac
 ## 2.4 Self-Stress States
 A self-stress state is a condition in which a structure carries internal forces (both tension and compression) without any external load applied and without being constrained by supports in any way. In a tensegrity structure, the prestress is a self-stress state.
 
-To understand why self-stress is possible, consider Maxwell's rule for structural mechanisms. For a structure with n nodes and b members in three dimensions:
+The self-stress state $\vec{S}$ is a vector of member forces (tension positive, compression negative) that satisfies the equilibrium equations with zero external load. Mathematically, the equilibrium matrix $\mathbf{A}$ must satisfy:
 
-Degree of Mechanism (m) = 3n - b - 6
+$$
+\mathbf{A} \times \vec{S} = 0
+$$
 
-The 6 subtracts rigid body degrees of freedom (3 translations, 3 rotations in 3D).
-
-If m > 0, the structure has mechanisms (it can deform without straining any member). If m = 0, the structure is statically determinate. If m < 0, the structure is geometrically overconstrained.
-
-But Maxwell's rule does not tell the whole story. A tensegrity structure often has m ≥ 0 but is nevertheless stable because its prestress state stiffens the mechanisms. The prestressed cables pull the nodes toward a stable equilibrium. Perturb the structure, and the cable tensions change in ways that restore the equilibrium. This is called geometric stiffness or prestress stiffness, and it is how tensegrity structures achieve stability without a classical kinematic constraint.
-
-The self-stress state S is a vector of member forces (tension positive, compression negative) that satisfies the equilibrium equations with zero external load. Mathematically, the equilibrium matrix A must satisfy:
-
-A × S = 0
-
-where $A$ is the equilibrium matrix that maps member forces to node forces. Finding $\vec{S}$ is an eigenvector problem.
+where $\mathbf{A}$ is the equilibrium matrix that maps member forces to node forces. Finding $\vec{S}$ is an eigenvector problem.
 
 ## 2.5 Stability Conditions
 A tensegrity structure is stable if and only if it has a proper self-stress state that stiffens all of its mechanisms. This was rigorously established by Connelly and Whiteley in the 1990s using the concept of super-stability and rigidity theory.
