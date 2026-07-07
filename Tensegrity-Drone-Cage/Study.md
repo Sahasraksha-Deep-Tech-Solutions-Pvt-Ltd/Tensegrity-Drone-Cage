@@ -67,89 +67,43 @@ The drone in its cage is transported to the site in a vehicle. It may be placed 
 
 # SECTION 2: FUNDAMENTALS OF TENSEGRITY STRUCTURES
 ## 2.1 What Tensegrity Is, From First Principles
-The word tensegrity is a portmanteau of tensional integrity. It was developed by Buckminster Fuller and the sculptor Kenneth Snelson in the mid-twentieth century. The engineering formalization was largely the work of researchers like René Motro and Skelton in the late twentieth century.
+A tensegrity structure is a stable 3D network in which a discontinuous set of compression members (struts or rods) are suspended within and connected by a continuous network of tension members (cables or strings). The primmary condition for a structure to be called a tensegrity structure is discontinuous compression. No two struts touch each other. They are separated, floating in space, held apart and in position entirely by the cable network that connects their endpoints. In a tensegrity structure the tension members can only pull, never push.
 
-A tensegrity structure is a stable three-dimensional network in which a discontinuous set of compression members (struts or rods) is suspended within and connected by a continuous network of tension members (cables or strings). The key qualifier is discontinuous compression. No two struts touch each other. They are separated, floating in space, held apart and in position entirely by the cable network that connects their endpoints.
-
-This is the fundamental distinction from a conventional truss. In a truss, all members can carry both tension and compression. Members are connected at nodes that can transmit any force direction. In a tensegrity, the compression members never touch each other, and the tension members can only pull, never push.
-
-Why does this matter structurally? Because it produces a class of structure with unusual and useful mechanical behavior.
----
 ## 2.2 Compression Members
 Compression members in a tensegrity structure are the struts. They carry compressive axial loads exclusively in the idealized analysis. They are typically made of stiff, high-strength tubing to resist buckling.
 
-Consider a single strut with length L and cross-sectional area A carrying an axial compressive force P.
-
-The axial compressive stress is:
-
-σ = P / A
-
-where σ is stress in Pascals (Pa), P is the compressive force in Newtons (N), and A is the cross-sectional area in square meters (m²).
-
-But a long, slender member under compression does not necessarily fail by crushing. It fails by buckling, which is a lateral instability that occurs at a load well below the material's compressive strength if the member is sufficiently slender. This is Euler buckling, and it governs your strut design.
+A long, slender member under compression does not crush in an general scenario. It fails by buckling, which is a lateral instability that occurs at a load well below the material's compressive strength if the member is sufficiently slender. This is Euler buckling, and it governs the strut design.
 
 The Euler critical buckling load for a pin-ended column is:
 
-P_cr = (π² × E × I) / (K × L)²
-
-Let me derive this properly.
-
-Consider a strut of length L with pinned ends, loaded axially with force P. When the strut is in its slightly deflected equilibrium state (which is the onset of buckling), the bending moment at any point along the strut is:
-
-M(x) = P × y(x)
-
-where y(x) is the lateral deflection at position x along the strut.
-
-The Euler-Bernoulli beam equation relates bending moment to curvature:
-
-M = E × I × (d²y/dx²)
-
-Substituting:
-
-E × I × (d²y/dx²) = -P × y
-
-This is because the moment and deflection are in opposite senses. Rearranging:
-
-d²y/dx² + (P / (E × I)) × y = 0
-
-Let k² = P / (E × I). Then:
-
-d²y/dx² + k² × y = 0
-
-This is a second-order linear ordinary differential equation with constant coefficients. Its general solution is:
-
-y(x) = A × sin(k × x) + B × cos(k × x)
-
-For a pin-pinned column, the boundary conditions are y(0) = 0 and y(L) = 0.
-
-From y(0) = 0: B = 0.
-From y(L) = 0: A × sin(k × L) = 0.
-
-For a non-trivial solution (A ≠ 0), we need sin(k × L) = 0, which means k × L = n × π for integer n.
-
-Taking n = 1 for the first (lowest) buckling mode:
-
-k × L = π
-k² × L² = π²
-(P / (E × I)) × L² = π²
-P_cr = π² × E × I / L²
-
-This is the Euler buckling load for a pin-ended column.
+$$
+P_{cr} = \frac{\pi^2 E I}{(K L)^2}
+$$
 
 Variables:
-- P_cr: critical buckling load (N), the maximum compressive load before instability
-- E: Young's modulus of the strut material (Pa), a material property representing stiffness
-- I: second moment of area of the cross-section (m⁴), representing the section's resistance to bending
-- L: length of the strut (m)
+- $P_{cr}$: critical buckling load (N), the maximum compressive load before instability
+- $E$: Young's modulus of the strut material (Pa), a material property representing stiffness
+- $I$: second moment of area of the cross-section (m⁴), representing the section's resistance to bending
+- $L$: length of the strut (m)
 
-The effective length factor K accounts for end conditions. For pin-pin, K = 1. For fixed-fixed, K = 0.5. For pin-fixed, K = 0.7. In tensegrity, strut ends are typically modeled as pinned because they connect to flexible cables, so K = 1 is the standard assumption. This is conservative, which is appropriate.
+The effective length factor $K$ accounts for end conditions:
+- For pin-pin, $K = 1$.
+- For fixed-fixed, $K = 0.5$.
+- For pin-fixed, $K = 0.7$.  
+In tensegrity, strut ends are typically modeled as pinned because they connect to flexible cables, so the pin-pin assumption for the load is an standard assumption.
 
-Physical interpretation: The buckling load increases with material stiffness and section bending resistance, and decreases with the square of the length. Doubling the length reduces the buckling capacity by a factor of four. This makes slenderness the primary enemy of compression member design.
+**Physical Interpretation:** Slenderness is the primary enemy of compression member design.
 
-Assumption: The Euler formula assumes perfectly straight members, perfectly axial loading, elastic material behavior, and uniform cross-section. Real members have geometric imperfections, load eccentricities, and residual stresses. In practice, you apply a reduction factor. We will address this in Section 8.
+**Assumption:** The Euler formula assumes perfectly straight members, perfectly axial loading, elastic material behavior, and uniform cross-section. Real members have geometric imperfections, load eccentricities, and residual stresses. In practice, a reduction factor is applied (discussed in later sections). 
 
-Invalid when: The Euler formula becomes invalid for short, stocky columns where the material reaches its compressive yield stress before elastic instability occurs. This boundary is defined by the slenderness ratio λ = K × L / r, where r = √(I/A) is the radius of gyration. When λ is small (short column), use material strength. When λ is large (slender column), use Euler. The transition depends on material and is given by the column curves in structural design standards.
----
+**Invalid when:** The Euler formula becomes invalid for short, stocky columns where the material reaches its compressive yield stress before elastic instability occurs.  
+This boundary is defined by the slenderness ratio 
+$$
+\lambda = \frac{K L}{r}
+$$
+where $r = \sqrt{\frac{I}{A}}$ is the radius of Gyration.   
+When $\lambda$ is small (short column), use material strength. When $\lambda$ is large (slender column), use Euler. The transition depends on material and is given by the column curves in structural design standards.  
+
 ## 2.3 Tension Members
 Tension members are cables. In your cage, cables carry tensile loads only. If a cable is put into compression, it simply goes slack and carries zero load. This is the defining constraint of cable structures.
 
