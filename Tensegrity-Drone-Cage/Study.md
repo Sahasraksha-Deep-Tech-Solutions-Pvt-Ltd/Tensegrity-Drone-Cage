@@ -112,26 +112,29 @@ $$
 When $\lambda$ is small (short column), use material strength. When $\lambda$ is large (slender column), use Euler. The transition depends on material and is given by the column curves in structural design standards.  
 
 ## 2.3 Tension Members
-Tension members are cables. In your cage, cables carry tensile loads only. If a cable is put into compression, it simply goes slack and carries zero load. This is the defining constraint of cable structures.
+Tension members are cables. If a cable is put into compression, it simply goes slack and carries zero load. This is the defining constraint of cable structures.
+The tensile stress in a cable carrying force $T$ is:
 
-The tensile stress in a cable carrying force T is:
+$$
+\sigma = \frac{T}{A}
+$$
 
-σ = T / A
-
-where A is the cross-sectional area of the cable (for a wire rope or braided cable, this is the metallic area, not the nominal area).
+where $A$ is the cross-sectional area of the cable.
 
 The cable must be sized so that:
 
-σ ≤ σ_u / SF
+$$
+\sigma \leq \frac{\sigma_u}{SF}
+$$
 
-where σ_u is the ultimate tensile strength of the cable material and SF is the safety factor.
+where $\sigma_u$ is the ultimate tensile strength of the cable material and $SF$ is the safety factor.
 
-For cables, there is no buckling. They either carry load or they do not. This is why cables are extremely efficient in tension: you use essentially all the material strength available. A carbon fiber rod at the same mass as a Dyneema cable will carry far less tensile load than the cable.
+For cables, there is no buckling. They either carry load or they do not. This is why cables are extremely efficient in tension as we can use essentially all the material strength available. A carbon fiber rod at the same mass as a Dyneema cable will carry far less tensile load than the cable.
 
-A critical concept for your design is pretension. In a tensegrity structure at rest with no external load, the cables already carry a tensile force. This initial tension is called prestress or pretension. Prestress is what holds the structure in its geometric form and is what gives tensegrity structures their inherent stiffness and stability. We explore this in detail in Section 10.
+In a tensegrity structure at rest with no external load, the cables already carry a tensile force. This load is called the Prestress or Pretension. Prestress is what holds the structure in its geometric form and is what gives tensegrity structures their inherent stiffness and stability. 
 
-If a cable is sized only for the prestress force, it will go slack when an impact compresses the cage on one side because the impact reverses the net force on cables on the opposite side. You must size cables for the prestress force plus the maximum additional tension from all load cases.
----
+If a cable is sized only for the prestress force, it will go slack when an impact compresses the cage on one side because the impact reverses the net force on cables on the opposite side. Therefore, the cables must be sized for the prestress force plus the maximum additional tension from all load cases.
+
 ## 2.4 Self-Stress States
 A self-stress state is a condition in which a structure carries internal forces (both tension and compression) without any external load applied and without being constrained by supports in any way. In a tensegrity structure, the prestress is a self-stress state.
 
