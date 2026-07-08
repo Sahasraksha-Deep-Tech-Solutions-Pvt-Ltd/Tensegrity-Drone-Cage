@@ -1,12 +1,13 @@
 # Design Mathematics Summary: Tensegrity Cage for Pipeline Inspection Quadcopter
-
 # PART 1: INPUT PARAMETERS
 
-Before any calculation begins, establish these values from measurement.
+**Primary Parameters required:**
 
 Total system mass (drone + battery + payload + cage estimate):
 
-m = m_drone + m_battery + m_payload + m_cage
+$$
+m = m_{\mathrm{drone}} + m_{\mathrm{battery}} + m_{\mathrm{payload}} + m_{\mathrm{cage}}
+$$
 
 Propeller tip-to-tip span in the diagonal direction:
 
