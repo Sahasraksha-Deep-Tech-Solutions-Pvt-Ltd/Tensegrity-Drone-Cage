@@ -3,21 +3,25 @@
 
 **Primary Parameters required:**
 
-Total system mass (drone + battery + payload + cage estimate):
+- Total system mass (drone + battery + payload + cage estimate):
 
 $$
 m = m_{\mathrm{drone}} + m_{\mathrm{battery}} + m_{\mathrm{payload}} + m_{\mathrm{cage}}
 $$
 
-Propeller tip-to-tip span in the diagonal direction:
+- Propeller tip-to-tip span in the diagonal direction:
 
-D_tip_tip = L_motor_diagonal + D_propeller
+$$
+D_{\mathrm{tip\text{-}tip}} = L_{\mathrm{motor\_diagonal}} + D_{\mathrm{propeller}}
+$$
 
-Minimum cage inner radius:
+- Minimum cage inner radius:
 
-R_inner_min = (D_tip_tip / 2) + Δ_propflex + Δ_deformation
+$$
+R_{\mathrm{inner,min}} = \frac{D_{\mathrm{tip\text{-}tip}}}{2} + \Delta_{\mathrm{propflex}} + \Delta_{\mathrm{deformation}}
+$$
 
-where Δ_propflex is propeller tip flex under maximum thrust (estimate 5 to 10 mm) and Δ_deformation is the maximum cage elastic deformation under impact (unknown at this stage, solved iteratively in Part 3).
+where $\Delta_{\mathrm{propflex}}$ is propeller tip flex under maximum thrust (estimate 5 to 10 mm) and $\Delta_{\mathrm{deformation}}$ is the maximum cage elastic deformation under impact (unknown at this stage, solved iteratively in Part 3).
 
 ---
 
