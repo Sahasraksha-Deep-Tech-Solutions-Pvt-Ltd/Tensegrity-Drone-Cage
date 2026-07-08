@@ -147,9 +147,9 @@ $$
 where $\mathbf{A}$ is the equilibrium matrix that maps member forces to node forces. Finding $\vec{S}$ is an eigenvector problem.
 
 ## 2.5 Stability Conditions
-A tensegrity structure is stable if and only if it has a proper self-stress state that stiffens all of its mechanisms. This was rigorously established by Connelly and Whiteley in the 1990s using the concept of super-stability and rigidity theory.
+A tensegrity structure is stable if and only if it has a proper self-stress state that stiffens all of its mechanisms.   
 
-For your practical design purposes, stability means:
+For design stability means:
 1. Every cable must remain in tension under all combinations of prestress and external load.
 2. Every strut must remain in compression (cables do not provide a restoring force if they go slack, which can cause the structure to collapse).
 3. The structure must have sufficient geometric stiffness from prestress to resist perturbations.
