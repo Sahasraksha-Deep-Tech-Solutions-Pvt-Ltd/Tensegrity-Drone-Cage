@@ -251,100 +251,85 @@ For camera-based inspection, the cage members must not obstruct the camera field
 
 - The disadvantage of tensegrity over rigid cages is complexity of analysis and manufacturing. Tensegrity behavior is geometrically nonlinear, which requires more sophisticated analysis tools. Assembly requires precisely setting pretension levels, which adds to manufacturing complexity.
 
-# SECTION 4: MEASUREMENT AND DATA COLLECTION
+# SECTION 4: MEASUREMENT AND DATA COLLECTION   
 
-The list of measurements needed and their significance are as follows:
----
+The list of measurements needed and their significance are as follows:   
 
-## 4.2 Total System Mass
+## 4.1 Total System Mass
 
 **Need:** Mass determines kinetic energy in a collision and the impulse during impact. The total system mass is the drone + battery + payload + cage.
 
 **What to measure:** Weigh the complete drone with the battery and the payloads installed. Use a calibrated scale with 1 gram resolution.
 
-**Expected value:** The mass with an estimate values and small margine along with the 400g for the  cage brings the total mass up to 2.5kg. It cna be rounded up to 2.7kg for the final mass with all margines considered.
+**Expected value:** The mass with an estimate values and small margine along with the 400g for the  cage brings the total mass up to 2.5kg. It can be rounded up to 2.7kg for the final mass with all margines considered.
 
-**Structural implication:** An increase in the mass is directly proportional to the increase in the kinetic energy and the impact force.
+**Structural implication:** An increase in the mass is directly proportional to the increase in the kinetic energy and the impact force.   
 
----
-
-## 4.3 Center of Gravity Location
+## 4.2 Center of Gravity Location
 
 **Need:** The CG location determines how the drone tumbles and rotates during a collision. An off-center CG means that an impact on the cage produces both a linear impulse on the drone (linear acceleration) and a moment about the CG (angular acceleration). The moment loads different parts of the cage differently. If the battery is slung below the CG, the CG is low, which is actually stabilizing during horizontal flight but means the drone tends to pitch during a lateral cage impact.
 
 **What to measure:** Suspend the drone from a single point and observe where it balances. Do this in two orthogonal orientations to find the horizontal CG position. For vertical CG, we can use the two-scale method: place the drone on two scales separated by a known distance and compute the CG height from the moment balance.
 
-**Design implication:** Ideally the CG is at the geometric center of the cage. Attach the drone to the cage structure at or very near the CG to minimize rotational acceleration during impact.
+**Design implication:** Ideally the CG is at the geometric center of the cage. Attach the drone to the cage structure at or very near the CG to minimize rotational acceleration during impact.   
 
----
-
-## 4.4 Motor-to-Motor Diagonal
+## 4.3 Motor-to-Motor Diagonal
 
 **Need:** This defines the propeller disc layout and therefore the minimum cage inner diameter.
 
 **What to measure:** Measure center-to-center distance between diagonally opposite motor shafts.
 
-**Design implication:** The cage inner diameter in the propeller disc plane must exceed the tip-to-tip dimension with margin.
+**Design implication:** The cage inner diameter in the propeller disc plane must exceed the tip-to-tip dimension with clearences.   
 
----
-
-## 4.5 Rotor Diameter
+## 4.4 Rotor Diameter
 
 **Need:** Currently using 9.4 inches (238.76 mm). The rotor diameter directly sets the minimum cage internal clearance radius.
 
-**What to measure:** Measure blade tip-to-tip when the propellers are mounted. Note: propellers flex under thrust. At full thrust, a 9.4-inch propeller can flex upward at the tips by several millimeters. Measure or estimate tip deflection at maximum thrust, and add this to clearance budget.
+**What to measure:** Measure blade tip-to-tip when the propellers are mounted. Propellers flex under thrust. At full thrust, a 9.4-inch propeller can flex upward at the tips by several millimeters. Measure or estimate tip deflection at maximum thrust, and add this to clearance budget.
 
-**Design implication:** Propeller flap amplitude under maximum thrust is an additional clearance requirement. If cannot be measured directly, estimate 5 to 10 mm and include it as a margin.
+**Design implication:** Propeller flap amplitude under maximum thrust is an additional clearance requirement. Since cannot be measured directly, estimate 5 to 10 mm is included as a margin.
 
----
-
-## 4.6 Payload
+## 4.5 Payload
 
 **Need:** The inspection payload adds mass that increases collision energy.
 
 **What to measure:** Weigh the payload separately. Identify its CG location relative to the drone CG. If the payload is mounted below the drone, it lowers the combined CG, which affects impact dynamics.
 
-**Design implication:** Include payload mass in all impact energy calculations. If the payload adds weight at some distance below the drone CG, it increases the moment of inertia about the horizontal axis significantly, which affects rotational dynamics during impact.
+**Design implication:** Include payload mass in all impact energy calculations. If the payload adds weight at some distance below the drone CG, it increases the moment of inertia about the horizontal axis significantly, which affects rotational dynamics during impact.   
 
----
+## 4.6 Battery Mass and Position
 
-## 4.7 Battery Mass and Position
+**Need:** The battery is typically the heaviest single component on a small drone. For a 2.5kg total drone mass the battery is likely about 600 g. Its position relative to the CG significantly affects impact dynamics.
 
-**Need:** The battery is typically the heaviest single component on a small drone. For a 2.7kg total drome mass the battery is likely 500 to 600 g. Its position relative to the CG significantly affects impact dynamics.
+**What to measure:** Weigh the battery. Measure its mounting position relative to the CG.   
 
-**What to measure:** Weigh the battery. Measure its mounting position relative to the CG. Note whether it is internal or external and whether it can shift during a crash (if poorly constrained, a free battery becomes a projectile inside the drone that can cause internal damage).
+**Design implication:** Ensuring the battery is mechanically secured in a way that survives the maximum expected deceleration during impact is extreamly crucial.   
 
-**Design implication:** Ensuring the battery is mechanically secured in a way that survives the maximum expected deceleration during impact is extreamly crucial. Calculate the maximum deceleration from impact analysis and verify that battery mounting screws or straps can withstand the resulting inertial force.
-
----
-
-## 4.8 Drone Body Structural Stiffness
+## 4.7 Drone Body Structural Stiffness
 
 **Need:** The cage transmits a force to the drone body at the attachment points. We need to know how much force the drone body can withstand without structural damage, because this sets the maximum allowable transmitted force from the cage, which then drives the cage energy absorption design.
 
-**How to estimate it:** Apply a known force (using a calibrated push gauge or hanging weights) to the drone frame at the cage attachment points and measure deflection. Calculate the effective stiffness k = F/δ. Test until you reach the manufacturer's claimed maximum load or until you observe yielding.
+**How to estimate it:** Apply a known force (using a calibrated push gauge or hanging weights) to the drone frame at the cage attachment points and measure deflection. Calculate the effective stiffness 
 
-**Alternative if you cannot test:** Use finite element analysis of the drone frame (if you have access to the geometry) or use published data for similar frames.
+$$
+k = \frac{F}{\delta}
+$$
 
-**Design implication:** If the drone body breaks at 500 N of lateral force, your cage must limit the peak transmitted force to below 500 N with a safety factor. This is a hard requirement that constrains your cage stiffness design.
+Test until yielding.
 
----
+**Alternative if you cannot test:** Use finite element analysis of the drone frame.
+
+**Design implication:** If the drone body breaks at 500 N of lateral force, your cage must limit the peak transmitted force to below 500 N with a safety factor. This is a hard requirement that constrains your cage stiffness design.  
 
 ## 4.9 Expected Operating Speed
 
-**Need:** The operating speed directly determines the kinetic energy available in a collision. Your specification gives 7 to 8 m/s maximum flight speed and 2 to 4 m/s target collision speed. Design for the collision speed, not the maximum flight speed, because the drone slows down before wall contact in most scenarios. However, you must also check the full-speed scenario for an uncontrolled strike.
+**Need:** The operating speed directly determines the kinetic energy available in a collision.For an 2m/s target collision speed. Design for the collision speed, not the maximum flight speed, because the drone slows down before wall contact in most scenarios.
 
-**Design implication:** At 4 m/s collision speed with a 3 kg total system mass:
+**Design implication:** At 2 m/s collision speed with a 2.5 kg total system mass:
 
-KE = ½ × 3 × 4² = 24 J
+$KE$ = 0.5x2.5x2x2 = 5$J$
 
-This is the energy your cage must absorb or redirect. At 2 m/s:
-
-KE = ½ × 3 × 2² = 6 J
-
-The design range for energy absorption is 6 to 24 J.
-
----
+This is the energy your cage must absorb or redirect.   
 
 ## 4.10 Environmental Conditions
 
