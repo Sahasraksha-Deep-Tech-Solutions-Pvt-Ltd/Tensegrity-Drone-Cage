@@ -169,42 +169,39 @@ This behavior is called geometric nonlinearity. The stiffness of the structure c
 For preliminary sizing, linearized analysis is used (treating the structure as linear about the prestressed equilibrium) and then apply a correction factor based on known tensegrity behavior.
 
 ## 2.7 Load Paths
-In a conventional rigid structure, load paths follow the stiffest routes. In a tensegrity structure, load paths are more complex because the cables and struts interact through the self-stress state.
+In a tensegrity structure, load paths are complex because the cables and struts interact through the self-stress state.
 
 When an external force is applied to a tensegrity node, the force is distributed throughout the entire structure through changes in member forces. Cables near the loaded node see increased tension. Cables on the opposite side may see decreased tension (potentially going slack if the impact is large). Struts nearest the loading point see increased compression.
 
-The cable network acts as a three-dimensional force redistribution system. This is why tensegrity structures distribute impact energy over a large volume of structure, rather than concentrating it locally. Local damage is less likely. The structure degrades gracefully rather than failing catastrophically.
+The cable network acts as a three-dimensional force redistribution system. This is why tensegrity structures distribute impact energy over a large volume of structure, rather than concentrating it locally. Local damage is less likely.
 
 ## 2.8 Failure Mechanisms
-Understanding failure mechanisms is essential before you can define your safety factors. There are four primary failure modes for a tensegrity cage:
+Understanding failure mechanisms is essential before defining the safety factors. There are four primary failure modes for a tensegrity cage:
 
-**Failure Mode 1: Cable Rupture**
+**Cable Rupture**
 A cable is loaded beyond its ultimate tensile strength and breaks. This removes a tension member from the structure, immediately altering the self-stress state. If the broken cable was load-bearing, the adjacent cables will see increased tension, potentially causing a progressive failure cascade.
 
 Prevention: Size cables with adequate safety factor, include redundancy in the cable network so no single cable failure is catastrophic.
 
-**Failure Mode 2: Strut Buckling**
+**Strut Buckling**
 A strut reaches its critical buckling load and collapses laterally. Once a strut buckles, it provides no further compressive resistance, and the structure near that strut collapses. Unlike cable failure, strut buckling tends to cause local structural collapse rather than a distributed progressive failure.
 
 Prevention: Ensure strut slenderness ratio is within acceptable limits, account for dynamic amplification of impact loads.
 
-**Failure Mode 3: Connector Failure**
+**Connector Failure**
 The connectors at the ends of struts where cables attach are typically the most highly stressed local features. They must transfer cable tension into the strut end without stress concentration causing fracture. If the strut is hollow tube and cables attach via a press-fit or adhesive joint, this joint is the weak point.
 
 Prevention: Design connectors with appropriate stress concentration analysis, test joints to failure in development.
 
-**Failure Mode 4: Fatigue**
-Repeated cycling of cable tension causes progressive damage in the cable material, particularly at the terminations. Cables are most likely to fail at their end fittings where bending and tension combine during impact deflection.
+**Fatigue**
+Repeated cycling of cable tension causes progressive damage in the cable material, particularly at the terminations. Cables are most likely to fail at their end fittings where bending and tension combine during impact deflection.{To be dealt at a later stage}
 
 Prevention: Specify minimum bend radius for cable terminations, use swaged fittings rather than clamped, derate allowable stress for fatigue life based on expected cycle count.
 
 # SECTION 3: DRONE CAGE DESIGN ARCHITECTURE
-
----
-
 ## 3.1 Common Tensegrity Topologies
 
-A topology describes the connectivity of a tensegrity structure: which nodes are connected by struts, which by cables. The same topology can be realized in different geometries. You need to know the common topologies and understand their mechanical implications before selecting one for your cage.
+A topology describes the connectivity of a tensegrity structure; which nodes are connected by struts, which by cables. The same topology can be realized in different geometries.  
 
 **The Simplex (Twisted Prism)**
 The simplest stable tensegrity, the 3-strut simplex, consists of 3 struts, 3 bottom cables, 3 top cables, and 3 diagonal cables connecting top to bottom nodes. It has 6 nodes total. The struts twist with respect to each other in the stable configuration.
