@@ -1,4 +1,3 @@
-# Tensegrity Cage Design for Pipeline Inspection Quadcopter
 # SECTION 1: MISSION REQUIREMENTS DEFINITION
 ## 1.1 Why a Tensegrity Cage for an Inspection Drone
 The pipe interior is a confined cylindrical space. Turbulence from the rotor wash reflecting off curved walls, sensor latency, GPS denial, and limited pilot situational awareness all are sources to possible collisions with the walls.
@@ -218,11 +217,11 @@ The quadcopter envelope is defined by:
 - Propeller diameter: 238.76 mm 
 - The rotor swept disk diameter (tip-to-tip) in the diagonal direction: 450 + 238.76 ≈ 688.76 mm
 
-Therefore the cage inner diameter must exceed 689 mm.   
+Therefore the cage inner diameter must exceed 690 mm.   
 Add a clearance margin of at least 30 mm to account for propeller flex under thrust and deformation of the cage under impact.   
 
 **Geometry Option 1: Spherical Tensegrity Cage**
-The cage is nominally spherical with the quadcopter centered inside. A spherical cage provides equal protection in all directions. For pipeline inspection, you will be hitting cylindrical walls, so lateral protection is most critical. A sphere is somewhat wasteful in the vertical direction because top and bottom collisions are less frequent inside a pipe.  
+The cage is nominally spherical with the quadcopter centered inside. A spherical cage provides equal protection in all directions.   
 
 **Geometry Option 2: Cylindrical or Prolate Cage**
 A cylindrical cage with the drone's axis vertical. The cage protects laterally very well and is compact vertically. The problem is that a cylinder has sharp edges at top and bottom where the cylindrical wall meets the end caps, and these edges can catch on weld rings in the pipe.
@@ -236,30 +235,21 @@ A icosahedral tensegrity structure with the drone mounted at the center. The cag
 ## 3.3 Trade-offs
 
 **Protection vs. Mass**
-More members means more contact points, better load distribution, more energy absorption. But more members means more mass. Your 300 g budget is tight. You must find the minimum member count that satisfies impact requirements.
+More members means more contact points, better load distribution, more energy absorption. But more members means more mass. Hence the minimum member count that satisfies impact requirements is needed.   
 
 **Protection vs. Aerodynamic Performance**
-Cage members add frontal area and create turbulence. Cables are thin and have minimal drag. Rods are thicker and contribute more drag. The rotor performance is also affected by the cage obstructing the inflow from above and the downwash below. Tests on various cage designs suggest that a well-designed open tensegrity cage reduces hover efficiency by 5 to 15 percent compared to an uncaged drone. This increases power consumption and reduces battery life.
+Cage members add frontal area and create turbulence. Cables are thin and have minimal drag. Rods are thicker and contribute more drag. The rotor performance is also affected by the cage obstructing the inflow from above and the downwash below. This increases power consumption and reduces battery life.   
 
 **Protection vs. Visibility**
-For camera-based inspection, the cage members must not obstruct the camera field of view for critical viewing angles. You must understand the camera's field of view and ensure no strut permanently blocks the line of sight to the pipe wall.
-
-**Protection vs. Rigidity**
-Counterintuitively, a softer cage is better for impact performance (lower peak force) but worse for repeated impact performance (a softer structure deforms more and may reach its elastic limit sooner). There is an optimal intermediate stiffness that minimizes peak force while maintaining elastic behavior.
-
----
+For camera-based inspection, the cage members must not obstruct the camera field of view for critical viewing angles. The structure must be attached ensuring the unobstructed FOV.   
 
 ## 3.4 Comparison with Rigid Cages
 
-First, mass. A rigid cage that can survive repeated impacts at 4 m/s will be significantly heavier than 300 g, because it must have sufficient section modulus to resist bending without yielding. A tensegrity cage can absorb the same energy elastically with less material mass.
+- **Mass:** A rigid cage that can survive repeated impacts will be significantly heavier than what can be accomodated, because it must have sufficient section modulus to resist bending without yielding. A tensegrity cage can absorb the same energy elastically with less material mass.
 
-Second, transmitted force. A rigid cage transmits the impact force to the drone body as a near-instantaneous impulse. The impact duration is very short (milliseconds), meaning the average force during impact is high. Your drone body must withstand this impulse. A tensegrity cage extends the impact duration (because it deforms elastically before rebounding), which reduces peak force even at the same impact energy. This is the physics of crumple zones applied to drone cages.
+- **Transmitted Force:** A rigid cage transmits the impact force to the drone body as a near-instantaneous impulse. The impact duration is very short (milliseconds), meaning the average force during impact is high. This drone body must withstand this impulse. A tensegrity cage extends the impact duration (because it deforms elastically before rebounding), which reduces peak force even at the same impact energy.
 
-Third, entrapment. A rigid cage with flat or angular faces will wedge against the cylindrical pipe wall during a glancing strike. A rounded tensegrity structure will deflect and slide away.
-
-The disadvantage of tensegrity over rigid cages is complexity of analysis and manufacturing. Tensegrity behavior is geometrically nonlinear, which requires more sophisticated analysis tools. Assembly requires precisely setting pretension levels, which adds to manufacturing complexity.
-
----
+- The disadvantage of tensegrity over rigid cages is complexity of analysis and manufacturing. Tensegrity behavior is geometrically nonlinear, which requires more sophisticated analysis tools. Assembly requires precisely setting pretension levels, which adds to manufacturing complexity.
 
 # SECTION 4: MEASUREMENT AND DATA COLLECTION
 
@@ -711,6 +701,7 @@ $F_{\text{transport}} = 10gm_{\text{cage}} = 10 \times 9.81 \times 2.5 = 245.25~
 
 This is generally much lower than the impact load cases and is unlikely to govern the design. However, it needs to be checked that the drone-to-cage attachment does not loosen or fret under the repeated low-amplitude vibration of transport.
 ---
+
 # SECTION 7: STRUCTURAL MODELLING
 ---
 ## 7.1 Free Body Diagrams for Tensegrity
@@ -836,6 +827,7 @@ This gives the minimum required prestress. The maximum prestress is bounded by t
 
 You select a prestress level between these bounds, typically at 1.5 to 2 times the minimum required prestress to provide a margin against unexpected loads.
 ---
+
 # SECTION 8: DESIGN MATHEMATICS
 ## 8.1 Member Sizing Approach
 Member sizing follows this sequence:
@@ -1021,6 +1013,7 @@ Justification: You must be able to absorb twice the calculated design impact ene
 **Transmitted force to drone body: SF = 1.5**
 Justification: The drone body failure force is well-characterized (you measure it), and the consequence of failure is loss of mission rather than injury, so a lower factor is acceptable here.
 ---
+
 # SECTION 9: MATERIAL SELECTION
 ## 9.1 Material Selection Framework
 The material selection is to be doen for two completely different parts of the cage:
@@ -1704,6 +1697,7 @@ Strut vs. stress: 200 / 16.2 = 12.3 (extremely conservative; stress does not gov
 Cable vs. rupture: 4100 / 945 = 4.34 (exceeds required SF = 3.5)
 Energy absorption: Need to verify from FEA
 ---
+
 # SECTION 13: SIMULATION PREPARATION
 ---
 ## 13.1 What to Validate with FEA
@@ -1779,6 +1773,7 @@ Before final design sign-off, conduct physical testing:
 
 **Fatigue test:** Subject the cage to 20,000 impact cycles at 50 percent of the design impact energy (representing grazing contacts). Inspect for cable fraying, connector loosening, or strut damage.
 ---
+
 # SECTION 14: ENGINEERING WORKFLOW
 ## 14.1 Complete Design Workflow
 The complete design workflow from mission requirements to manufactured cage is as follows.
