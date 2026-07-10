@@ -21,9 +21,7 @@ $$
 R_{\mathrm{inner,min}} = \frac{D_{\mathrm{tip\text{-}tip}}}{2} + \Delta_{\mathrm{propflex}} + \Delta_{\mathrm{deformation}}
 $$
 
-where $\Delta_{\mathrm{propflex}}$ is propeller tip flex under maximum thrust (estimate 5 to 10 mm) and $\Delta_{\mathrm{deformation}}$ is the maximum cage elastic deformation under impact (unknown at this stage, solved iteratively in Part 3).
-
----
+where $\Delta_{\mathrm{propflex}}$ is propeller tip flex under maximum thrust (estimate 5 to 10 mm) and $\Delta_{\mathrm{deformation}}$ is the maximum cage elastic deformation under impact {This is calculated iteratively.}.
 
 # PART 2: IMPACT MECHANICS
 
@@ -432,7 +430,7 @@ Converged when:
 
 Follow this sequence in order without skipping steps.
 
-1. m = m_drone + m_battery + m_payload + 0.300 (initial cage estimate)
+1. $m = m_{\mathrm{drone}} + m_{\mathrm{battery}} + m_{\mathrm{payload}} + 400g (Initial max limit for cage)$
 2. v = maximum collision speed for governing scenario
 3. KE = ½ × m × v²
 4. J = m × v × (1 + e), use e = 0.70

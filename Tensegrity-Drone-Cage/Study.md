@@ -109,7 +109,8 @@ $$
 r = \sqrt{\frac{I}{A}}
 $$
    
-When $\lambda$ is small (short column), use material strength. When $\lambda$ is large (slender column), use Euler. The transition depends on material and is given by the column curves in structural design standards.  
+When $\lambda$ is small (short column), use material strength. When $\lambda$ is large (slender column), use Euler. The transition depends on material and is given by the column curves in structural design standards.
+The recommended value of $\lambda$ for this application is between 120 and 180.  
 
 ## 2.3 Tension Members
 Tension members are cables. If a cable is put into compression, it simply goes slack and carries zero load. This is the defining constraint of cable structures.
@@ -129,7 +130,7 @@ $$
 
 where $\sigma_u$ is the ultimate tensile strength of the cable material and $SF$ is the safety factor.
 
-For cables, there is no buckling. They either carry load or they do not. This is why cables are extremely efficient in tension as we can use essentially all the material strength available. A carbon fiber rod at the same mass as a Dyneema cable will carry far less tensile load than the cable.
+For cables, there is no buckling. They either carry load or they do not. A carbon fiber rod at the same mass as a Dyneema cable will carry far less tensile load than the cable.
 
 In a tensegrity structure at rest with no external load, the cables already carry a tensile force. This load is called the Prestress or Pretension. Prestress is what holds the structure in its geometric form and is what gives tensegrity structures their inherent stiffness and stability. 
 
@@ -152,20 +153,20 @@ A tensegrity structure is stable if and only if it has a proper self-stress stat
 For design stability means:
 1. Every cable must remain in tension under all combinations of prestress and external load.
 2. Every strut must remain in compression (cables do not provide a restoring force if they go slack, which can cause the structure to collapse).
-3. The structure must have sufficient geometric stiffness from prestress to resist perturbations.
+3. The structure must have sufficient geometric stiffness from prestress to resist any slight deviations.
 
 If any cable goes slack, the structure loses a member, which changes its self-stress state, potentially destabilizing it further. Slack cables are the first failure mode to check in analysis.
 
-If any strut buckles, it loses its compressive capacity, which causes catastrophic redistribution of forces throughout the structure. Strut buckling is typically the terminal failure mode.
+If any strut buckles, it loses its compressive capacity, which causes catastrophic redistribution of forces throughout the structure. Strut buckling is the terminal failure mode.
 
 ## 2.6 Degrees of Freedom
 In a rigid structure, the degrees of freedom (DOF) are zero after constraints are applied. In a tensegrity structure, you deliberately have mechanisms that are stiffened by prestress. These mechanisms are often called infinitesimal mechanisms because they do not actually allow finite movement at zero load, only infinitesimal displacement that requires increasing force as the prestress is engaged.
 
-For your cage design, the key consequence of having infinitesimal mechanisms is that the cage will exhibit a soft initial response to impact followed by progressive stiffening as the deformation increases and the prestress forces increase. This is actually desirable for energy absorption: the gradual stiffening spreads the impact impulse over a longer time, reducing peak force on the drone.
+For the cage design, the key consequence of having infinitesimal mechanisms is that the cage will exhibit a soft initial response to impact followed by progressive stiffening as the deformation increases and the prestress forces increase. This is actually desirable for energy absorption: the gradual stiffening spreads the impact impulse over a longer time, reducing peak force on the drone.
 
-This behavior is called geometric nonlinearity. The stiffness of the structure changes as it deforms. You cannot use a simple linear spring model for your energy absorption calculations. You must either use an equivalent nonlinear spring model derived from analysis, or use simulation (FEA with large deformation enabled) for precise calculations.
+This behavior is called geometric nonlinearity. The stiffness of the structure changes as it deforms. A simple linear spring model cnanot be used for the energy absorption calculations. Therefore, either an equivalent nonlinear spring model derived from analysis, or a simulation (FEA with large deformation enabled) for precise calculations must be used.
 
-For preliminary sizing, you will use linearized analysis (treating the structure as linear about the prestressed equilibrium) and then apply a correction factor based on known tensegrity behavior. This is conservative and appropriate for a first design iteration.
+For preliminary sizing, linearized analysis is used (treating the structure as linear about the prestressed equilibrium) and then apply a correction factor based on known tensegrity behavior.
 
 ## 2.7 Load Paths
 In a conventional rigid structure, load paths follow the stiffest routes. In a tensegrity structure, load paths are more complex because the cables and struts interact through the self-stress state.
@@ -222,9 +223,7 @@ The expanded octahedron tensegrity is sometimes called the tensegrity octahedron
 **Prism-Based Tensegrity**
 A tensegrity prism is a cylindrical topology with n-fold rotational symmetry about the vertical axis. For a quadcopter cage, a prism with n = 4 (fourfold symmetry) matches the quadcopter's own fourfold symmetry, which is mechanically attractive. A 4-prism tensegrity has 8 nodes, 4 vertical struts, and a network of cables connecting them.
 
-For your application, I recommend considering a modified tensegrity prism or a combination of tensegrity ring and spoke topology, because you need a cage that is roughly spherical or cylindrical with an open interior large enough for the quadcopter.
-
----
+We are currently working with an icosahedron geometry for the cage.
 
 ## 3.2 Cage Geometries Suitable for Quadcopters
 
@@ -251,8 +250,6 @@ A tensegrity ring around the propeller disc plane only. This is the minimum prot
 
 **Recommended Geometry for This Project:**
 A modified icosahedral or expanded prismatic tensegrity sphere with the drone mounted at the center. The cage has nominal outer diameter of approximately 820 to 850 mm. This gives approximately 65 to 80 mm of clearance between the rotor tips and the cage inner surface (before deformation). This clearance is consumed by cage deformation under impact, which you will calculate in Section 6.
-
----
 
 ## 3.3 Trade-offs
 
