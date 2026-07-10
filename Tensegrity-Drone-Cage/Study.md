@@ -327,25 +327,19 @@ Test until yielding.
 
 **Design implication:** At 2 m/s collision speed with a 2.5 kg total system mass:
 
-$KE$ = 0.5x2.5x2x2 = 5$J$
+$KE$ = 0.5x2.5x2x2 = 5 $J$
 
 This is the energy your cage must absorb or redirect.   
 
 ## 4.10 Environmental Conditions
 
-Temperature affects material properties. In the pipeline interior at approximately 20 degrees Celsius, all materials are at their nominal properties and you can use room temperature data.
-
-Humidity at high levels can reduce the effective strength of carbon fiber composites (moisture absorption causes matrix softening) and can corrode aluminum connectors. Design for corrosion resistance in cable terminations and strut connectors.
-
-Vibration during transport is a low-amplitude, broadband excitation. Ensure no component can loosen under vibration (use thread-locking compounds or safety wire on all fasteners).
-
----
+Temperature affects material properties. In the pipeline interior at approximately 20 degrees Celsius, all materials are at their nominal properties and room temperature data can be used.   
 
 # SECTION 5: IMPACT MECHANICS FROM FIRST PRINCIPLES
 
 ## 5.1 Momentum
 
-Momentum is the product of mass and velocity. For a drone of mass m moving at velocity v, the linear momentum is:
+Momentum is the product of mass and velocity. For a drone of mass $m$ moving at velocity $v$, the linear momentum is:
 
 $$
 p = mv
@@ -358,33 +352,41 @@ Variables:
 
 Momentum is a vector quantity; its direction is the direction of motion.
 
-Physical interpretation: Momentum represents the quantity of motion. A heavier or faster drone has more momentum and requires a larger impulse to stop it.
+**Physical interpretation:** Momentum represents the quantity of motion. A heavier or faster drone has more momentum and requires a larger impulse to stop it.
 
-Derivation context: Newton's second law in its most fundamental form is:
+Newton's second law in its most fundamental form is:
 
 $$
 F = \frac{dp}{dt}
 $$
 
-Force equals the rate of change of momentum. This is more general than F = ma because it applies even when mass is changing. For your drone (constant mass during impact), F = m × (dv/dt) = m × a.
+Force equals the rate of change of momentum. For drone the mass during impact is constant.
 
----
+$$
+F = m \frac{dv}{dt} = ma
+$$
 
 ## 5.2 Impulse
 
 Impulse is the integral of force over time. When a cage impacts a wall, the contact force varies with time: it starts at zero, rises as the cage deforms, reaches a peak, then decreases as the drone rebounds.
 
-J = ∫ F(t) dt from t₁ to t₂
+$$
+J = \int_{t_1}^{t_2} F(t)\,dt
+$$
 
 where the integral is taken over the contact duration.
 
 By the impulse-momentum theorem:
 
-J = Δp = m × (v_final - v_initial)
+$$
+J = \Delta p = m\left(v_{\mathrm{final}} - v_{\mathrm{initial}}\right)
+$$s
 
 For a drone approaching a wall at v_approach and rebounding at v_rebound (defining away from the wall as positive):
 
-J = m × (v_rebound - (-v_approach)) = m × (v_rebound + v_approach)
+$$
+J = m\left(v_{\mathrm{rebound}} - \left(-v_{\mathrm{approach}}\right)\right) = m\left(v_{\mathrm{rebound}} + v_{\mathrm{approach}}\right)
+$$
 
 If the collision is perfectly elastic, v_rebound = v_approach. If perfectly inelastic, v_rebound = 0.
 
@@ -548,8 +550,6 @@ At E_impact = 24 J (full collision energy, conservative) and F_peak = 641 N:
 This means the cage compresses approximately 75 mm at the contact point during maximum impact. You must verify that 75 mm of compression does not allow the rotor tips to contact the wall (remember your 65 to 80 mm clearance margin target). This is a tight but feasible constraint. You may need to increase the cage size or adjust the stiffness to ensure adequate clearance.
 
 This calculation immediately tells you that the clearance margin choice is not arbitrary. It is directly derived from the expected maximum cage deflection under worst-case impact.
-
----
 
 # SECTION 6: LOAD CASES
 ## 6.1 Engineering Load Cases vs. Physical Events
