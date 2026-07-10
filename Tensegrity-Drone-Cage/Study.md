@@ -203,41 +203,26 @@ Prevention: Specify minimum bend radius for cable terminations, use swaged fitti
 
 A topology describes the connectivity of a tensegrity structure; which nodes are connected by struts, which by cables. The same topology can be realized in different geometries.  
 
-**The Simplex (Twisted Prism)**
-The simplest stable tensegrity, the 3-strut simplex, consists of 3 struts, 3 bottom cables, 3 top cables, and 3 diagonal cables connecting top to bottom nodes. It has 6 nodes total. The struts twist with respect to each other in the stable configuration.
-
-The 3-strut simplex is elegant mathematically but is not suitable for your cage because it is not symmetric enough to provide full 360-degree protection around a propeller.
-
-**The 4-Strut Simplex**
-Extending the concept to 4 struts gives a more symmetric structure. Four struts in a twisted configuration with 4 bottom cables, 4 top cables, and 4 diagonal cables. This gives 8 nodes and 12 cables. This is closer to what you need but still lacks the structural complexity for impact-resilient cage design.
-
-**Icosahedron-Based Tensegrity**
-Fuller's icosahedral tensegrity uses 6 struts arranged along the axes of a regular icosahedron. It has 12 nodes, 6 struts, and 24 cables. It is highly symmetric and has very uniform load distribution. This is mechanically excellent but geometrically complex to manufacture and difficult to integrate with the flat, axially symmetric geometry of a quadcopter.
-
-**Expanded Octahedron**
-The expanded octahedron tensegrity is sometimes called the tensegrity octahedron. It has 6 struts and either 12 or 24 cables depending on the variant. It has cubic symmetry, which means it looks the same from all three orthogonal directions. This is useful if you need uniform protection in all directions.
-
-**Prism-Based Tensegrity**
-A tensegrity prism is a cylindrical topology with n-fold rotational symmetry about the vertical axis. For a quadcopter cage, a prism with n = 4 (fourfold symmetry) matches the quadcopter's own fourfold symmetry, which is mechanically attractive. A 4-prism tensegrity has 8 nodes, 4 vertical struts, and a network of cables connecting them.
+- The Simplex (Twisted Prism)
+- The 4-Strut Simplex
+- Icosahedron-Based Tensegrity
+- Expanded Octahedron
+- Prism-Based Tensegrity
 
 We are currently working with an icosahedron geometry for the cage.
 
 ## 3.2 Cage Geometries Suitable for Quadcopters
 
-Your quadcopter envelope is defined by:
+The quadcopter envelope is defined by:
 - Motor-to-motor diagonal: 450 mm
-- Propeller diameter: 238.76 mm (9.4 inches)
-- The rotor swept disk diameter (tip-to-tip) in the diagonal direction: 450 + 238.76 ≈ 689 mm
-- In the arm direction (axis-to-axis): for a standard X-frame, the arm-to-arm distance is 450 / √2 ≈ 318 mm, so tip-to-tip in the cardinal direction is 318 + 238.76 ≈ 557 mm
+- Propeller diameter: 238.76 mm 
+- The rotor swept disk diameter (tip-to-tip) in the diagonal direction: 450 + 238.76 ≈ 688.76 mm
 
-Your cage inner diameter must exceed 689 mm. Add a clearance margin of at least 30 mm to account for propeller flex under thrust and deformation of the cage under impact. This gives a minimum inner cage dimension of approximately 750 mm in the diagonal direction.
-
-The cage outer dimension is then the inner dimension plus twice the cage member radius (which is small). For mass reasons, you want the cage to be as compact as possible.
+Therefore the cage inner diameter must exceed 689 mm.   
+Add a clearance margin of at least 30 mm to account for propeller flex under thrust and deformation of the cage under impact.   
 
 **Geometry Option 1: Spherical Tensegrity Cage**
-The cage is nominally spherical with the quadcopter centered inside. A spherical cage provides equal protection in all directions. For pipeline inspection, you will be hitting cylindrical walls, so lateral protection is most critical. A sphere is somewhat wasteful in the vertical direction because top and bottom collisions are less frequent inside a pipe.
-
-However, spheres have an important advantage: when a sphere contacts a cylindrical pipe wall, the geometry of contact is predictable and the cage rocks smoothly away from the wall rather than catching. This is the billiard ball on a pool table concept.
+The cage is nominally spherical with the quadcopter centered inside. A spherical cage provides equal protection in all directions. For pipeline inspection, you will be hitting cylindrical walls, so lateral protection is most critical. A sphere is somewhat wasteful in the vertical direction because top and bottom collisions are less frequent inside a pipe.  
 
 **Geometry Option 2: Cylindrical or Prolate Cage**
 A cylindrical cage with the drone's axis vertical. The cage protects laterally very well and is compact vertically. The problem is that a cylinder has sharp edges at top and bottom where the cylindrical wall meets the end caps, and these edges can catch on weld rings in the pipe.
@@ -245,8 +230,8 @@ A cylindrical cage with the drone's axis vertical. The cage protects laterally v
 **Geometry Option 3: Toroidal or Ring Cage**
 A tensegrity ring around the propeller disc plane only. This is the minimum protection topology. It protects against lateral wall strikes (the most common event) while being extremely lightweight and minimally intrusive. The trade-off is zero protection from top, bottom, or oblique strikes.
 
-**Recommended Geometry for This Project:**
-A modified icosahedral or expanded prismatic tensegrity sphere with the drone mounted at the center. The cage has nominal outer diameter of approximately 820 to 850 mm. This gives approximately 65 to 80 mm of clearance between the rotor tips and the cage inner surface (before deformation). This clearance is consumed by cage deformation under impact, which you will calculate in Section 6.
+**Geometry for This Project:**
+A icosahedral tensegrity structure with the drone mounted at the center. The cage has nominal outer diameter of approximately 820 to 850 mm. This gives approximately 65 to 80 mm of clearance between the rotor tips and the cage inner surface (before deformation). This clearance is consumed by cage deformation under impact.   
 
 ## 3.3 Trade-offs
 
