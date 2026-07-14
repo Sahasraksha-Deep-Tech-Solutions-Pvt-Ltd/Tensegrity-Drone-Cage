@@ -1,6 +1,6 @@
 # SECTION 1: MISSION REQUIREMENTS DEFINITION
 ## 1.1 Why a Tensegrity Cage for an Inspection Drone
-The pipe interior is a confined cylindrical space. Turbulence from the rotor wash reflecting off curved walls, sensor latency, GPS denial, and limited pilot situational awareness all are sources to possible collisions with the walls.
+- The pipe interior is a confined cylindrical space. Turbulence from the rotor wash reflecting off curved walls, sensor latency, GPS denial, and limited pilot situational awareness all are sources to possible collisions with the walls.
 
 When contact happens, the rotor blades are the most vulnerable component on the drone. A single blade strike against a pipe wall at even 1 m/s can shatter the blade, unbalances the rotor, causes a violent yaw moment, and crashes the drone. Without protection, one contact event ends the mission and likely destroys the drone.
 
@@ -321,17 +321,17 @@ Test until yielding.
 
 **Design implication:** If the drone body breaks at 500 N of lateral force, your cage must limit the peak transmitted force to below 500 N with a safety factor. This is a hard requirement that constrains your cage stiffness design.  
 
-## 4.9 Expected Operating Speed
+## 4.8 Expected Operating Speed
 
 **Need:** The operating speed directly determines the kinetic energy available in a collision.For an 2m/s target collision speed. Design for the collision speed, not the maximum flight speed, because the drone slows down before wall contact in most scenarios.
 
 **Design implication:** At 2 m/s collision speed with a 2.5 kg total system mass:
 
-$KE$ = 0.5x2.5x2x2 = 5 $J$
+$KE$ = 0.5 x 2.5 x 2 x 2 = 5 J
 
 This is the energy your cage must absorb or redirect.   
 
-## 4.10 Environmental Conditions
+## 4.9 Environmental Conditions
 
 Temperature affects material properties. In the pipeline interior at approximately 20 degrees Celsius, all materials are at their nominal properties and room temperature data can be used.   
 
@@ -388,11 +388,11 @@ $$
 J = m\left(v_{\mathrm{rebound}} - \left(-v_{\mathrm{approach}}\right)\right) = m\left(v_{\mathrm{rebound}} + v_{\mathrm{approach}}\right)
 $$
 
-If the collision is perfectly elastic, v_rebound = v_approach. If perfectly inelastic, v_rebound = 0.
+If the collision is perfectly elastic, $v_{\mathrm{rebound}} = v_{\mathrm{approach}}$. If perfectly inelastic, v_rebound = 0.
 
-For your tensegrity cage, the impact is partially elastic. The cage stores energy elastically and returns most of it on rebound. Define the coefficient of restitution e:
+In reality the impact is partially elastic. The cage stores energy elastically and returns most of it on rebound. Define the coefficient of restitution e:
 
-e = v_rebound / v_approach
+$e = v_{\mathrm{rebound}} / v_{\mathrm{approach}}$
 
 For a well-designed tensegrity cage, e is approximately 0.6 to 0.8 (based on literature on elastic impact structures). For a rigid cage, e is lower, approximately 0.3 to 0.5, because more energy is dissipated.
 
@@ -407,8 +407,6 @@ J = 3 × 4 × (1 + 0.7) = 3 × 4 × 1.7 = 20.4 N·s
 This is the total impulse the wall exerts on the drone during the collision.
 
 Physical interpretation: The impulse is what changes the drone's momentum. A higher coefficient of restitution means more rebound velocity, which means higher impulse for the same approach velocity. This seems counterintuitive: a bouncier collision has a larger impulse than a dead stop. But the physics is correct. The dead-stop collision has Δp = m × v_approach, while the fully elastic collision has Δp = 2 × m × v_approach. The elastic collision has twice the impulse but also twice the energy return.
-
----
 
 ## 5.3 Kinetic Energy
 
@@ -1760,6 +1758,7 @@ Before final design sign-off, conduct physical testing:
 ---
 
 # SECTION 14: ENGINEERING WORKFLOW
+
 ## 14.1 Complete Design Workflow
 The complete design workflow from mission requirements to manufactured cage is as follows.
 
@@ -1768,23 +1767,19 @@ The complete design workflow from mission requirements to manufactured cage is a
 - Identify all collision scenarios. 
 - Set quantitative performance metrics. 
 
-Based on the above produce the mission requirements document.
-
 **Phase 2: Measurements**
 - Measure all drone parameters. 
 - Weigh the drone, battery, and payload separately. 
 - Measure CG location. 
 - Measure motor-to-motor span and verify propeller diameter. 
-- Identify drone body damage threshold by testing or analysis. 
+- Identify drone body damage threshold by analysis. 
 
-This phase produces a drone parameter data sheet.
+Based on the acquired information prepare the drone parameter data sheet.
 
 **Phase 3: Impact Load Calculation**
 - Calculate kinetic energy for each collision scenario. 
 - Calculate impulse and peak force. 
-- Establish a load case table with load factors applied. 
-
-This phase produces the design load envelope.
+- Establish a load case table with load factors applied.  
 
 **Phase 4: Cage Geometry Selection**
 - Select topology. 
@@ -1792,24 +1787,17 @@ This phase produces the design load envelope.
 - Select outer diameter. 
 - Choose number of struts and cables. 
 
-This phase produces the cage topology and nominal geometry.
-
 **Phase 5: Structural Analysis**
 - Build the equilibrium matrix. 
 - Find the self-stress state. 
 - Apply each load case and find member forces. 
 - Size members for strength, buckling, and mass. 
 - Verify that all cable tensions remain positive under all load cases.
-- Verify total mass is within budget and iterate as needed. 
-
-This phase produces member sizes and prestress level.
+- Verify total mass is within budget and iterate as needed.    
 
 **Phase 6: Material Selection**
 - Confirm material selection against the requirements. 
-- Source commercial materials. 
-- Verify availability and cost. 
-
-This phase produces a materials list.
+- Verify the accusition procedure and sources.   
 
 **Phase 7: Connector Design**
 - Design the node connectors that join strut ends to cables.
@@ -1819,9 +1807,7 @@ This phase produces a materials list.
 - Build the full FEA model. 
 - Run eigenvalue buckling, static nonlinear, modal, and explicit impact analyses. 
 - Compare with hand calculations. 
-- Revise design if necessary. 
-
-This phase validates the structural design.
+- Revise design if necessary.  
 
 **Phase 9: Detailed CAD and Drawing**
 - Model the final cage in CAD. 
@@ -1840,18 +1826,18 @@ This phase validates the structural design.
 - Compare with simulation predictions and if results diverge significantly, revise the model and repeat.
 
 **Phase 12: Mission Qualification**
-Conduct full-mission simulation testing in a representative pipe section. Verify that the drone can complete a realistic inspection mission without cage failure.
----
-## 14.2 Calculation Sequence
-When you sit down to do the math, do it in this order:
+Conduct full-mission simulation testing in a representative pipe section. Verify that the drone can complete a realistic inspection mission without cage failure.    
 
-1. Total system mass m (including cage estimate)
-2. Maximum collision velocity v from each scenario
-3. Kinetic energy KE for each scenario; identify the governing case
-4. Impulse J for governing case (using assumed e)
-5. Cage stiffness k_required from energy balance
-6. Contact duration Δt from stiffness (iterate with step 7)
-7. Peak force F_peak from impulse and contact duration (iterate with step 6)
+## 14.2 Calculation Sequence
+The complete mathematics to be done:
+
+1. Total system mass $m$ including cage estimate
+2. Maximum collision velocity $v$ from each scenario
+3. Kinetic energy $KE$ for each scenario; identify the governing case
+4. Impulse $J$ for governing case (using assumed $e$)
+5. Cage stiffness $k_{required}$ from energy balance
+6. Contact duration $\Delta t$ from stiffness
+7. Peak force F_peak from impulse and contact duration
 8. Apply load factor → F_design
 9. Cage diameter from propeller geometry + clearance margin (including deformation = F_design / k_required)
 10. Equilibrium matrix for selected topology → member force distribution
