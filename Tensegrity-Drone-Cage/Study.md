@@ -1,6 +1,6 @@
 # SECTION 1: MISSION REQUIREMENTS DEFINITION
 ## 1.1 Why a Tensegrity Cage for an Inspection Drone
-- The pipe interior is a confined cylindrical space. Turbulence from the rotor wash reflecting off curved walls, sensor latency, GPS denial, and limited pilot situational awareness all are sources to possible collisions with the walls.
+The pipe interior is a confined cylindrical space. Turbulence from the rotor wash reflecting off curved walls, sensor latency, GPS denial, and limited pilot situational awareness all are sources to possible collisions with the walls.
 
 When contact happens, the rotor blades are the most vulnerable component on the drone. A single blade strike against a pipe wall at even 1 m/s can shatter the blade, unbalances the rotor, causes a violent yaw moment, and crashes the drone. Without protection, one contact event ends the mission and likely destroys the drone.
 
@@ -51,8 +51,7 @@ The drone in its cage is transported to the site in a vehicle. It may be placed 
 
 ## 1.5 Performance Metrics
 
-- **Cage Clearance Margin:** The minimum distance between the outermost rotor arc and the inner face of any cage member must be positive under maximum elastic deformation.
- The rotor diameter is 9.4 inches (238.76 mm), motor-to-motor diagonal is 450 mm. The motors are at the tips of the diagonal, so the rotor tip-to-tip dimension in the diagonal direction is 450 + 238.76 = 688.76 mm. The cage inner clearance to exceed this plus a safety margin.
+- **Cage Clearance Margin:** The minimum distance between the outermost rotor arc and the inner face of any cage member must be positive under maximum elastic deformation. The rotor diameter is 9.4 inches (238.76 mm), motor-to-motor diagonal is 450 mm. The motors are at the tips of the diagonal, so the rotor tip-to-tip dimension in the diagonal direction is 450 + 238.76 = 688.76 mm. The cage inner clearance to exceed this plus a safety margin.
 
 - **Peak Transmitted Force:** Measured in Newtons. Must be below the damage threshold of the drone body.
 
@@ -1009,10 +1008,10 @@ Cables must resist tension; high tensile strength and low mass are primary.
 
 The key design variables for material comparison in a mass-constrained structure are specific strength and specific stiffness:
 
-Specific strength = σ_u / ρ (strength per unit density, units: N·m/kg = m²/s²)
-Specific stiffness = E / ρ (stiffness per unit density)
+Specific strength = σ_u / $\rho$ (strength per unit density, units: N·m/kg = m²/s²)
+Specific stiffness = E / $\rho$ (stiffness per unit density)
 
-where ρ is material density.
+where $\rho$ is material density.
 
 These allow you to compare materials fairly on a per-unit-mass basis.
 
@@ -1027,7 +1026,7 @@ Typical properties for a medium-modulus unidirectional CFRP tube:
 - Young's Modulus (axial): 100 to 150 GPa (fiber-dominated)
 - Tensile strength (axial): 1500 to 2000 MPa
 - Compressive strength (axial): 400 to 700 MPa (lower due to fiber micro-buckling)
-- Specific stiffness: E/ρ ≈ 65 to 100 GPa/(g/cm³)
+- Specific stiffness: E/$\rho$ ≈ 65 to 100 GPa/(g/cm³)
 
 The tube form is most practical. Commercial 3K and 6K wound carbon fiber tubes are available in standard diameters from 5 mm to 20 mm with various wall thicknesses.
 
@@ -1037,7 +1036,7 @@ Limitations:
 - Joints between carbon fiber and metal fittings require careful design to avoid galvanic corrosion and to manage the stress concentration at the interface
 - Carbon fiber is brittle; it does not yield before fracture. Failure is sudden.
 
-Specific properties calculation example: For a CFRP tube with E = 120 GPa and ρ = 1.55 g/cm³ = 1550 kg/m³:
+Specific properties calculation example: For a CFRP tube with E = 120 GPa and $\rho$ = 1.55 g/cm³ = 1550 kg/m³:
 
 Specific stiffness = 120 × 10⁹ / 1550 = 77.4 × 10⁶ m²/s² = 77.4 MN·m/kg
 
@@ -1145,9 +1144,9 @@ The recommendation: Use Dyneema for primary load-carrying cables where weight is
 
 ## 9.8 Trade Study Matrix
 
-For strut material selection, compare using specific stiffness (because buckling is governed by E/ρ) and specific compressive strength:
+For strut material selection, compare using specific stiffness (because buckling is governed by E/$\rho$) and specific compressive strength:
 
-Material | ρ (g/cm³) | E (GPa) | E/ρ (GPa·cm³/g) | σ_c (MPa) | σ_c/ρ
+Material | $\rho$ (g/cm³) | E (GPa) | E/$\rho$ (GPa·cm³/g) | σ_c (MPa) | σ_c/$\rho$
 CFRP tube | 1.55 | 120 | 77.4 | 500 | 323
 Al 7075-T6 | 2.80 | 71 | 25.4 | 500 | 179
 Ti-6Al-4V | 4.43 | 114 | 25.7 | 880 | 199
@@ -1157,7 +1156,7 @@ CFRP is the clear winner for strut material. The only reason to deviate is cost,
 
 For cable material selection, compare using specific tensile strength:
 
-Material | ρ (g/cm³) | σ_u (MPa) | σ_u/ρ (MPa·cm³/g)
+Material | $\rho$ (g/cm³) | σ_u (MPa) | σ_u/$\rho$ (MPa·cm³/g)
 Dyneema SK75 | 0.97 | 3600 | 3711
 Kevlar 49 | 1.44 | 2800 | 1944
 PBO (Zylon) | 1.54 | 5800 | 3766
@@ -1349,8 +1348,6 @@ Consequence if wrong: CFRP is strongly anisotropic. A tube wound at ±45 degrees
 
 # SECTION 12: EXAMPLE FULL DESIGN
 
----
-
 ## 12.1 Drone Parameters (Confirmed for This Example)
 
 - Total drone mass (with battery, payload): 2.5 kg
@@ -1361,8 +1358,6 @@ Consequence if wrong: CFRP is strongly anisotropic. A tube wound at ±45 degrees
 - Propeller tip-to-tip diagonal: 450 + 238.76 = 688.76 mm
 - Maximum collision speed: 4 m/s
 - Maximum expected drop height: I will assume 1.0 m for this example
-
----
 
 ## 12.2 Cage Geometry Selection
 
@@ -1584,7 +1579,7 @@ Allowable = 500 / 2.5 = 200 MPa (CFRP compressive strength 500 MPa, SF = 2.5)
 
 Volume = A × L = 49.5 × 400 = 19,800 mm³ = 19.8 cm³
 
-Mass = ρ × V = 1.55 g/cm³ × 19.8 cm³ = 30.7 g per strut
+Mass = $\rho$ × V = 1.55 g/cm³ × 19.8 cm³ = 30.7 g per strut
 
 For 6 struts: 6 × 30.7 = 184 g
 
@@ -1634,11 +1629,11 @@ Safety factor check: 4100 / 945 = 4.34. Comfortably above the required 3.5. Good
 
 Cable linear density for 1.5 mm Dyneema: approximately 0.00087 g/mm (0.87 g/m for 1.5 mm)
 
-Strictly, linear density = ρ × A = 0.97 g/cm³ × 1.77 mm² = 0.97 g/cm³ × 0.0177 cm² = 0.01717 g/cm = 0.1717 g/m
+Strictly, linear density = $\rho$ × A = 0.97 g/cm³ × 1.77 mm² = 0.97 g/cm³ × 0.0177 cm² = 0.01717 g/cm = 0.1717 g/m
 
-Wait, let me redo this properly. ρ = 0.97 g/cm³ = 0.97 × 10⁻³ g/mm³. A = 1.77 mm².
+Wait, let me redo this properly. $\rho$ = 0.97 g/cm³ = 0.97 × 10⁻³ g/mm³. A = 1.77 mm².
 
-Linear density = ρ × A = 0.97 × 10⁻³ × 1.77 = 1.72 × 10⁻³ g/mm = 1.72 g/m
+Linear density = $\rho$ × A = 0.97 × 10⁻³ × 1.77 = 1.72 × 10⁻³ g/mm = 1.72 g/m
 
 Total cable length = 24 cables × 500 mm average = 12,000 mm = 12 m
 
