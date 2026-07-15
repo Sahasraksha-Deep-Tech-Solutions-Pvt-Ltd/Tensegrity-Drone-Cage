@@ -656,31 +656,33 @@ $F_{\text{transport}} = 10gm_{\text{cage}} = 10 \times 9.81 \times 3 = 294.3$ N
 This is generally much lower than the impact load cases and is unlikely to govern the design. However, it needs to be checked that the drone-to-cage attachment does not loosen or fret under the repeated low-amplitude vibration of transport.    
 
 # SECTION 7: STRUCTURAL MODELLING
----
+
 ## 7.1 Free Body Diagrams for Tensegrity
 
-A free body diagram (FBD) isolates a body or component, shows all forces acting on it, and allows you to apply equilibrium equations to find unknown forces.
-
-For a tensegrity structure, you draw FBDs at the nodes. Each node has cables and possibly a strut end connected to it. The forces acting at the node are:
+For a tensegrity structure, the FBDs are prepared for the nodes. Each node has 4 cables and a strut end connected to it. The forces acting at the node are:
 - Tensile force from each cable connected to that node, directed along the cable toward the other end
 - Compressive force from the strut end, directed along the strut toward the other end
 - External applied load (if that node is loaded)
 
 At static equilibrium, the sum of all forces at each node is zero:
 
-ΣF_x = 0
-ΣF_y = 0
-ΣF_z = 0
+$$
+\sum F_x = 0
+$$
 
-This gives three equations per node. For a structure with n nodes, you have 3n equations.
+$$
+\sum F_y = 0
+$$
 
-The unknowns are the member forces (one scalar per member). For b members, you have b unknowns.
+$$
+\sum F_z = 0
+$$
 
-If b = 3n (minus 6 for rigid body DOF in 3D, so b = 3n - 6 for a statically determinate structure), the system is uniquely solvable.
+This gives three equations per node. For a structure with $n$ nodes, there are $3n$ equations. The unknowns are the member forces (one scalar per member). For $b$ members, $b$ unknowns.
 
-For a tensegrity structure with a self-stress state, b > 3n - 6, which means the system is overconstrained. There are more unknowns than equations, which means you cannot solve for member forces from equilibrium alone. You need the compatibility equations (relating deformations to forces through material stiffness) to complete the solution. This is the fundamental reason tensegrity analysis is more complex than truss analysis.
+If $b = 3n$, so $b = 3n - 6$ for a statically determinate structure, (minus 6 for rigid body DOF in 3D) the system is uniquely solvable.
 
----
+For a tensegrity structure with a self-stress state, $b > 3n - 6$, which means the system is overconstrained. There are more unknowns than equations, which means it cannot be solved for member forces from equilibrium alone. We need the compatibility equations (relating deformations to forces through material stiffness) to complete the solution.  
 
 ## 7.2 The Equilibrium Matrix
 
