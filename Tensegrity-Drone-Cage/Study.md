@@ -696,12 +696,12 @@ $$
 
 where $r_{i}$ and $r_{k}$ are the position vectors of nodes $i$ and $k$.
 
-The contribution of member $j$ to the force balance at node $i$ is $t_j\hat{\mathbf{u}}_j$ , where t_j is the member force (positive for tension).
+The contribution of member $j$ to the force balance at node $i$ is $t_j\hat{\mathbf{u}}_j$ , where $t_{j}$ is the member force (positive for tension).
 
 Assembling this for all members and all nodes gives the equilibrium equation:
 
 $$
-\mathbf{A}\mathbf{t} = \mathbf{f}_{\mathrm{ext}}
+\mathbf{A} \times \mathbf{t} = \mathbf{f}_{\mathrm{ext}}
 $$
 
 where:
@@ -709,21 +709,23 @@ where:
 - $t$ is the $(b \times 1)$ vector of member forces
 - $f_{ext}$ is the $(3n \times 1)$ vector of external forces at nodes
 
-For a self-stress state (no external forces), $\mathbf{A}\mathbf{t}$ = 0, and $t$ is in the null space of $\mathbf{A}$.     
+For a self-stress state (no external forces), $\mathbf{A} \times \mathbf{t}$ = 0, and $t$ is in the null space of $\mathbf{A}$.     
 
 ## 7.3 Static Equilibrium Analysis
 
-For a preliminary static analysis, assume the tensegrity behaves linearly about its prestressed equilibrium. Then for an applied external load ΔF at a node, the change in member forces $\Delta t$ is:
+For a preliminary static analysis, taking an assumption that the tensegrity behaves linearly about its prestressed equilibrium. Then for an applied external load $\Delta F$ at a node, the change in member forces $\Delta t$ is   
 
-$\Delta t$ = A⁺ × ΔF + S × λ
+$$
+\Delta \mathbf{t} = \mathbf{A}^{*} \times \Delta \mathbf{F} + \vec{S} \times \boldsymbol{\lambda}
+$$
 
-where A⁺ is the pseudoinverse of A, S is the self-stress state vector, and λ is a scalar that adjusts the prestress level.
+where $\mathbf{A}^{*}$ is the pseudoinverse of $\mathbf{A}$, $\vec{S}$ is the self-stress state vector, and $\boldsymbol{\lambda}$ is a scalar that adjusts the prestress level.
 
 The condition for no cable to go slack is:
 
-t_j,prestress + $\Delta t$_j ≥ 0 for all cable members j
+$t_{j,\mathrm{prestress}} + \Delta t_{j} \geq 0 $ for all cable members $j$
 
-This is the cable slack condition. If any $\Delta t$_j is sufficiently negative that it cancels the prestress tension, that cable goes slack, and the linear analysis is invalid. You must increase the prestress level until all cables remain in tension under all load cases.
+This is the cable slack condition. If any $\Delta t_{j}$ is sufficiently negative that it cancels the prestress tension, that cable goes slack, and the linear analysis is invalid. You must increase the prestress level until all cables remain in tension under all load cases.
 
 ---
 
