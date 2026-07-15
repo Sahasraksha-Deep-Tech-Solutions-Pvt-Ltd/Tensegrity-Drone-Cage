@@ -315,7 +315,7 @@ Test until yielding.
 
 **Design implication:** At 3 m/s collision speed with a 3 kg total system mass:
 
-$KE = \frac{1}{2} \times 3 \times 3^2 J$   
+$KE = \frac{1}{2} \times 3 \times 3^2~J$   
 
 ## 4.9 Environmental Conditions
 
@@ -366,9 +366,9 @@ By the impulse-momentum theorem:
 
 $$
 J = \Delta p = m\left(v_{\mathrm{final}} - v_{\mathrm{initial}}\right)
-$$s
+$$
 
-For a drone approaching a wall at v_approach and rebounding at v_rebound (defining away from the wall as positive):
+For a drone approaching a wall at $v_{\mathrm{approach}}$ and rebounding at v_rebound (defining away from the wall as positive):
 
 $$
 J = m\left(v_{\mathrm{rebound}} - \left(-v_{\mathrm{approach}}\right)\right) = m\left(v_{\mathrm{rebound}} + v_{\mathrm{approach}}\right)
@@ -380,160 +380,150 @@ In reality the impact is partially elastic. The cage stores energy elastically a
 
 $e = v_{\mathrm{rebound}} / v_{\mathrm{approach}}$
 
-For a well-designed tensegrity cage, e is approximately 0.6 to 0.8 (based on literature on elastic impact structures). For a rigid cage, e is lower, approximately 0.3 to 0.5, because more energy is dissipated.
+For a well-designed tensegrity cage, e is approximately 0.6 to 0.8.
 
-Then:
+$$
+J = m~\times~v_{\mathrm{approach}}~\times~(1 + e)
+$$
 
-J = m × v_approach × (1 + e)
+At $m$ = 3 kg, $v_{\mathrm{approach}}$ = 3 m/s, $e$ = 0.7
 
-At m = 3 kg, v_approach = 4 m/s, e = 0.7:
-
-J = 3 × 4 × (1 + 0.7) = 3 × 4 × 1.7 = 20.4 N·s
+$J$ = 15.3 Ns   
 
 This is the total impulse the wall exerts on the drone during the collision.
 
-Physical interpretation: The impulse is what changes the drone's momentum. A higher coefficient of restitution means more rebound velocity, which means higher impulse for the same approach velocity. This seems counterintuitive: a bouncier collision has a larger impulse than a dead stop. But the physics is correct. The dead-stop collision has Δp = m × v_approach, while the fully elastic collision has Δp = 2 × m × v_approach. The elastic collision has twice the impulse but also twice the energy return.
+**Physical interpretation:** The impulse is what changes the drone's momentum. A higher coefficient of restitution means more rebound velocity, which means higher impulse for the same approach velocity. The dead-stop collision has $\Delta p = m v_{\mathrm{approach}}$ , while the fully elastic collision has $\Delta p = 2m v_{\mathrm{approach}}$ . The elastic collision has twice the impulse but also twice the energy return.
 
 ## 5.3 Kinetic Energy
 
 The kinetic energy of the drone approaching a wall is:
 
-KE = ½ × m × v²
+$$
+KE = \frac{1}{2}mv^2
+$$   
 
-At m = 3 kg, v = 4 m/s:
+At $m$ = 3 kg, $v$ = 3 m/s:
 
-KE = ½ × 3 × 16 = 24 J
+$KE$ = 13.5 J    
 
-At v = 2 m/s:
-
-KE = ½ × 3 × 4 = 6 J
-
-This energy must go somewhere during the collision. It is distributed between:
+This energy is distributed between:
 1. Elastic strain energy stored in the cage structure (recoverable, returned to kinetic energy on rebound)
 2. Plastic deformation work (permanent deformation of cage members, non-recoverable)
-3. Vibration energy (the structure vibrates after impact)
-4. Heat (from internal friction in cable fibers)
-5. Sound (small, usually negligible)
+3. Vibration energy {will be considered later}
+4. Heat {Due to friction} {will be considered later, usually negligible for such low energies}
+5. Sound {small, usually negligible}
 
-Your design intent is to make category 1 dominant and categories 2 through 5 negligible for collisions within the design envelope. This means the cage deforms elastically and returns most energy to the drone as rebound kinetic energy.
-
----
+The design aim here is to make a cage which deforms elastically and returns most energy to the drone as rebound kinetic energy.    
 
 ## 5.4 Energy Absorption
 
 The energy absorbed by the cage is the difference between the kinetic energy approaching and the kinetic energy on rebound:
 
-E_absorbed = ½ × m × v_approach² - ½ × m × v_rebound²
-E_absorbed = ½ × m × (v_approach² - v_rebound²)
-E_absorbed = ½ × m × v_approach² × (1 - e²)
+$$
+E_{\mathrm{absorbed}} = \frac{1}{2}m\left(v_{\mathrm{approach}}^2 - v_{\mathrm{rebound}}^2\right)
+$$
 
-At m = 3 kg, v_approach = 4 m/s, e = 0.7:
+$$
+E_{\mathrm{absorbed}} = \frac{1}{2}m v_{\mathrm{approach}}^2\left(1-e^2\right)
+$$
 
-E_absorbed = ½ × 3 × 16 × (1 - 0.49) = 24 × 0.51 = 12.24 J
+At $m$ = 3 kg, $v_{\mathrm{approach}}$ = 3 m/s, $e$ = 0.7   
 
-So approximately 12 J is absorbed by the cage (stored as elastic strain energy and then dissipated through material damping) and 12 J is returned to the drone as rebound velocity.
+$E_{\mathrm{absorbed}}$ = 6.885 $\approx$ 7 J
 
-The cage must be able to store this 12 J as elastic strain energy without any member reaching its failure stress. This is your energy absorption requirement.
+So approximately 7 J is absorbed by the cage (stored as elastic strain energy and then dissipated through material damping) and 6.5 J is returned to the drone as rebound velocity.
 
-Physical interpretation: Energy absorption is what protects the drone. The more energy the cage absorbs (and then returns, in the elastic case), the less violent the deceleration experienced by the drone body and its electronics.
-
----
+The cage must be able to store this 7 J as elastic strain energy without any member reaching failure stress.    
 
 ## 5.5 Contact Duration
 
-The contact duration Δt is the time during which the cage and wall are in contact. This is a critical parameter because it determines the peak force from a given impulse.
+The contact duration $\Delta t$ is the time during which the cage and wall are in contact. It determines the peak force from a given impulse.
 
-For a linear elastic spring of stiffness k impacting a rigid wall at velocity v:
+For a linear elastic spring of stiffness $k$ impacting a rigid wall at velocity $v$, the system is equivalent to a mass-spring system. The contact duration for a half-sine force pulse (which is the approximate shape for elastic impact) is:
 
-The system is equivalent to a mass-spring system. The contact duration for a half-sine force pulse (which is the approximate shape for elastic impact) is:
-
-Δt = π × √(m / k)
+$$
+\Delta t = \pi \sqrt{\frac{m}{k}}
+$$
 
 Variables:
-- Δt: contact duration (s)
-- m: system mass (kg)
-- k: effective stiffness of the cage (N/m)
+- $\Delta t$: contact duration (s)
+- $m$: system mass (kg)
+- $k$: effective stiffness of the cage (N/m)
 
-Derivation: When the spring contacts the wall, the drone decelerates. The equation of motion during contact is:
+**Physical interpretation:** A softer cage (lower k) has a longer contact duration. A longer contact duration for the same impulse means a lower peak force.
 
-m × ẍ = -k × x
+**Assumptions:** 
+- The wall is rigid and infinitely massive, which is valid for a steel pipe wall. 
+- Linear elastic behavior of the cage, which is an approximation. 
+- Tensegrity structures have progressive stiffening, so the effective k increases during impact. This means the actual contact duration may be shorter and the peak force higher than the linear estimate. This is a reason to use the linear estimate conservatively (choosing a k that corresponds to the stiffened state).
 
-where x is the compression of the spring from the contact point.
-
-This is simple harmonic motion with angular frequency ω = √(k/m). The contact duration is half the period of oscillation:
-
-Δt = T/2 = π/ω = π × √(m/k)
-
-Physical interpretation: A softer cage (lower k) has a longer contact duration. A longer contact duration for the same impulse means a lower peak force. This is the engineering physics of padding.
-
-Assumption: This equation assumes the wall is rigid and infinitely massive, which is valid for a steel pipe wall. It also assumes linear elastic behavior of the cage, which is an approximation. Tensegrity structures have progressive stiffening, so the effective k increases during impact. This means the actual contact duration may be shorter and the peak force higher than the linear estimate. This is a reason to use the linear estimate conservatively (choosing a k that corresponds to the stiffened state).
-
-Invalid when: This equation is invalid if the drone contacts the wall at an angle (the contact geometry becomes more complex), if multiple cage members contact simultaneously, or if the impact energy exceeds the elastic capacity of the cage.
-
----
+**Invalid when:** 
+- Drone contacts the wall at an angle (the contact geometry becomes more complex)
+- If multiple cage members contact simultaneously
+- If the impact energy exceeds the elastic capacity of the cage.   
 
 ## 5.6 Deceleration
 
 The instantaneous deceleration of the drone during contact is:
 
-a(t) = F(t) / m
+$$
+a(t) = \frac{F(t)}{m}
+$$
 
-where F(t) is the instantaneous contact force and m is the system mass.
+where $F(t)$ is the instantaneous contact force and $m$ is the system mass.
 
-For a half-sine force pulse with peak force F_peak and contact duration Δt:
+For a half-sine force pulse with peak force $F_{\mathrm{peak}}$ and contact duration $\Delta t$:
 
-F(t) = F_peak × sin(π × t / Δt)
+$F(t) = F_{\mathrm{peak}} \sin\left(\frac{\pi t}{\Delta t}\right)$
 
 The average deceleration is:
 
-a_avg = J / (m × Δt)
+$a_{\mathrm{avg}} = \frac{J}{m\Delta t}$
 
-where J is the impulse.
+where $$J$ is the impulse.
 
 The peak deceleration is:
 
-a_peak = F_peak / m = (π / 2) × J / (m × Δt)
+$a_{\mathrm{peak}} = \frac{F_{\mathrm{peak}}}{m} = \frac{\pi}{2}\frac{J}{m\Delta t}$
 
-This arises because the peak of a half-sine wave is π/2 times the average of the sine wave over a half period.
+This arises because the peak of a half-sine wave is $\frac{\pi}{2}$ times the average of the sine wave over a half period.
 
-At J = 20.4 N·s, m = 3 kg, and assuming Δt = 0.05 s (50 milliseconds, a reasonable estimate for a moderately stiff tensegrity cage):
+At $J$ = 15.3 Ns, $m$ = 3 kg, and assuming $\Delta t$ = 0.03 s (30 milliseconds)
 
-a_avg = 20.4 / (3 × 0.05) = 136 m/s²
-a_peak = (π/2) × 136 = 214 m/s² ≈ 21.8 g
+$a_{\mathrm{avg}}$ = 170 m/s²
+$a_{\mathrm{peak}}$ = 267 m/s² $\approx$ 27.22 g
 
-This is the peak deceleration in g-units that the drone experiences. Your drone and its electronics must be able to withstand this deceleration. Most consumer electronics can withstand 15 to 30 g in short-duration pulses. Military-grade electronics are rated to much higher values. You need to verify that your specific drone electronics can survive the calculated peak deceleration.
-
----
+This is the peak deceleration in g-units that the drone experiences. The drone and its electronics must be able to withstand this deceleration.    
 
 ## 5.7 Peak Impact Force
 
 From the impulse and contact duration, the peak impact force for a half-sine pulse is:
 
-F_peak = (π / 2) × J / Δt
+$$
+F_{\mathrm{peak}} = \frac{\pi}{2}\frac{J}{\Delta t}
+$$
 
-Substituting J = 20.4 N·s and Δt = 0.05 s:
+Substituting $J$ = 15.3 Ns and $\Delta t$ = 0.03 s:
 
-F_peak = (π / 2) × 20.4 / 0.05 = 1.571 × 408 = 641 N
+$F_{\mathrm{peak}}$ =  801.1 N
 
-This is the peak force the cage member at the contact point experiences. The force is then transmitted through the tensegrity structure to the drone attachment points, where it is attenuated by the distributed cable network. The transmitted force to the drone body depends on the cage transmission ratio, which is determined by the cable network geometry and prestress level.
+This is the peak force the cage member at the contact point experiences. The force is then transmitted through the tensegrity structure to the drone attachment points. The transmitted force to the drone body depends on the cage transmission ratio, which is determined by the cable network geometry and prestress level.
 
-Now let us check this differently using energy. The peak force can also be estimated from energy considerations:
+The peak force can also be estimated from energy considerations:
 
-F_peak × δ_max / 2 = E_impact (for a linear spring)
+$F_{\mathrm{peak}} \times \frac{\delta_{\max}}{2} = E_{\mathrm{impact}}$ (for a linear spring)
 
-where δ_max is the maximum cage compression.
+where $\delta_{\max}$ is the maximum cage compression.
 
 Rearranging:
 
-δ_max = 2 × E_impact / F_peak
+$\delta_{\max} = 2~\frac{E_{\mathrm{impact}}}{$F_{\mathrm{peak}}}$
 
-At E_impact = 24 J (full collision energy, conservative) and F_peak = 641 N:
+At $E_{\mathrm{impact}}$ = 13.5 J (full collision energy, conservative) and $F_{\mathrm{peak}}$ = 801.1 N
 
-δ_max = 2 × 24 / 641 = 0.0749 m ≈ 75 mm
+$\delta_{\max}$ = 33.7 mm
 
-This means the cage compresses approximately 75 mm at the contact point during maximum impact. You must verify that 75 mm of compression does not allow the rotor tips to contact the wall (remember your 65 to 80 mm clearance margin target). This is a tight but feasible constraint. You may need to increase the cage size or adjust the stiffness to ensure adequate clearance.
-
-This calculation immediately tells you that the clearance margin choice is not arbitrary. It is directly derived from the expected maximum cage deflection under worst-case impact.
+This means the cage compresses approximately 35 mm at the contact point during maximum impact. It ahs to be ensured that 35 mm of compression does not allow the rotor tips to contact the wall.    
 
 # SECTION 6: LOAD CASES
 ## 6.1 Engineering Load Cases vs. Physical Events
@@ -573,9 +563,9 @@ F_drop (dynamic) = Load Factor × F_drop (static equivalent)
 
 The static equivalent force that produces the same deformation as the dynamic impact is derived from energy methods. For a linear spring:
 
-F_static_equivalent = k × δ_max
+F_static_equivalent = k × $\delta_{\max}$
 
-where δ_max is derived from energy balance. This is what you will use in your FEA as an equivalent static load.
+where $\delta_{\max}$ is derived from energy balance. This is what you will use in your FEA as an equivalent static load.
 
 ---
 
@@ -595,10 +585,10 @@ If we set the cage to absorb all this kinetically and restore elastically (e = 0
 
 E_absorbed = 24 × (1 - 0.7²) = 24 × 0.51 = 12.24 J
 
-For the peak force with Δt = 0.05 s and e = 0.7:
+For the peak force with $\Delta t$ = 0.05 s and e = 0.7:
 
 J = 3 × 4 × 1.7 = 20.4 N·s
-F_peak = (π/2) × 20.4 / 0.05 = 641 N
+$F_{\mathrm{peak}}$ = (π/2) × 20.4 / 0.05 = 641 N
 
 This 641 N is the contact force on the cage. Apply a load factor of 1.5 for dynamic uncertainty:
 
@@ -727,17 +717,17 @@ You will use this formulation in software. Tools like MATLAB or Python with NumP
 
 ## 7.3 Static Equilibrium Analysis
 
-For a preliminary static analysis, assume the tensegrity behaves linearly about its prestressed equilibrium. Then for an applied external load ΔF at a node, the change in member forces Δt is:
+For a preliminary static analysis, assume the tensegrity behaves linearly about its prestressed equilibrium. Then for an applied external load ΔF at a node, the change in member forces $\Delta t$ is:
 
-Δt = A⁺ × ΔF + S × λ
+$\Delta t$ = A⁺ × ΔF + S × λ
 
 where A⁺ is the pseudoinverse of A, S is the self-stress state vector, and λ is a scalar that adjusts the prestress level.
 
 The condition for no cable to go slack is:
 
-t_j,prestress + Δt_j ≥ 0 for all cable members j
+t_j,prestress + $\Delta t$_j ≥ 0 for all cable members j
 
-This is the cable slack condition. If any Δt_j is sufficiently negative that it cancels the prestress tension, that cable goes slack, and the linear analysis is invalid. You must increase the prestress level until all cables remain in tension under all load cases.
+This is the cable slack condition. If any $\Delta t$_j is sufficiently negative that it cancels the prestress tension, that cable goes slack, and the linear analysis is invalid. You must increase the prestress level until all cables remain in tension under all load cases.
 
 ---
 
@@ -1167,7 +1157,7 @@ From Section 7.6, the minimum required prestress in any cable is:
 
 $t_{0,\min} \ge \max_{\text{all load cases}} \left\{ -\Delta t_{\text{cable, impact}} \right\}$
 
-where Δt_cable,impact is the change in cable tension due to an impact load (which can be negative, meaning the cable tension decreases).
+where $\Delta t$_cable,impact is the change in cable tension due to an impact load (which can be negative, meaning the cable tension decreases).
 
 The maximum allowed prestress is bounded by the strut buckling condition:
 
@@ -1397,7 +1387,7 @@ For the purpose of this worked example, I will use the simpler 6-strut expanded 
 Total system mass: m = 3.0 kg
 Collision velocity: v = 4 m/s
 Coefficient of restitution: e = 0.70 (assumed)
-Contact duration: Δt = 0.05 s (assumed, to be validated)
+Contact duration: $\Delta t$ = 0.05 s (assumed, to be validated)
 
 Step 1: Kinetic energy
 
@@ -1409,7 +1399,7 @@ J = m × v × (1 + e) = 3.0 × 4 × 1.70 = 20.4 N·s
 
 Step 3: Peak force (half-sine pulse)
 
-F_peak = (π/2) × J / Δt = 1.5708 × 20.4 / 0.05 = 1.5708 × 408 = 641 N
+$F_{\mathrm{peak}}$ = (π/2) × J / $\Delta t$ = 1.5708 × 20.4 / 0.05 = 1.5708 × 408 = 641 N
 
 Step 4: Design force with load factor 1.5
 
@@ -1421,60 +1411,60 @@ E_absorbed = KE × (1 - e²) = 24 × (1 - 0.49) = 24 × 0.51 = 12.24 J
 
 Step 6: Cage maximum deformation (using linear spring model)
 
-k_cage_estimate = F_peak / δ_max, and from energy: (1/2) × k × δ² = E_absorbed
+k_cage_estimate = $F_{\mathrm{peak}}$ / $\delta_{\max}$, and from energy: (1/2) × k × δ² = E_absorbed
 
 From these two equations:
-δ_max = 2 × E_absorbed / F_peak = 2 × 12.24 / 641 = 0.0382 m = 38.2 mm
+$\delta_{\max}$ = 2 × E_absorbed / $F_{\mathrm{peak}}$ = 2 × 12.24 / 641 = 0.0382 m = 38.2 mm
 
-Wait — I used e = 0.7 for energy absorbed but then used the half-sine model for peak force. Let me reconcile. The half-sine peak force model gives F_peak in terms of impulse and duration. The energy absorbed should be:
+Wait — I used e = 0.7 for energy absorbed but then used the half-sine model for peak force. Let me reconcile. The half-sine peak force model gives $F_{\mathrm{peak}}$ in terms of impulse and duration. The energy absorbed should be:
 
-E_absorbed = (1/2) × F_peak × δ_max (for a linear spring)
+E_absorbed = (1/2) × $F_{\mathrm{peak}}$ × $\delta_{\max}$ (for a linear spring)
 
-Substituting F_peak = 641 N:
+Substituting $F_{\mathrm{peak}}$ = 641 N:
 
-δ_max = 2 × E_absorbed / F_peak = 2 × 12.24 / 641 = 38.2 mm
+$\delta_{\max}$ = 2 × E_absorbed / $F_{\mathrm{peak}}$ = 2 × 12.24 / 641 = 38.2 mm
 
 But I estimated 75 mm earlier. The discrepancy arises because I used the full kinetic energy (24 J) in the 75 mm calculation, not just the absorbed portion (12.24 J). Let me redo:
 
-Corrected cage stiffness estimate: k = F_peak / δ_max (at peak)
-From energy: (1/2) × k × δ_max² = E_absorbed = 12.24 J
-And: F_peak = k × δ_max = 641 N
+Corrected cage stiffness estimate: k = $F_{\mathrm{peak}}$ / $\delta_{\max}$ (at peak)
+From energy: (1/2) × k × $\delta_{\max}$² = E_absorbed = 12.24 J
+And: $F_{\mathrm{peak}}$ = k × $\delta_{\max}$ = 641 N
 
 From the two equations:
-δ_max = 2 × E_absorbed / F_peak = 2 × 12.24 / 641 = 0.0382 m ≈ 38 mm
-k = F_peak / δ_max = 641 / 0.0382 = 16,780 N/m ≈ 16.8 kN/m
+$\delta_{\max}$ = 2 × E_absorbed / $F_{\mathrm{peak}}$ = 2 × 12.24 / 641 = 0.0382 m ≈ 38 mm
+k = $F_{\mathrm{peak}}$ / $\delta_{\max}$ = 641 / 0.0382 = 16,780 N/m ≈ 16.8 kN/m
 
 This is your required cage stiffness: approximately 17 kN/m in the impact direction.
 
 Check deceleration:
 
-a_peak = F_peak / m = 641 / 3.0 = 213.7 m/s² ≈ 21.8 g
+a_peak = $F_{\mathrm{peak}}$ / m = 641 / 3.0 = 213.7 m/s² ≈ 21.8 g
 
 Check contact duration consistency:
 
-Δt = π × √(m / k) = π × √(3.0 / 16,780) = π × √(0.0001788) = π × 0.01337 = 0.0420 s
+$\Delta t$ = π × √(m / k) = π × √(3.0 / 16,780) = π × √(0.0001788) = π × 0.01337 = 0.0420 s
 
-This is close to my assumed 0.05 s. Iterate with Δt = 0.042 s:
+This is close to my assumed 0.05 s. Iterate with $\Delta t$ = 0.042 s:
 
-F_peak = (π/2) × 20.4 / 0.042 = 763 N
-δ_max = 2 × 12.24 / 763 = 32.1 mm
+$F_{\mathrm{peak}}$ = (π/2) × 20.4 / 0.042 = 763 N
+$\delta_{\max}$ = 2 × 12.24 / 763 = 32.1 mm
 k = 763 / 0.0321 = 23,770 N/m
-Δt_new = π × √(3.0 / 23,770) = π × 0.01123 = 0.0353 s
+$\Delta t$_new = π × √(3.0 / 23,770) = π × 0.01123 = 0.0353 s
 
-Iterate again with Δt = 0.035 s:
+Iterate again with $\Delta t$ = 0.035 s:
 
-F_peak = (π/2) × 20.4 / 0.035 = 915 N
-δ_max = 2 × 12.24 / 915 = 26.8 mm
+$F_{\mathrm{peak}}$ = (π/2) × 20.4 / 0.035 = 915 N
+$\delta_{\max}$ = 2 × 12.24 / 915 = 26.8 mm
 k = 915 / 0.0268 = 34,140 N/m
-Δt_new = π × √(3.0 / 34,140) = π × 0.00938 = 0.0295 s
+$\Delta t$_new = π × √(3.0 / 34,140) = π × 0.00938 = 0.0295 s
 
-The iteration is converging. After a few more iterations it will stabilize at approximately Δt ≈ 0.025 to 0.030 s, F_peak ≈ 1100 to 1300 N, δ_max ≈ 20 to 25 mm. This is a natural consequence of the coupled equations.
+The iteration is converging. After a few more iterations it will stabilize at approximately $\Delta t$ ≈ 0.025 to 0.030 s, $F_{\mathrm{peak}}$ ≈ 1100 to 1300 N, $\delta_{\max}$ ≈ 20 to 25 mm. This is a natural consequence of the coupled equations.
 
-The key lesson: the initial assumed Δt significantly affects the predicted force. In practice, you determine Δt from the cage stiffness, which comes from detailed structural analysis or testing. This is why the preliminary estimate is used only for initial sizing and must be validated by simulation.
+The key lesson: the initial assumed $\Delta t$ significantly affects the predicted force. In practice, you determine $\Delta t$ from the cage stiffness, which comes from detailed structural analysis or testing. This is why the preliminary estimate is used only for initial sizing and must be validated by simulation.
 
 For this example, I will proceed with a design contact duration of 0.030 s, giving:
 
-F_peak = (π/2) × 20.4 / 0.030 = 1068 N
+$F_{\mathrm{peak}}$ = (π/2) × 20.4 / 0.030 = 1068 N
 F_design = 1068 × 1.5 = 1602 N
 
 Design each cage member for a load consistent with 1602 N applied at the contact node and distributed through the cable network.    
@@ -1574,19 +1564,19 @@ For 6 struts: 6 × 30.7 = 184 g
 
 From the load analysis, the maximum cable tension under impact load is:
 
-t_cable,max = t₀ (prestress) + Δt (impact)
+t_cable,max = t₀ (prestress) + $\Delta t$ (impact)
 
 Estimate: The change in cable tension during impact is on the order of the impact force at the node distributed through the cable network. For a 6-strut tensegrity with 24 cables, the maximum tension change in any cable under a 1602 N impact is approximately:
 
-Δt_cable_max ≈ F_design / (N_cables_active × cos($\theta$)) 
+$\Delta t$_cable_max ≈ F_design / (N_cables_active × cos($\theta$)) 
 
 For N_cables_active = 6 cables contributing to resistance in the impact direction, $\theta$ = 45 degrees:
 
-Δt_cable_max ≈ 1602 / (6 × cos(45°)) = 1602 / (6 × 0.707) = 1602 / 4.24 = 378 N
+$\Delta t$_cable_max ≈ 1602 / (6 × cos(45°)) = 1602 / (6 × 0.707) = 1602 / 4.24 = 378 N
 
 The prestress t₀ must be such that no cable goes slack on the far side. On the far side from the impact, the impact tends to reduce cable tension. In a symmetric structure, the reduction on the far side equals the increase on the near side (approximately). So:
 
-t₀,min = Δt_cable_max = 378 N
+t₀,min = $\Delta t$_cable_max = 378 N
 
 Set prestress at 1.5 × minimum:
 
@@ -1594,7 +1584,7 @@ t₀ = 1.5 × 378 = 567 N
 
 Maximum cable tension:
 
-t_cable,max = t₀ + Δt_cable_max = 567 + 378 = 945 N
+t_cable,max = t₀ + $\Delta t$_cable_max = 567 + 378 = 945 N
 
 Required cable area (using Dyneema SK75, σ_u = 3600 MPa, SF = 3.5):
 
@@ -1684,8 +1674,8 @@ Expected outcome: First three natural frequencies plotted against rotor harmonic
 
 **Validation 4: Energy absorption verification**
 Objective: Confirm the cage can absorb E_absorbed = 12.24 J (from Section 12.3) elastically.
-Method: Apply displacement to the impact node corresponding to δ_max and integrate the force-displacement curve; area under the curve equals the strain energy stored.
-Expected outcome: Strain energy at δ_max ≥ E_absorbed without any member failure.
+Method: Apply displacement to the impact node corresponding to $\delta_{\max}$ and integrate the force-displacement curve; area under the curve equals the strain energy stored.
+Expected outcome: Strain energy at $\delta_{\max}$ ≥ E_absorbed without any member failure.
 ---
 ## 13.2 Multibody Dynamics Simulation
 Multibody dynamics (MBD) simulation treats the drone as a rigid body and the cage as a flexible structure connected to it.
@@ -1711,7 +1701,7 @@ Explicit time integration (as opposed to implicit) is used for very short, high-
 
 For your cage impact:
 - The contact duration is approximately 30 ms
-- An explicit simulation with 10,000 time steps would use Δt = 3 microseconds per step
+- An explicit simulation with 10,000 time steps would use $\Delta t$ = 3 microseconds per step
 
 Key settings:
 - Element type: Beam elements for struts, truss elements for cables with tension-only flag
