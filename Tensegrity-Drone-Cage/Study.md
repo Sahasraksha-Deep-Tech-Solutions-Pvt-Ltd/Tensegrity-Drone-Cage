@@ -526,10 +526,14 @@ $\delta_{\max}$ = 33.7 mm
 This means the cage compresses approximately 35 mm at the contact point during maximum impact. It ahs to be ensured that 35 mm of compression does not allow the rotor tips to contact the wall.    
 
 # SECTION 6: LOAD CASES
-## 6.1 Engineering Load Cases vs. Physical Events
-Load cases are typically multiplied by a load factor before comparison with structural capacity. The load factor accounts for uncertainty in load estimation. For aerospace applications, load factors typically range from 1.25 to 1.5 for well-characterized loads and up to 3.0 for poorly characterized dynamic loads.
----
-## 6.2 Load Case 1: Vertical Drop
+
+## 6.1 Engineering Load Cases vs. Physical Events   
+
+Load cases are typically multiplied by a load factor before comparison with structural capacity. The load factor accounts for uncertainty in load estimation. 
+In this design process we are assuming an Safety Factor $SF$ of 1.5 wherever needed.    
+
+## 6.2 Load Case 1: Vertical Drop   
+
 The drone loses thrust and falls freely, then hits the pipe floor.
 
 The impact velocity from a free fall of height h is:
@@ -540,11 +544,9 @@ $$
 
 where g = 9.81 m/s².
 
-For our case the vertile drop height will be no more than 0.4m.
+For our case the vertile drop height will be no more than 0.5m.
 
 At h = 0.5 m: $v_{\text{impact}} = 3.2132  m/s$   
-At h = 1.0 m: $v_{\text{impact}} = 4.4294  m/s$   
-At h = 2.0 m: $v_{\text{impact}} = 6.2642  m/s$   
 
 The kinetic energy at impact is:
 
@@ -554,20 +556,18 @@ where the equality holds because all gravitational potential energy converts to 
 
 For the vertical drop load case, the cage bottom is the primary contact surface. The load is applied vertically downward at the bottom of the cage.
 
-However, inside a pipe, the floor is curved. The drone does not fall onto a flat surface. The curved surface means initial contact is at a single point (assuming the cage is a sphere contacting a cylinder). This concentrates the contact force at one location, which is more severe than distributed contact.
+However, inside a pipe, the floor is curved. The drone does not fall onto a flat surface. The curved surface means initial contact is at a single point (assuming the cage faces impact at the node). This concentrates the contact force at one location, which is more severe than distributed contact.
 
-The load case is defined as: vertical impact force F_drop applied to the lowest point of the cage, with the drone accelerating downward at g before impact and decelerating to zero during contact.
+The load case is defined as vertical impact force $F_{\mathrm{drop}}$ applied to the lowest point of the cage, with the drone accelerating downward at $g$ before impact and decelerating to zero during contact.
 
-For design purposes:
-F_drop (dynamic) = Load Factor × F_drop (static equivalent)
+For design purposes; $F_{\mathrm{drop}}$ (dynamic) = $SF \times F_{\mathrm{drop}}$ (static equivalent)
 
-The static equivalent force that produces the same deformation as the dynamic impact is derived from energy methods. For a linear spring:
+The static equivalent force that produces the same deformation as the dynamic impact is derived from energy methods.    
+For a linear spring:
 
-F_static_equivalent = k × $\delta_{\max}$
+$F_{\mathrm{static~equivalent}} = k \delta_{\max}$
 
-where $\delta_{\max}$ is derived from energy balance. This is what you will use in your FEA as an equivalent static load.
-
----
+where $\delta_{\max}$ is derived from energy balance.   
 
 ## 6.3 Load Case 2: Wall Collision (Head-On)
 
