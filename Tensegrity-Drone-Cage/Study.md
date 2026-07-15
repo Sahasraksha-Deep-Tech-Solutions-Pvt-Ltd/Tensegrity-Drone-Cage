@@ -571,71 +571,66 @@ where $\delta_{\max}$ is derived from energy balance.
 
 ## 6.3 Load Case 2: Wall Collision (Head-On)
 
-The drone approaches a wall perpendicular to the wall surface at v_collision.
+The drone approaches a wall perpendicular to the wall surface at $v_{\mathrm{collision}}$.  
 
-This is the primary design load case. The cage side impacts the curved pipe wall. Contact is initially at a single point (sphere against cylinder), then spreads as the cage deforms.
+The cage side impacts the curved pipe wall. Contact is initially at a single point.
 
-The load case is: horizontal force F_wall applied inward (toward the drone center) at the lateral equator of the cage, in the direction of flight.
+The load case is: horizontal force $F_{\mathrm{wall}}$ applied inward (toward the drone center) in the direction of flight.
 
-F_wall magnitude is calculated from the impact mechanics of Section 5. For v = 4 m/s, m = 3 kg:
+$F_{\mathrm{wall}}$ magnitude is calculated from the impact mechanics. For $v$ = 3 m/s, $m$ = 3 kg
 
-KE = ½ × 3 × 4² = 24 J
+$KE$ = 13.5 J
 
-If we set the cage to absorb all this kinetically and restore elastically (e = 0.7):
+If we set the cage to absorb all this kinetically and restore elastically ($e$ = 0.7):
 
-E_absorbed = 24 × (1 - 0.7²) = 24 × 0.51 = 12.24 J
+$E_{\mathrm{absorbed}}$ = 6.885 J
 
-For the peak force with $\Delta t$ = 0.05 s and e = 0.7:
+For the peak force with $\Delta t$ = 0.03 s and $e$ = 0.7
 
-J = 3 × 4 × 1.7 = 20.4 N·s
-$F_{\mathrm{peak}}$ = (π/2) × 20.4 / 0.05 = 641 N
+$J$ = 15.3 Ns
+$F_{\mathrm{peak}}$ = 801.1 N
 
-This 641 N is the contact force on the cage. Apply a load factor of 1.5 for dynamic uncertainty:
+This 801.1 N is the contact force on the cage. Apply a load factor of 1.5.
 
-F_design = 641 × 1.5 = 961 N ≈ 1 kN
-
-Design this load case for 1 kN applied at the cage equator.
-
----
+$F_{\mathrm{design}}$ = 801.1 × 1.5 = 1201.65 N $\approx$ 1.2 kN    
 
 ## 6.4 Load Case 3: Oblique Impact
 
 The drone approaches the wall at an angle $\theta$ to the wall normal. This decomposes into a normal component and a tangential component.
 
-F_normal = F × cos($\theta$)
-F_tangential = F × sin($\theta$)
+$F_{\mathrm{normal}} = F\cos(\theta)$
+$F_{\mathrm{tangential}} = F\sin(\theta)$
 
-where F is the total force magnitude.
+where $F$ is the total force magnitude.
 
 The tangential component tries to slide the cage along the wall. If the cage surface has any irregularity (weld ring, protrusion), the tangential component can also create a tipping moment about the contact point.
 
 For $\theta$ = 45 degrees:
 
-F_normal = F / √2 ≈ 0.707 × F
-F_tangential = F / √2 ≈ 0.707 × F
+$F_{\mathrm{normal}} = \frac{F}{\sqrt{2}} \approx$ 0.707 $F$
+$F_{\mathrm{tangential}} = \frac{F}{\sqrt{2}} \approx$ 0.707 $F$
 
-At F = 641 N total impact force:
-F_normal = 453 N
-F_tangential = 453 N
+At F = 801 N total impact force:
+$F_{\mathrm{normal}}$ = 566.38 N
+$F_{\mathrm{tangential}}$ = 566.38 N
 
-The tangential force creates a friction force if μ × F_normal > F_tangential. At μ = 0.3 (steel on carbon fiber, approximate):
+The tangential force creates a friction force if $\mu F_{\mathrm{normal}} > F_{\mathrm{tangential}}$.   
+At μ = 0.3 (steel on carbon fiber, approximate)
 
-μ × F_normal = 0.3 × 453 = 136 N
+$\mu F_{\mathrm{normal}}$ = 170 N
 
-This is less than F_tangential = 453 N, so the cage will slide along the wall. This is actually desirable: you want the cage to slide rather than catch. The sliding absorbs some energy and redirects the drone.
-
----
+This is less than $F_{\mathrm{tangential}}$ = 566.38 N, so the cage will slide along the wall.      
 
 ## 6.5 Load Case 4: Rolling Impact
 
-After the initial head-on collision, the cage may roll along the pipe wall as it rebounds. This involves a combination of normal and tangential loads that rotate around the cage surface. You treat this as a sequence of oblique impact loads at varying positions on the cage.
+After the initial head-on collision, the cage may roll along the pipe wall as it rebounds. This involves a combination of normal and tangential loads that rotate around the cage surface.This has to be treated as a sequence of oblique impact loads at varying positions on the cage.
 
-For a first-order analysis, bound the rolling impact by the wall collision load case applied at several positions around the cage equator simultaneously. This is conservative and sufficient for preliminary design.
-
----
+For the initial design, assume the cage experiences the worst possible wall impact by applying collision forces at several points around its middle. This gives a safe estimate without needing a complex rolling simulation.   
 
 ## 6.6 Load Case 5: Repeated Impacts
-This is a fatigue load case. Define:
+This is a fatigue load case. 
+{This case is not dealt with at this phase.}
+Define:
 - $N_\text{cycles}$: number of expected impact cycles over the drone's service life
 - $F_\text{repeated}$: force per cycle
 
@@ -647,19 +642,18 @@ For a pipeline inspection mission, assume:
 
 At $F_\text{repeated}$ = 100 N (low-speed grazing contact), the fatigue stress in each member is well below the ultimate strength but must be below the fatigue limit of the material over 20,000 cycles.
 
-For carbon fiber, the fatigue limit at 10⁷ cycles is approximately 60 to 70 percent of the ultimate tensile strength. 20,000 cycles is in the low-cycle fatigue regime where you can use higher stress levels (approximately 80 to 90 percent of UTS) while still achieving adequate life.
+For carbon fiber, the fatigue limit at 10⁷ cycles is approximately 60 to 70 percent of the ultimate tensile strength. 20,000 cycles is in the low-cycle fatigue regime where higher stress levels (approximately 80 to 90 percent of UTS) can be utilized while still achieving adequate life.
 
-For Dyneema cables, fatigue behavior is dominated by creep and bending at terminations. The allowable fatigue stress for Dyneema at bend terminations is typically 20 to 30 percent of the rated breaking load to achieve adequate life.
----
+For Dyneema cables, fatigue behavior is dominated by creep and bending at terminations. The allowable fatigue stress for Dyneema at bend terminations is typically 20 to 30 percent of the rated breaking load to achieve adequate life.    
+
 ## 6.7 Load Case 6: Transportation
-During transport to the inspection site, the drone and cage are placed in a hard case. Vibration from a vehicle and drops of the case (handled carelessly) can load the cage in unpredictable directions.
+During transport to the inspection site, the drone and cage are placed in a hard case. Vibration from a vehicle and drops of the case (handled carelessly) can load the cage in unpredictable directions. {This case will be dealt in a later phase.}
 
 Therefore a load case with a load of 10 g in any direction is considered as a standard handelling envelope. This means:
 
-$F_{\text{transport}} = 10gm_{\text{cage}} = 10 \times 9.81 \times 2.5 = 245.25~\text{N}$
+$F_{\text{transport}} = 10gm_{\text{cage}} = 10 \times 9.81 \times 3 = 294.3$ N
 
-This is generally much lower than the impact load cases and is unlikely to govern the design. However, it needs to be checked that the drone-to-cage attachment does not loosen or fret under the repeated low-amplitude vibration of transport.
----
+This is generally much lower than the impact load cases and is unlikely to govern the design. However, it needs to be checked that the drone-to-cage attachment does not loosen or fret under the repeated low-amplitude vibration of transport.    
 
 # SECTION 7: STRUCTURAL MODELLING
 ---
