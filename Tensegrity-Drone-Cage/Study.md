@@ -480,7 +480,7 @@ The average deceleration is:
 
 $a_{\mathrm{avg}} = \frac{J}{m\Delta t}$
 
-where $$J$ is the impulse.
+where $J$ is the impulse.
 
 The peak deceleration is:
 
@@ -517,7 +517,7 @@ where $\delta_{\max}$ is the maximum cage compression.
 
 Rearranging:
 
-$\delta_{\max} = 2~\frac{E_{\mathrm{impact}}}{$F_{\mathrm{peak}}}$
+$\delta_{\max} = 2~\frac{E_{\mathrm{impact}}}{F_{\mathrm{peak}}}$
 
 At $E_{\mathrm{impact}}$ = 13.5 J (full collision energy, conservative) and $F_{\mathrm{peak}}$ = 801.1 N
 
