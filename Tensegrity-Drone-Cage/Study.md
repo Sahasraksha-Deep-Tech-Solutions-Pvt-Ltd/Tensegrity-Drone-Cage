@@ -150,30 +150,19 @@ A tensegrity structure is stable if and only if it has a proper self-stress stat
 
 For design stability means:
 1. Every cable must remain in tension under all combinations of prestress and external load.
-2. Every strut must remain in compression (cables do not provide a restoring force if they go slack, which can cause the structure to collapse).
+2. Every strut must remain in compression as cables do not provide a restoring force if they go slack, which can cause the structure to collapse.
 3. The structure must have sufficient geometric stiffness from prestress to resist any slight deviations.
 
-If any cable goes slack, the structure loses a member, which changes its self-stress state, potentially destabilizing it further. Slack cables are the first failure mode to check in analysis.
+If any cable goes slack, the structure loses a member, which changes its self-stress state, potentially destabilizing it further. Slack cables are the first failure mode to check in analysis.   
 
-If any strut buckles, it loses its compressive capacity, which causes catastrophic redistribution of forces throughout the structure. Strut buckling is the terminal failure mode.
-
-## 2.6 Degrees of Freedom
-In a rigid structure, the degrees of freedom (DOF) are zero after constraints are applied. In a tensegrity structure, you deliberately have mechanisms that are stiffened by prestress. These mechanisms are often called infinitesimal mechanisms because they do not actually allow finite movement at zero load, only infinitesimal displacement that requires increasing force as the prestress is engaged.
-
-For the cage design, the key consequence of having infinitesimal mechanisms is that the cage will exhibit a soft initial response to impact followed by progressive stiffening as the deformation increases and the prestress forces increase. This is actually desirable for energy absorption: the gradual stiffening spreads the impact impulse over a longer time, reducing peak force on the drone.
-
-This behavior is called geometric nonlinearity. The stiffness of the structure changes as it deforms. A simple linear spring model cnanot be used for the energy absorption calculations. Therefore, either an equivalent nonlinear spring model derived from analysis, or a simulation (FEA with large deformation enabled) for precise calculations must be used.
-
-For preliminary sizing, linearized analysis is used (treating the structure as linear about the prestressed equilibrium) and then apply a correction factor based on known tensegrity behavior.
-
-## 2.7 Load Paths
+## 2.6 Load Paths
 In a tensegrity structure, load paths are complex because the cables and struts interact through the self-stress state.
 
 When an external force is applied to a tensegrity node, the force is distributed throughout the entire structure through changes in member forces. Cables near the loaded node see increased tension. Cables on the opposite side may see decreased tension (potentially going slack if the impact is large). Struts nearest the loading point see increased compression.
 
 The cable network acts as a three-dimensional force redistribution system. This is why tensegrity structures distribute impact energy over a large volume of structure, rather than concentrating it locally. Local damage is less likely.
 
-## 2.8 Failure Mechanisms
+## 2.7 Failure Mechanisms
 Understanding failure mechanisms is essential before defining the safety factors. There are four primary failure modes for a tensegrity cage:
 
 **Cable Rupture**
@@ -1490,9 +1479,7 @@ For this example, I will proceed with a design contact duration of 0.030 s, givi
 F_peak = (π/2) × 20.4 / 0.030 = 1068 N
 F_design = 1068 × 1.5 = 1602 N
 
-Design each cage member for a load consistent with 1602 N applied at the contact node and distributed through the cable network.
-
----
+Design each cage member for a load consistent with 1602 N applied at the contact node and distributed through the cable network.    
 
 ## 12.4 Vertical Drop Load Case
 
@@ -1832,7 +1819,7 @@ The complete mathematics to be done:
 4. Impulse $J$ for governing case (using assumed $e$)
 5. Cage stiffness $k_{required}$ from energy balance
 6. Contact duration $\Delta t$ from stiffness
-7. Peak force F_peak from impulse and contact duration
+7. Peak force $F_{peak}$ from impulse and contact duration
 8. Apply load factor → F_design
 9. Cage diameter from propeller geometry + clearance margin (including deformation = F_design / k_required)
 10. Equilibrium matrix for selected topology → member force distribution
