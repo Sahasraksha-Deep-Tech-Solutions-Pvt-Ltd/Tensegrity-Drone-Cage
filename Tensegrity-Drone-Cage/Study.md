@@ -723,7 +723,7 @@ where $\mathbf{A}^{*}$ is the pseudoinverse of $\mathbf{A}$, $\vec{S}$ is the se
 
 The condition for no cable to go slack is:
 
-$t_{j,\mathrm{prestress}} + \Delta t_{j} \geq 0 $ for all cable members $j$
+$t_{j~\mathrm{prestress}} + \Delta t_{j} \geq 0$ for all cable members $j$
 
 This is the cable slack condition. If any $\Delta t_{j}$ is sufficiently negative that it cancels the prestress tension, that cable goes slack, and the linear analysis is invalid. You must increase the prestress level until all cables remain in tension under all load cases.
 
