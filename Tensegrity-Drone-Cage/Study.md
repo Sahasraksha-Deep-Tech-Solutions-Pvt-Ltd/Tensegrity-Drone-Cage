@@ -725,76 +725,76 @@ The condition for no cable to go slack is:
 
 $t_{j~\mathrm{prestress}} + \Delta t_{j} \geq 0$ for all cable members $j$
 
-This is the cable slack condition. If any $\Delta t_{j}$ is sufficiently negative that it cancels the prestress tension, that cable goes slack, and the linear analysis is invalid. You must increase the prestress level until all cables remain in tension under all load cases.
-
----
+This is the cable slack condition. If any $\Delta t_{j}$ is sufficiently negative that it cancels the prestress tension, that cable goes slack, and the linear analysis is invalid.     
 
 ## 7.4 Dynamic Loading
 
-For dynamic loading (impact), the structure is not in static equilibrium. The equation of motion for the tensegrity nodal displacements u(t) is:
+For dynamic loading (impact), the structure is not in static equilibrium. The equation of motion for the tensegrity nodal displacements $u(t)$ is:
 
-M × ü(t) + C × u̇(t) + K_T × u(t) = f(t)
+$$
+\mathbf{M} \times \ddot{\mathbf{u}}(t) + \mathbf{C} \times \dot{\mathbf{u}}(t) + \mathbf{K}_T \times \mathbf{u}(t) = \mathbf{f}(t)
+$$
 
 where:
-- M is the mass matrix (lumped mass at nodes from strut and cable mass contributions)
-- C is the damping matrix (from material damping in cables and connections)
-- K_T is the tangent stiffness matrix (which includes both material stiffness K_E and geometric stiffness K_G from prestress)
-- f(t) is the time-varying external force
+- $\mathbf{M}$ is the mass matrix (lumped mass at nodes from strut and cable mass contributions)
+- $\mathbf{C}$ is the damping matrix (from material damping in cables and connections)
+- $\mathbf{K}_T$ is the tangent stiffness matrix (which includes both material stiffness and geometric stiffness from prestress)
+- $\mathbf{f}(t)$ is the time-varying external force
 
-K_T = K_E + K_G
+$\mathbf{K}_T = \mathbf{K}_E + \mathbf{K}_G$
 
-The geometric stiffness K_G is the contribution of prestress to structural stiffness. This is why prestress is so important: without it, a tensegrity structure has no stiffness (the cables would go slack immediately under any load because they are geometrically undeformed). With sufficient prestress, K_G provides significant stiffness even when K_E alone would not.
+The geometric stiffness $\mathbf{K}_G$ is the contribution of prestress to structural stiffness. Without prestress, a tensegrity structure has no stiffness (the cables would go slack immediately under any load because they are geometrically undeformed).
 
-For your preliminary analysis, you can approximate the dynamic system as a single-degree-of-freedom (SDOF) system:
+For preliminary analysis, we can approximate the dynamic system as a single-degree-of-freedom (SDOF) system:
 
-m_eff × ẍ + k_eff × x = F(t)
+$$
+m_{\mathrm{eff}} \times \ddot{x} + k_{\mathrm{eff}} \times x = F(t)
+$$
 
-where m_eff is the effective mass participating in the impact mode and k_eff is the effective cage stiffness in the impact direction. You will extract these values from a modal analysis of the cage (or estimate them from geometry and prestress level in preliminary design).
-
----
+where $m_{\mathrm{eff}}$ is the effective mass participating in the impact mode and $k_{\mathrm{eff}}$ is the effective cage stiffness in the impact direction. Estimate them from geometry and prestress level in preliminary design.    
 
 ## 7.5 Truss Approximations
 
-In preliminary design, you approximate the tensegrity structure as a truss. All members are treated as two-force members (carrying only axial load). This is valid as long as:
+In preliminary design, approximate the tensegrity structure as a truss. All members are treated as two-force members (carrying only axial load). This is valid as long as:
 1. External loads are applied only at nodes
 2. Self-weight of individual members is small compared to applied forces
 3. Large deformations do not significantly change the geometry
 
-For a 300 g cage with members spanning 400 to 800 mm, the member self-weight is typically 5 to 20 g per member, which is small compared to applied loads of several hundred Newtons. The truss approximation is valid for preliminary design.
+For a 800 g cage with members spanning 600 to 900 mm, the member self-weight is typically 15 to 30 g per member, which is small compared to applied loads of several hundred Newtons. The truss approximation is valid for preliminary design.
 
-However, for struts, you must check the Euler buckling condition separately, because buckling is a bending failure that the truss model does not capture.
-
----
+However, for struts, Euler buckling condition must be checked separately, because buckling is a bending failure that the truss model does not capture.      
 
 ## 7.6 Pretension Analysis
 
-The prestress level in your cage is a design variable. Too little prestress and the structure lacks stiffness and cables go slack under small loads. Too much prestress and the struts are closer to buckling at rest, before any impact load is applied.
+The prestress level is a design variable. Too little prestress causes the structure to lack stiffness and cables go slack under small loads. Too much prestress causes the struts to get closer to buckling at rest, before any impact load is applied.
 
 The prestress must satisfy:
 
-For all load cases L:
-t_cable,prestress + t_cable,impact(L) ≥ 0 (no cable slack)
-|t_strut,prestress| + |t_strut,impact(L)| ≤ P_cr / SF_buckling (no strut buckling)
+For all load cases L
+$T_{\text{cable,prestress}} + T_{\text{cable,impact}}(L) \geq 0$ no cable slack
+$\left|T_{\text{strut,prestress}}\right| + \left|T_{\text{strut,impact}}(L)\right| \leq \frac{P_{\text{cr}}}{SF_{\text{buckling}}}$ no strut buckling
 
 Rearranging the first condition:
 
-t_cable,prestress ≥ max over all L of { -t_cable,impact(L) }
+$T_{\text{cable,prestress}} \geq \max_{L}\left\{-T_{\text{cable,impact}}(L)\right\}$
 
 This gives the minimum required prestress. The maximum prestress is bounded by the buckling condition.
 
-You select a prestress level between these bounds, typically at 1.5 to 2 times the minimum required prestress to provide a margin against unexpected loads.
----
+Select a prestress level typically at 1.5 to 2 times the minimum required prestress to provide a margin against unexpected loads.   
 
 # SECTION 8: DESIGN MATHEMATICS
+
 ## 8.1 Member Sizing Approach
+
 Member sizing follows this sequence:
 1. Determine the design force in each member from the load case analysis (Section 7).
 2. For tension members (cables): size based on tensile stress limit and factor of safety.
 3. For compression members (struts): size based on both compressive stress limit and Euler buckling limit; the governing condition is the more restrictive.
 4. Check the mass of the sized members against your 300 g budget.
-5. Iterate if necessary.
----
+5. Iterate if necessary.    
+
 ## 8.2 Cable Sizing
+
 For a cable carrying tension force T with required safety factor SF_cable:
 
 The required minimum cable cross-sectional area is:
