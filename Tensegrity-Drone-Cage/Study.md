@@ -247,9 +247,9 @@ The list of measurements needed and their significance are as follows:
 
 **Need:** Mass determines kinetic energy in a collision and the impulse during impact. The total system mass is the drone + battery + payload + cage.
 
-**What to measure:** Weigh the complete drone with the battery and the payloads installed. Use a calibrated scale with 1 gram resolution.
+**What to measure:** Weigh the complete drone with the battery and the payloads installed.
 
-**Expected value:** The mass with an estimate values and small margine along with the 400g for the  cage brings the total mass up to 2.5kg. It can be rounded up to 2.7kg for the final mass with all margines considered.
+**Expected value:** The mass with an estimate values and small margine along with the 800g for the  cage brings the total mass to 2.8kg. It can be rounded up to 3kg for the final mass with all margines considered.
 
 **Structural implication:** An increase in the mass is directly proportional to the increase in the kinetic energy and the impact force.   
 
@@ -287,7 +287,7 @@ The list of measurements needed and their significance are as follows:
 
 ## 4.6 Battery Mass and Position
 
-**Need:** The battery is typically the heaviest single component on a small drone. For a 2.5kg total drone mass the battery is likely about 600 g. Its position relative to the CG significantly affects impact dynamics.
+**Need:** The battery is typically the heaviest single component on a small drone. For a 3kg total drone mass the battery is likely about 800-900 g. Its position relative to the CG significantly affects impact dynamics.
 
 **What to measure:** Weigh the battery. Measure its mounting position relative to the CG.   
 
@@ -307,17 +307,15 @@ Test until yielding.
 
 **Alternative if you cannot test:** Use finite element analysis of the drone frame.
 
-**Design implication:** If the drone body breaks at 500 N of lateral force, your cage must limit the peak transmitted force to below 500 N with a safety factor. This is a hard requirement that constrains your cage stiffness design.  
+**Design implication:** If the drone body breaks at 500 N of lateral force, the cage must limit the peak transmitted force to below 500 N with a safety factor. This is a hard requirement that constrains the cage stiffness design.  
 
 ## 4.8 Expected Operating Speed
 
-**Need:** The operating speed directly determines the kinetic energy available in a collision.For an 2m/s target collision speed. Design for the collision speed, not the maximum flight speed, because the drone slows down before wall contact in most scenarios.
+**Need:** The operating speed directly determines the kinetic energy available in a collision.For an 3 m/s target collision speed. Design is made for the collision speed, not the maximum flight speed, because the drone slows down before wall contact in most scenarios.
 
-**Design implication:** At 2 m/s collision speed with a 2.5 kg total system mass:
+**Design implication:** At 3 m/s collision speed with a 3 kg total system mass:
 
-$KE$ = 0.5 x 2.5 x 2 x 2 = 5 J
-
-This is the energy your cage must absorb or redirect.   
+$KE = \frac{1}{2} \times 3 \times 3^2 J$   
 
 ## 4.9 Environmental Conditions
 
