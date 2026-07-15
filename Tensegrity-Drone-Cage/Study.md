@@ -686,30 +686,30 @@ For a tensegrity structure with a self-stress state, $b > 3n - 6$, which means t
 
 ## 7.2 The Equilibrium Matrix
 
-The equilibrium matrix A is the mathematical formalization of the FBD approach for a full tensegrity structure.
+The equilibrium matrix $\mathbf{A}$ is the mathematical translation of the FBD approach for the full tensegrity structure.
 
-For each member j connecting nodes i and k, the unit vector along the member from node i to node k is:
+For each member $j$ connecting nodes $i$ and $k$, the unit vector along the member from node $i$ to node $k$ is
 
-û_j = (r_k - r_i) / |r_k - r_i|
+$$
+\hat{\mathbf{u}}_j = \frac{\mathbf{r}_k - \mathbf{r}_i}{\left\lVert \mathbf{r}_k - \mathbf{r}_i \right\rVert}
+$$
 
-where r_i and r_k are the position vectors of nodes i and k.
+where $r_{i}$ and $r_{k}$ are the position vectors of nodes $i$ and $k$.
 
-The contribution of member j to the force balance at node i is t_j × û_j, where t_j is the member force (positive for tension).
+The contribution of member $j$ to the force balance at node $i$ is $t_j\hat{\mathbf{u}}_j$ , where t_j is the member force (positive for tension).
 
 Assembling this for all members and all nodes gives the equilibrium equation:
 
-A × t = f_ext
+$$
+\mathbf{A}\mathbf{t} = \mathbf{f}_{\mathrm{ext}}
+$$
 
 where:
-- A is the (3n × b) equilibrium matrix
-- t is the (b × 1) vector of member forces
-- f_ext is the (3n × 1) vector of external forces at nodes
+- $A$ is the $(3n \times b)$ equilibrium matrix
+- $t$ is the $(b \times 1)$ vector of member forces
+- $f_{ext}$ is the $(3n \times 1)$ vector of external forces at nodes
 
-For a self-stress state (no external forces), A × t = 0, and t is in the null space of A.
-
-You will use this formulation in software. Tools like MATLAB or Python with NumPy can compute the null space of A, giving you the self-stress state. This is the foundation for your tensegrity analysis.
-
----
+For a self-stress state (no external forces), $\mathbf{A}\mathbf{t}$ = 0, and $t$ is in the null space of $\mathbf{A}$.     
 
 ## 7.3 Static Equilibrium Analysis
 
