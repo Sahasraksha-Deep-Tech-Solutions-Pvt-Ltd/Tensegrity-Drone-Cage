@@ -776,7 +776,7 @@ $\left|T_{\text{strut,prestress}}\right| + \left|T_{\text{strut,impact}}(L)\righ
 
 Rearranging the first condition:
 
-$T_{\text{cable,prestress}} \geq \max_{L} \left\{-T_{\text{cable,impact}}(L)\right\}$
+$T_{\text{cable,prestress}} \geq \max_{L} \left\{ -T_{\text{cable,impact}}(L) \right\}$
 
 This gives the minimum required prestress. The maximum prestress is bounded by the buckling condition.
 
@@ -1098,6 +1098,7 @@ Dyneema for tensile efficiency.
 - Connectors: Anodized aluminum 7075-T6  
 
 # SECTION 10: TENSEGRITY-SPECIFIC ANALYSIS
+
 ## 10.1 Prestress Design
 The prestress level $t_{0,\min}$ (the cable tension in the self-stressed rest state) is the design variable that controls the cage stiffness, stability, and impact response.
 
@@ -1138,140 +1139,104 @@ In practice, you verify stability using software by computing the eigenvalues of
 ---
 
 ## 10.3 Modal Behavior
-
+{this is to be considered in a later iteration}
 A modal analysis finds the natural frequencies and mode shapes of the cage structure. These are the frequencies at which the cage will vibrate freely, and the shapes of those vibrations.
 
 From the eigenvalue problem:
 
-(K_T - ω² × M) × φ = 0
+$$
+(K_T - \omega^2 M)\phi = 0
+$$
 
-where ω is the angular frequency (radians per second) and φ is the mode shape vector.
+where $\omega$ is the angular frequency (radians per second) and $\phi$ is the mode shape vector.
 
-The natural frequency in Hz is f = ω / (2π).
+The natural frequency in Hz is $f = \frac{\omega}{2\pi}$.
 
-For your cage, the first few modes are typically:
+the first few modes are typically:
 - Mode 1: overall swaying of the cage (low frequency, corresponds to the mechanisms being stiffened by prestress)
 - Mode 2 and 3: rotation of the cage about two horizontal axes
 - Mode 4 onwards: local deformation modes, breathing modes, cable vibration
 
 The rotor forcing frequency is:
 
-f_rotor = RPM / 60
+$f_{\text{rotor}} = \frac{\text{RPM}}{60}$
 
 For a quadcopter rotor at typical operating RPM of 6000 to 12,000 RPM:
 
-f_rotor = 6000 / 60 = 100 Hz to 12000 / 60 = 200 Hz
+$f_{\text{rotor}}$ = 100 to 200 Hz
 
-Your cage natural frequencies must not coincide with f_rotor or its first few harmonics (2×, 3×) to avoid resonance amplification. If they do, redesign by adjusting cable prestress (which changes K_G and therefore the frequencies) or by adding damping.
+Your cage natural frequencies must not coincide with f_rotor or its first few harmonics (2×, 3×) to avoid resonance amplification. If they do, redesign by adjusting cable prestress or by adding damping.     
 
----
-
-## 10.4 Vibration Response
-
-During normal flight, the rotors produce a periodic forcing that excites the cage structure. The steady-state amplitude of vibration at a forcing frequency f near a natural frequency f_n is:
-
-X = F₀ / k × 1 / √((1 - r²)² + (2ζr)²)
-
-where r = f/f_n is the frequency ratio and ζ is the damping ratio.
-
-Variables:
-- X: amplitude of vibration at the forcing frequency (m)
-- F₀: amplitude of the forcing force (N)
-- k: structural stiffness (N/m)
-- r: frequency ratio (f/f_n)
-- ζ: damping ratio (dimensionless)
-
-At resonance (r = 1):
-
-X = F₀ / (2 × ζ × k)
-
-For lightly damped tensegrity structures, ζ ≈ 0.02 to 0.05 (2 to 5 percent critical damping). At ζ = 0.03 and resonance:
-
-X = F₀ / (0.06 × k)
-
-This amplification factor of 1/(2ζ) = 16.7 means the resonant amplitude is 16.7 times the static deflection under the same force. You must ensure your cage natural frequencies are sufficiently separated from rotor harmonics to avoid this.
-
-A conservative design target is to ensure that no cage natural frequency is within ±20 percent of any rotor harmonic up to the 3rd harmonic.
-
----
-
-## 10.5 Energy Distribution During Impact
+## 10.4 Energy Distribution During Impact
 
 When the cage contacts a wall, the kinetic energy of the drone is redistributed into strain energy throughout the tensegrity structure. The distribution is not uniform.
 
 Members closest to the contact point experience the largest force changes and store the most energy. Members farther away store progressively less energy due to the attenuation of forces through the cable network.
 
-The strain energy stored in a member of cross-sectional area A, length L, force T, and Young's modulus E is:
+The strain energy stored in a member of cross-sectional area $A$, length $L$, force $T$, and Young's modulus $E$ is
 
-U_member = T² × L / (2 × A × E)
+$U_{\text{member}} = \frac{T^2 L}{2AE}$
 
-The total strain energy is:
+The total strain energy is
 
-U_total = Σ over all members of (T² × L / (2 × A × E))
+$$
+U_{\text{total}} = \sum_{\text{all members}} \frac{T^2 L}{2AE}
+$$
 
-This must equal the energy absorbed by the structure (which is the portion of kinetic energy not returned as rebound kinetic energy):
+This must equal the energy absorbed by the structure (which is the portion of kinetic energy not returned as rebound kinetic energy)
 
-U_total = E_absorbed = KE × (1 - e²)
+$U_{\text{total}} = E_{\text{absorbed}} = KE\left(1-e^2\right)$
 
-You can verify your design by:
-1. Computing the member forces under the design impact load (from your equilibrium analysis or FEA)
+Verified by:
+1. Computing the member forces under the design impact load (from equilibrium analysis or FEA)
 2. Computing the strain energy in each member
 3. Summing to get the total strain energy
-4. Comparing with the required E_absorbed
+4. Comparing with the required $E_{\text{absorbed}}$
 
-If U_total < E_absorbed, the structure cannot absorb the required energy elastically and some member will reach its failure stress. You must either increase member sizes, increase the number of members, or accept plastic deformation.
-
+If $U_{\text{total}} < E_{\text{absorbed}}$, the structure cannot absorb the required energy elastically and some member will reach its failure stress.    
 # SECTION 11: REASONABLE ENGINEERING ASSUMPTIONS
-
----
 
 ## 11.1 Assumptions in Impact Mechanics
 
-**Assumption 1: The pipe wall is rigid.**
-Justification: Steel pipe walls of 4-inch diameter with appropriate wall thickness (schedule 40 steel pipe has approximately 6 mm wall thickness) have an out-of-plane stiffness several orders of magnitude higher than the cage stiffness. For a 4-foot (1219 mm) diameter pipe, the pipe wall stiffness to lateral deformation is very high.
-Consequence if wrong: If the pipe wall is thin or locally damaged, it will deflect during impact, which extends the contact duration, reduces the peak force, and reduces the energy absorbed by the cage. This is actually favorable (lower cage loading), so the rigid wall assumption is conservative. Keep it.
+1. **The pipe wall is rigid.**
+Justification: For a 4-foot (1219 mm) diameter pipe, the pipe wall stiffness to lateral deformation is very high.
+Consequence if wrong: If the pipe wall is thin or locally damaged, it will deflect during impact, which extends the contact duration, reduces the peak force, and reduces the energy absorbed by the cage. This is actually favorable (lower cage loading), so the rigid wall assumption is conservative..
 
-**Assumption 2: Impact is purely translational (no rotation of the drone during impact).**
+2. **Impact is purely translational (no rotation of the drone during impact).**
 Justification: For a drone approaching a wall along its velocity vector with CG at the cage center, the moment about the CG due to the contact force is small. This is valid if the CG is close to the geometric center of the cage.
-Consequence if wrong: If the CG is significantly offset from the cage center, the contact force creates a moment about the CG, causing the drone to pitch or roll during impact. This changes the cable force distribution and can cause unexpected cable slack or strut overloading. Keep the drone CG as close to the cage center as possible.
+Consequence if wrong: If the CG is significantly offset from the cage center, the contact force creates a moment about the CG, causing the drone to pitch or roll during impact. This changes the cable force distribution and can cause unexpected cable slack or strut overloading.
 
-**Assumption 3: The half-sine force pulse model is valid for contact dynamics.**
+3. **The half-sine force pulse model is valid for contact dynamics.**
 Justification: For a linear elastic impactor hitting a rigid wall, the contact force follows a half-sine pulse. Tensegrity structures are nonlinear, so the actual pulse shape differs. The half-sine model gives a reasonable first estimate.
-Consequence if wrong: If the actual peak force is higher than predicted (which can happen if the cage stiffens rapidly due to geometric nonlinearity), your safety factors may be insufficient. Validate with explicit impact simulation.
+Consequence if wrong: If the actual peak force is higher than predicted (which can happen if the cage stiffens rapidly due to geometric nonlinearity), safety factors may be insufficient. Validate with explicit impact simulation.
 
-**Assumption 4: Coefficient of restitution e = 0.7.**
+4. **Coefficient of restitution e = 0.7.**
 Justification: This is a typical value for elastic polymer-and-composite structures impacting hard walls. The actual value depends on geometry, material damping, and impact speed.
-Consequence if wrong: If e is lower (more energy absorbed, less rebound), the drone does not bounce as hard, which is actually safer. The transmitted force calculation using e = 0.7 is approximately correct for the impulse but may slightly overestimate the peak force. If e is higher, the drone rebounds harder and the cage must absorb less energy, but the impulse is higher.
-
----
+Consequence if wrong: If e is lower (more energy absorbed, less rebound), the drone does not bounce as hard, which is safer. The transmitted force calculation using e = 0.7 is approximately correct for the impulse but may slightly overestimate the peak force.    
 
 ## 11.2 Assumptions in Structural Analysis
 
-**Assumption 5: Linear elastic material behavior.**
+5. **Linear elastic material behavior.**
 Justification: All materials are selected to remain within their elastic range under design loads. Safety factors ensure no yielding or permanent deformation.
 Consequence if wrong: If any member reaches its yield point (or fractures, for CFRP), the analysis is invalid beyond that point. The structure may fail before the calculated load.
 
-**Assumption 6: Members are two-force (pure axial loading).**
-Justification: External loads are applied at nodes, member self-weight is small.
-Consequence if wrong: If loads are applied between nodes (e.g., if a pipe protrusion strikes a strut mid-length), the strut experiences bending in addition to axial compression. The combined stress state is more severe. Design your struts to be able to tolerate some bending (consider the interaction equation σ_axial/σ_allowable + σ_bending/σ_allowable ≤ 1.0 for a quick check).
+6. **Members are two-force (pure axial loading).**
+Justification: External loads are applied at nodes.
+Consequence if wrong: If loads are applied between nodes (e.g., if a pipe protrusion strikes a strut mid-length), the strut experiences bending in addition to axial compression. The combined stress state is more severe.
 
-**Assumption 7: Cables have negligible bending stiffness.**
+7. **Cables have negligible bending stiffness.**
 Justification: Flexible cables with low diameter-to-length ratios transmit negligible bending moment.
-Consequence if wrong: Thick cables or cable segments with very short lengths do carry some bending. This is negligible for typical cage cables (1 mm diameter over 300 mm length).
-
----
+Consequence if wrong: Thick cables or cable segments with very short lengths do carry some bending. This is negligible for typical cage cables.    
 
 ## 11.3 Assumptions in Material Properties
 
-**Assumption 8: Material properties are nominal and isotropic where assumed.**
-Justification: You are using catalog values.
-Consequence if wrong: CFRP is strongly anisotropic. A tube wound at ±45 degrees has very different axial vs. transverse properties than the datasheet implies if you incorrectly interpret which direction the property applies to. Always confirm that the datasheet property (usually axial tensile) applies to your loading direction (usually axial compression for struts). Compressive strength is typically 60 to 70 percent of tensile strength for CFRP, and this must be explicitly used.
+8. **Material properties are nominal and isotropic where assumed.**
+Justification: using catalog values.
+Consequence if wrong: CFRP is strongly anisotropic. A tube wound at ±45 degrees has very different axial vs. transverse properties than the datasheet implies if you incorrectly interpret which direction the property applies to. Always confirm that the datasheet property (usually axial tensile) applies to loading direction (usually axial compression for struts). Compressive strength is typically 60 to 70 percent of tensile strength for CFRP, and this must be explicitly used.    
 
----
+# SECTION 12: FULL DESIGN
 
-# SECTION 12: EXAMPLE FULL DESIGN
-
-## 12.1 Drone Parameters (Confirmed for This Example)
+## 12.1 Drone Parameters 
 
 - Total drone mass (with battery, payload): 2.5 kg
 - Cage mass allocation: 300 g
@@ -1579,11 +1544,10 @@ If actual mass comes in over 300 g, the first reduction strategy is to:
 Strut vs. buckling: (695.8 / 556.5) × (P_cr_actual / P_strut_design) = structural margin of 1.25 beyond SF = 3.0, giving total effective SF against buckling ≈ 3.75
 Strut vs. stress: 200 / 16.2 = 12.3 (extremely conservative; stress does not govern)
 Cable vs. rupture: 4100 / 945 = 4.34 (exceeds required SF = 3.5)
-Energy absorption: Need to verify from FEA
----
+Energy absorption: Need to verify from FEA    
 
 # SECTION 13: SIMULATION PREPARATION
----
+
 ## 13.1 What to Validate with FEA
 Finite element analysis validates the assumptions made in hand calculations. For a tensegrity cage, the key FEA validations are:
 
