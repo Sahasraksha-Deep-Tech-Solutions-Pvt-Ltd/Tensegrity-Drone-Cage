@@ -1106,37 +1106,31 @@ The minimum required prestress in any cable is:
 
 $t_{0,\min} \ge \max_{\text{all load cases}} \left\{ -\Delta t_{\text{cable, impact}} \right\}$
 
-where $\Delta t$_cable,impact is the change in cable tension due to an impact load (which can be negative, meaning the cable tension decreases).
+where $\Delta t_{\text{cable,impact}}$ is the change in cable tension due to an impact load (which can be negative, meaning the cable tension decreases).
 
 The maximum allowed prestress is bounded by the strut buckling condition:
 
-t_{0,\min},max ≤ (P_cr - P_strut,impact) / (P_cr contribution per unit prestress)
+$t_{0,\min,\max} \leq \frac{P_{\text{cr}} - P_{\text{strut,impact}}}{\text{P}_{\text{cr}}\text{ contribution per unit prestress}}$
 
-In practice, for a preliminary design, you set the prestress level at a value that gives the cage its desired stiffness. The effective cage stiffness k_eff in the impact direction is related to the prestress level and the geometry of the cable network:
+In practice, for a preliminary design, set the prestress level at a value that gives the cage its desired stiffness. The effective cage stiffness $k_{\text{eff}}$ in the impact direction is related to the prestress level and the geometry of the cable network:
 
-k_eff ≈ (N_cables × t_{0,\min} × sin²(α)) / L_cable
+$k_{\text{eff}} \approx \frac{N_{\text{cables}} \, t_{0,\min} \sin^2(\alpha)}{L_{\text{cable}}}$
 
-where N_cables is the number of cables contributing to resistance in the impact direction, α is the angle each cable makes with the impact direction, and L_cable is the cable length.
+where $N_{\text{cables}}$ is the number of cables contributing to resistance in the impact direction, $\alpha$ is the angle each cable makes with the impact direction, and $L_{\text{cable}}$ is the cable length.
 
-This is a geometric approximation that becomes more accurate as you add more cables. It tells you that higher prestress - higher cage stiffness - shorter contact duration - higher peak force. There is an optimal prestress level that minimizes peak transmitted force to the drone while keeping cables in tension. Finding this optimum requires parametric analysis in your simulation.
-
----
+This is a geometric approximation that becomes more accurate as more cables are added. It tells that higher prestress - higher cage stiffness - shorter contact duration - higher peak force. There is an optimal prestress level that minimizes peak transmitted force to the drone while keeping cables in tension.    
 
 ## 10.2 Stability Criteria
 
-For your tensegrity cage to be stable, the total stiffness matrix K_T must be positive definite (all eigenvalues positive) when evaluated at the prestressed rest configuration.
+For tensegrity cage to be stable, the total stiffness matrix $K_T$ must be positive definite (all eigenvalues positive) when evaluated at the prestressed rest configuration.
 
-K_T = K_E + K_G
+$K_T = K_E + K_G$
 
-The elastic stiffness K_E is always positive definite for a structure with members under load. The geometric stiffness K_G can be positive or negative:
-- For cable members in tension: positive contribution to K_G (stabilizing)
-- For strut members in compression: negative contribution to K_G (destabilizing)
+The elastic stiffness $K_E$ is always positive definite for a structure with members under load. The geometric stiffness $K_G$ can be positive or negative:
+- For cable members in tension: positive contribution to $K_G$ (stabilizing)
+- For strut members in compression: negative contribution to $K_G$ (destabilizing)
 
-Stability requires that the positive contributions from cables exceed the negative contributions from struts. This is why sufficient prestress is necessary: the prestress loads the cables in tension, building up their positive K_G contribution to overcome the negative K_G from compressed struts.
-
-In practice, you verify stability using software by computing the eigenvalues of K_T and confirming all are positive. If any eigenvalue is zero or negative, the structure is unstable or on the verge of instability, and you must redesign (increase prestress or adjust topology).
-
----
+Stability requires that the positive contributions from cables exceed the negative contributions from struts. This is why sufficient prestress is necessary: the prestress loads the cables in tension, building up their positive $K_G$ contribution to overcome the negative $K_G$ from compressed struts.    
 
 ## 10.3 Modal Behavior
 {this is to be considered in a later iteration}
