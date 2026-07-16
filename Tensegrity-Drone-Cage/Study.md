@@ -1188,6 +1188,7 @@ Verified by:
 4. Comparing with the required $E_{\text{absorbed}}$
 
 If $U_{\text{total}} < E_{\text{absorbed}}$, the structure cannot absorb the required energy elastically and some member will reach its failure stress.    
+
 # SECTION 11: REASONABLE ENGINEERING ASSUMPTIONS
 
 ## 11.1 Assumptions in Impact Mechanics
@@ -1232,313 +1233,205 @@ Consequence if wrong: CFRP is strongly anisotropic. A tube wound at ±45 degrees
 
 ## 12.1 Drone Parameters 
 
-- Total drone mass (with battery, payload): 2.5 kg
-- Cage mass allocation: 300 g
-- Total system mass: 2.8 kg (round to 3.0 kg for calculations)
+- Total drone mass (with battery, payload): 2kg
+- Cage mass allocation: 800 g
+- Total system mass: 3 kg 
 - Motor-to-motor diagonal: 450 mm
 - Propeller diameter: 238.76 mm (9.4 in)
 - Propeller tip-to-tip diagonal: 450 + 238.76 = 688.76 mm
-- Maximum collision speed: 4 m/s
-- Maximum expected drop height: I will assume 1.0 m for this example
+- Maximum collision speed: 3 m/s
+- Maximum expected drop height: 0.5 m
 
 ## 12.2 Cage Geometry Selection
 
 **Step 1: Determine minimum cage inner clearance.**
-
+    
 The propeller disc sweeps a circle of 238.76 mm radius from each motor. The outermost rotor tips are at:
 - Diagonal from cage center: 450/2 + 238.76/2 = 225 + 119.38 = 344.38 mm from cage center
 
-Add propeller flex margin of 8 mm: 352 mm from cage center.
+Add propeller flex margin of 11 mm: 355 mm from cage center.
 
-The cage inner radius must exceed 352 mm. The cage inner diameter must exceed 704 mm.
+The cage inner radius must exceed 355 mm. The cage inner diameter must exceed 710 mm.
 
-Add cage deformation clearance: I calculated in Section 5.7 that the maximum cage deformation under a 4 m/s impact is approximately 75 mm. So the total inner radius must be:
+Add cage deformation clearance. So the total inner radius must be:
 
-352 + 75 = 427 mm from cage center
+355 + 34 = 390 mm from cage center
 
-Cage inner diameter ≥ 854 mm.
+Cage inner diameter ≥ 800 mm.
 
-I select a cage outer diameter of 900 mm (outer member centerline), which gives approximately 900/2 - cage member radius ≈ 445 mm inner clear radius.
+Cage outer diameter of 900 mm (outer member centerline), which gives approximately 900/2 - cage member radius ≈ 445 mm inner clear radius.
 
-Check: 445 mm > 427 mm. Clearance = 18 mm remaining after maximum deformation. This is tight. I can accept it for a first iteration but will increase to 950 mm outer diameter in the next iteration if simulation confirms the 75 mm deformation estimate.
+Check: 445 mm > 390 mm. Clearance = 55 mm remaining after maximum deformation. 
 
 **Step 2: Select tensegrity topology.**
 
-For a quadcopter with fourfold symmetry, I select a 6-strut tensegrity based on an icosahedron topology modified for a spherical cage form. This topology has:
+I select a 6-strut tensegrity based on an icosahedron topology. This topology has:
 - 6 struts, each approximately 900 mm in length
 - 24 cables total
 
-This topology provides approximately equilateral triangulation of the cage surface, which gives uniform contact point distribution.
-
 ## 12.3 Impact Force Calculation
 
-**Scenario: Head-on wall collision at 4 m/s**
+**Scenario: Head-on wall collision at 3 m/s**
 
-Total system mass: m = 3.0 kg
-Collision velocity: v = 4 m/s
-Coefficient of restitution: e = 0.70 (assumed)
-Contact duration: $\Delta t$ = 0.05 s (assumed, to be validated)
+Total system mass: $m$ = 3.0 kg
+Collision velocity: $v$ = 3 m/s
+Coefficient of restitution: $e$ = 0.70 (assumed)
+Contact duration: $\Delta t$ = 0.03 s (assumed)
 
 Step 1: Kinetic energy
 
-KE = ½ × 3.0 × 4² = 24 J
+$KE$ = 13.5 J
 
 Step 2: Impulse
 
-J = m × v × (1 + e) = 3.0 × 4 × 1.70 = 20.4 N·s
+$J$ = 15.3 Ns
 
 Step 3: Peak force (half-sine pulse)
 
-$F_{\mathrm{peak}}$ = (π/2) × J / $\Delta t$ = 1.5708 × 20.4 / 0.05 = 1.5708 × 408 = 641 N
+$F_{\mathrm{peak}}$ = 801.1 N
 
 Step 4: Design force with load factor 1.5
 
-F_design = 641 × 1.5 = 962 N
+F_design = 1201 N
 
 Step 5: Energy absorbed by cage
 
-E_absorbed = KE × (1 - e²) = 24 × (1 - 0.49) = 24 × 0.51 = 12.24 J
+E_absorbed = 6.886 J
 
 Step 6: Cage maximum deformation (using linear spring model)
 
-k_cage_estimate = $F_{\mathrm{peak}}$ / $\delta_{\max}$, and from energy: (1/2) × k × δ² = E_absorbed
+$k_{\text{cage,estimate}} = \frac{F_{\text{peak}}}{\delta_{\max}}$ and from energy: $\frac{1}{2}k\delta^2 = E_{\text{absorbed}}$
 
-From these two equations:
-$\delta_{\max}$ = 2 × E_absorbed / $F_{\mathrm{peak}}$ = 2 × 12.24 / 641 = 0.0382 m = 38.2 mm
+$E_{\text{absorbed}} = \frac{1}{2} F_{\mathrm{peak}} \delta_{\max}$ (for a linear spring)
 
-Wait — I used e = 0.7 for energy absorbed but then used the half-sine model for peak force. Let me reconcile. The half-sine peak force model gives $F_{\mathrm{peak}}$ in terms of impulse and duration. The energy absorbed should be:
+Substituting $F_{\mathrm{peak}}$ =801.1 N:
 
-E_absorbed = (1/2) × $F_{\mathrm{peak}}$ × $\delta_{\max}$ (for a linear spring)
+$\delta_{\max} = \frac{2E_{\text{absorbed}}}{F_{\mathrm{peak}}}$ = 34 mm
 
-Substituting $F_{\mathrm{peak}}$ = 641 N:
+This is required cage stiffness: approximately 24 kN/m in the impact direction.
 
-$\delta_{\max}$ = 2 × E_absorbed / $F_{\mathrm{peak}}$ = 2 × 12.24 / 641 = 38.2 mm
+Check deceleration. 
+Check contact duration consistency
 
-But I estimated 75 mm earlier. The discrepancy arises because I used the full kinetic energy (24 J) in the 75 mm calculation, not just the absorbed portion (12.24 J). Let me redo:
+$\Delta t = \pi \sqrt{\frac{m}{k}}$ and keep iterations going till convergence.
 
-Corrected cage stiffness estimate: k = $F_{\mathrm{peak}}$ / $\delta_{\max}$ (at peak)
-From energy: (1/2) × k × $\delta_{\max}$² = E_absorbed = 12.24 J
-And: $F_{\mathrm{peak}}$ = k × $\delta_{\max}$ = 641 N
+This is a natural consequence of the coupled equations.
 
-From the two equations:
-$\delta_{\max}$ = 2 × E_absorbed / $F_{\mathrm{peak}}$ = 2 × 12.24 / 641 = 0.0382 m ≈ 38 mm
-k = $F_{\mathrm{peak}}$ / $\delta_{\max}$ = 641 / 0.0382 = 16,780 N/m ≈ 16.8 kN/m
+The initial assumed $\Delta t$ significantly affects the predicted force. Determine $\Delta t$ from the cage stiffness, which comes from detailed structural analysis or testing.
 
-This is your required cage stiffness: approximately 17 kN/m in the impact direction.
+Design contact duration of 0.030 s, giving:
 
-Check deceleration:
+$F_{\mathrm{peak}}$ = 801.1 N
+F_design = 1202 N
 
-a_peak = $F_{\mathrm{peak}}$ / m = 641 / 3.0 = 213.7 m/s² ≈ 21.8 g
-
-Check contact duration consistency:
-
-$\Delta t$ = π × √(m / k) = π × √(3.0 / 16,780) = π × √(0.0001788) = π × 0.01337 = 0.0420 s
-
-This is close to my assumed 0.05 s. Iterate with $\Delta t$ = 0.042 s:
-
-$F_{\mathrm{peak}}$ = (π/2) × 20.4 / 0.042 = 763 N
-$\delta_{\max}$ = 2 × 12.24 / 763 = 32.1 mm
-k = 763 / 0.0321 = 23,770 N/m
-$\Delta t$_new = π × √(3.0 / 23,770) = π × 0.01123 = 0.0353 s
-
-Iterate again with $\Delta t$ = 0.035 s:
-
-$F_{\mathrm{peak}}$ = (π/2) × 20.4 / 0.035 = 915 N
-$\delta_{\max}$ = 2 × 12.24 / 915 = 26.8 mm
-k = 915 / 0.0268 = 34,140 N/m
-$\Delta t$_new = π × √(3.0 / 34,140) = π × 0.00938 = 0.0295 s
-
-The iteration is converging. After a few more iterations it will stabilize at approximately $\Delta t$ ≈ 0.025 to 0.030 s, $F_{\mathrm{peak}}$ ≈ 1100 to 1300 N, $\delta_{\max}$ ≈ 20 to 25 mm. This is a natural consequence of the coupled equations.
-
-The key lesson: the initial assumed $\Delta t$ significantly affects the predicted force. In practice, you determine $\Delta t$ from the cage stiffness, which comes from detailed structural analysis or testing. This is why the preliminary estimate is used only for initial sizing and must be validated by simulation.
-
-For this example, I will proceed with a design contact duration of 0.030 s, giving:
-
-$F_{\mathrm{peak}}$ = (π/2) × 20.4 / 0.030 = 1068 N
-F_design = 1068 × 1.5 = 1602 N
-
-Design each cage member for a load consistent with 1602 N applied at the contact node and distributed through the cable network.    
+Design each cage member for a load consistent with 1202 N applied at the contact node and distributed through the cable network.    
 
 ## 12.4 Vertical Drop Load Case
 
-Drop height h = 1.0 m:
+Drop height $h$ = 0.5 m:
 
-v_drop = √(2 × 9.81 × 1.0) = 4.43 m/s
+$v_{drop}$ = 3.13 m/s
 
-KE_drop = ½ × 3.0 × 4.43² = 29.4 J
+KE_drop = 14.72 J
 
-This is higher than the horizontal collision at 4 m/s (24 J). The drop case governs at 1.0 m drop height.
+This is higher than the horizontal collision at 3 m/s.    
 
-Note: The drop scenario has the drone falling through the pipe. At terminal velocity in pipe-restricted air (rotor downwash is constrained), the effective descent speed may be higher than free-fall estimates for short drop heights because the drone may be descending under power or in a controlled crash scenario. For a worst case, assume the drone is descending at full throttle in one direction and a motor fails mid-descent, causing rapid loss of altitude. In this case:
+## 12.5 Strut Sizing
 
-v_effective = v_descent_at_failure + v_freefall_to_impact
+In a 6-strut structure with 12 nodes, the force per strut under a 1202 N impact at one node is approximately:
 
-This scenario requires knowing the drone's maximum controlled descent rate and the distance from motor failure to impact. For preliminary design, bound this by using h = 1.5 m in the drop calculation:
-
-v_drop = √(2 × 9.81 × 1.5) = 5.42 m/s
-KE_drop = ½ × 3.0 × 5.42² = 44.2 J
-
-This 44.2 J becomes the governing energy case. Your cage must absorb up to approximately 22 J (at e = 0.7) elastically without failure.
-
----
-
-## 12.5 Strut Sizing for This Example
-
-I will size the struts for the compressive force generated by the impact load case.
-
-For a 6-strut expanded octahedron cage, the impact load is shared among the struts. For a load applied at one node, the primary load path goes through the 2 or 3 struts that are connected to that node. In a 6-strut structure with 12 nodes, the force per strut under a 1602 N impact at one node is approximately:
-
-P_strut_estimate = F_design / 3 × (geometric factor)
+$P_{\text{strut,estimate}} = \frac{F_{\text{design}}}{3} \times \text{(geometric factor)}$
 
 The geometric factor accounts for the angle the strut makes with the load direction. For a strut at 30 degrees from the load direction:
 
-P_strut = F_design × cos(30°) / number_of_struts_sharing_load
+$P_{\text{strut}} = \frac{F_{\text{design}} \cos(30^\circ)}{\text{number of struts sharing load}}$
 
 For preliminary sizing, I conservatively assume the worst-case strut carries:
 
-P_strut_design = 0.5 × F_design = 0.5 × 1602 = 801 N
+$P_{\text{strut,design}}$ = 801 N
 
-This is conservative because it assumes two-thirds of the load goes through one strut. You will refine this from the equilibrium matrix analysis.
+This is conservative because it assumes two-thirds of the load goes through one strut. 
+Required second moment of area for buckling ($SF$ = 3.0):
 
-Strut length (estimated from cage geometry): For an outer diameter of 900 mm with 6 struts on an octahedron, the strut length is approximately:
+$I_{\text{required}} = \frac{P_{\text{strut,design}} \times SF_{\text{buckling}} \times L^2}{\pi^2 E}$
 
-L_strut ≈ 0.707 × R_cage = 0.707 × 450 = 318 mm
+$I_{\text{required}}$ = 2431 mm⁴
 
-Actually for an expanded octahedron, the strut length is closer to:
-
-L_strut ≈ 0.816 × R_cage = 0.816 × 450 = 367 mm
-
-I will use L = 400 mm for conservatism.
-
-Required second moment of area for buckling (SF = 3.0):
-
-I_required = P_strut_design × SF_buckling × L² / (π² × E)
-I_required = 801 × 3.0 × 400² / (9.87 × 70,000)
-I_required = 801 × 3.0 × 160,000 / 691,000 (using π² × E = 9.87 × 70,000 = 690,900)
-I_required = 384,480,000 / 690,900
-I_required = 556.5 mm⁴
-
-This is significantly higher than the preliminary example in Section 8.3 because the design force is higher.
-
-For a carbon fiber tube with I = 556.5 mm⁴:
-
-Using I = π × (D⁴ - d⁴) / 64, find D and d.
-
-Try D = 12 mm, d = 9 mm (1.5 mm wall):
-
-I = π × (12⁴ - 9⁴) / 64 = π × (20736 - 6561) / 64 = π × 14175 / 64 = 695.8 mm⁴
-
-This exceeds 556.5 mm⁴. The 12 mm OD × 1.5 mm wall tube is adequate for buckling.
+$D$ = 20mm, $d$ = 18mm
 
 Check compressive stress (Condition 1):
 
-Area = π × (D² - d²) / 4 = π × (144 - 81) / 4 = π × 63 / 4 = 49.5 mm²
+$A$ = 60 mm²
 
-σ_compressive = P / A = 801 / 49.5 = 16.2 MPa
+$\sigma_{\text{compressive}}$ = 20.05 MPa
 
-Allowable = 500 / 2.5 = 200 MPa (CFRP compressive strength 500 MPa, SF = 2.5)
+$\sigma_{\text{allowable}}$ = 200 MPa (CFRP compressive strength 500 MPa, $SF$ = 2.5)
 
-16.2 MPa << 200 MPa. Stress is fine. Buckling governs, as is typical for long, slender members.
-
-**Mass of one strut (12 mm OD × 9 mm ID × 400 mm long):**
-
-Volume = A × L = 49.5 × 400 = 19,800 mm³ = 19.8 cm³
-
-Mass = $\rho$ × V = 1.55 g/cm³ × 19.8 cm³ = 30.7 g per strut
-
-For 6 struts: 6 × 30.7 = 184 g
-
----
+20.05 MPa << 200 MPa. Stress is fine. Buckling governs, as is typical for long, slender members.
 
 ## 12.6 Cable Sizing for This Example
 
 From the load analysis, the maximum cable tension under impact load is:
 
-t_cable,max = t_{0,\min} (prestress) + $\Delta t$ (impact)
+$t_{\text{cable,max}} = t_{0,\min} + \Delta t_{\text{cable,max}}$
 
-Estimate: The change in cable tension during impact is on the order of the impact force at the node distributed through the cable network. For a 6-strut tensegrity with 24 cables, the maximum tension change in any cable under a 1602 N impact is approximately:
+Estimate: The change in cable tension during impact is on the order of the impact force at the node distributed through the cable network. For a 6-strut tensegrity with 24 cables, the maximum tension change in any cable under a 1202 N impact is approximately:
 
-$\Delta t$_cable_max ≈ F_design / (N_cables_active × cos($\theta$)) 
+$\Delta t_{\text{cable,max}} \approx \frac{F_{\text{design}}}{N_{\text{cables,active}} \cos(\theta)}$
 
-For N_cables_active = 6 cables contributing to resistance in the impact direction, $\theta$ = 45 degrees:
+For $N_{\text{cables,active}}$ = 6 cables contributing to resistance in the impact direction, $\theta$ = 45 degrees:
 
-$\Delta t$_cable_max ≈ 1602 / (6 × cos(45°)) = 1602 / (6 × 0.707) = 1602 / 4.24 = 378 N
+$\Delta t_{\text{cable,max}}$ = 142 N
 
-The prestress t_{0,\min} must be such that no cable goes slack on the far side. On the far side from the impact, the impact tends to reduce cable tension. In a symmetric structure, the reduction on the far side equals the increase on the near side (approximately). So:
+The prestress $t_{0,\min}$ must be such that no cable goes slack on the far side. On the far side from the impact, the impact tends to reduce cable tension. In a symmetric structure, the reduction on the far side equals the increase on the near side (approximately). So:
 
-t_{0,\min},min = $\Delta t$_cable_max = 378 N
+$t_{0,\min,\min}$ = 142 N
 
 Set prestress at 1.5 × minimum:
 
-t_{0,\min} = 1.5 × 378 = 567 N
+$t_{0,\min}$ = 212.5 N
 
 Maximum cable tension:
 
-t_cable,max = t_{0,\min} + $\Delta t$_cable_max = 567 + 378 = 945 N
+$t_{\text{cable,max}}$ = 355 N
 
-Required cable area (using Dyneema SK75, σ_u = 3600 MPa, SF = 3.5):
+Required cable area (using Dyneema SK75, $\sigma_u$ = 3600 MPa, $SF$ = 3.5):
 
-A_cable = t_cable,max × SF / σ_u = 945 × 3.5 / 3600 = 3307.5 / 3600 = 0.919 mm²
+$A_{\text{cable}} = \frac{t_{\text{cable,max}} \times SF}{\sigma_u}$
+
+$A_{\text{cable}}$ = 0.345 mm²
 
 Cable diameter:
 
-d_cable = √(4 × A / π) = √(4 × 0.919 / π) = √(1.17) = 1.08 mm
+$d_{\text{cable}} = \sqrt{\frac{4A_{\text{cable}}}{\pi}}$
 
-Use 1.5 mm diameter Dyneema SK75, which has an area of approximately 1.77 mm² and is commercially available. This provides additional margin.
+$d_{\text{cable}}$ = 0.663mm
 
-Breaking load of 1.5 mm Dyneema SK75 (approximate, from manufacturer data): approximately 4100 to 4500 N.
+Use 1 mm diameter Dyneema SK75, which has an area of approximately 0.785 mm² and is commercially available. This provides additional margin.
 
-Safety factor check: 4100 / 945 = 4.34. Comfortably above the required 3.5. Good.
-
-**Mass of cables (24 cables, each approximately 500 mm long):**
-
-Cable linear density for 1.5 mm Dyneema: approximately 0.00087 g/mm (0.87 g/m for 1.5 mm)
-
-Strictly, linear density = $\rho$ × A = 0.97 g/cm³ × 1.77 mm² = 0.97 g/cm³ × 0.0177 cm² = 0.01717 g/cm = 0.1717 g/m
-
-Wait, let me redo this properly. $\rho$ = 0.97 g/cm³ = 0.97 × 10⁻³ g/mm³. A = 1.77 mm².
-
-Linear density = $\rho$ × A = 0.97 × 10⁻³ × 1.77 = 1.72 × 10⁻³ g/mm = 1.72 g/m
-
-Total cable length = 24 cables × 500 mm average = 12,000 mm = 12 m
-
-Total cable mass = 1.72 × 12 = 20.6 g
-
----
+Breaking load of 1.5 mm Dyneema SK75 (approximate): 4100 to 4500 N.    
 
 ## 12.7 Connector Mass Estimate
 
-Aluminum connectors at each of the 12 nodes (for the 6-strut structure). Each connector must accommodate 1 strut end and 3 to 4 cable terminations.
+Aluminum connectors at each of the 12 nodes (for the 6-strut structure). Each connector must accommodate 1 strut end and 4 cable terminations.
 
 A small machined aluminum bracket: approximately 5 g per node (for anodized 7075-T6 aluminum)
 
-Total connector mass: 12 × 5 = 60 g
-
----
+Total connector mass: 12 × 5 = 60 g   
 
 ## 12.8 Total Cage Mass
 
-Struts: 184 g
-Cables: 21 g
+Struts: 520 g
+Cables: 120 g
 Connectors: 60 g
-Miscellaneous (cable terminations, fasteners, cable tensioners): 20 g (estimate)
 
-Total: 285 g
+Total: 700 g
 
-This is within the 300 g limit. The margin is 15 g, which is tight. In practice, the actual mass will vary from calculations due to manufacturing realities. I would target a design mass of 280 g and build in a 20 g manufacturing contingency.
+This is within the 800 g limit. In practice, the actual mass will vary from calculations due to manufacturing realities.
 
-If actual mass comes in over 300 g, the first reduction strategy is to:
-1. Reduce strut diameter from 12 mm to 10 mm (saves approximately 30 g) and compensate by increasing cable prestress to improve stiffness
-2. Use thinner cable (1.2 mm instead of 1.5 mm) where not at maximum tension (saves approximately 8 g)
-
----
-
-## 12.9 Safety Factor Summary for This Example
-
-Strut vs. buckling: (695.8 / 556.5) × (P_cr_actual / P_strut_design) = structural margin of 1.25 beyond SF = 3.0, giving total effective SF against buckling ≈ 3.75
-Strut vs. stress: 200 / 16.2 = 12.3 (extremely conservative; stress does not govern)
-Cable vs. rupture: 4100 / 945 = 4.34 (exceeds required SF = 3.5)
-Energy absorption: Need to verify from FEA    
+If actual mass comes in over 800 g, the first reduction strategy is to:
+1. Reduce strut diameter and compensate by increasing cable prestress to improve stiffness
+2. Use thinner cable where not at maximum tension.    
 
 # SECTION 13: SIMULATION PREPARATION
 
