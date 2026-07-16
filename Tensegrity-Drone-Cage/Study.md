@@ -776,7 +776,7 @@ $\left|T_{\text{strut,prestress}}\right| + \left|T_{\text{strut,impact}}(L)\righ
 
 Rearranging the first condition:
 
-$T_{\text{cable,prestress}} \geq \max_{L}\left\{-T_{\text{cable,impact}}(L)\right\}$
+$T_{\text{cable,prestress}} \geq \max_{L} \left\{-T_{\text{cable,impact}}(L)\right\}$
 
 This gives the minimum required prestress. The maximum prestress is bounded by the buckling condition.
 
@@ -787,189 +787,171 @@ Select a prestress level typically at 1.5 to 2 times the minimum required prestr
 ## 8.1 Member Sizing Approach
 
 Member sizing follows this sequence:
-1. Determine the design force in each member from the load case analysis (Section 7).
+1. Determine the design force in each member from the load case analysis.
 2. For tension members (cables): size based on tensile stress limit and factor of safety.
-3. For compression members (struts): size based on both compressive stress limit and Euler buckling limit; the governing condition is the more restrictive.
-4. Check the mass of the sized members against your 300 g budget.
-5. Iterate if necessary.    
+3. For compression members (struts): size based on both compressive stress limit and Euler buckling limit.
+4. Check the mass of the sized members against the 800 g budget.    
 
 ## 8.2 Cable Sizing
 
-For a cable carrying tension force T with required safety factor SF_cable:
+For a cable carrying tension force $T$ with required safety factor $SF_{\text{cable}}$ the required minimum cable cross-sectional area is 
 
-The required minimum cable cross-sectional area is:
+$$
+A_{\text{cable}} \geq \frac{T \, SF_{\text{cable}}}{\sigma_{u,\text{cable}}}
+$$
 
-A_cable ≥ T × SF_cable / σ_u,cable
-
-where σ_u,cable is the ultimate tensile strength of the cable material.
+where $\sigma_{u,\text{cable}}$ is the ultimate tensile strength of the cable material.
 
 For UHMWPE (Dyneema SK75):
-σ_u = 3600 MPa = 3,600 N/mm²
+$\sigma_{u}$ = 3600 MPa
 
-For a design tension T = 500 N and SF = 3.0:
+For a design tension $T$ = 700 N and $SF$ = 3
 
-A_cable ≥ 500 × 3.0 / 3600 = 1500 / 3600 = 0.417 mm²
+$A_{\text{cable}} \geq \frac{700 \times 3}{3600} = 0.583 mm^2$
 
 The cable diameter from area:
 
-d = √(4 × A / π) = √(4 × 0.417 / π) = √(0.531) = 0.729 mm
+$d = \sqrt{\frac{4A}{\pi}} = 0.862\ mm$
 
 A commercially available cable of 1 mm diameter Dyneema has an area of 0.785 mm² and would satisfy this requirement with additional margin.
 
 Variables:
-- A_cable: required cable cross-sectional area (mm²)
-- T: design tension force (N)
-- SF_cable: safety factor for cable (dimensionless, typically 3.0 to 5.0 for dynamic loading)
-- σ_u,cable: ultimate tensile strength of cable material (MPa)
-- d: cable diameter (mm)
+- $A_{\text{cable}}$: required cable cross-sectional area (mm²)
+- $T$: design tension force (N)
+- $SF_{\text{cable}}$: safety factor for cable (typically 3 to 5 for dynamic loading)
+- $\sigma_{u,\text{cable}}$: ultimate tensile strength of cable material (MPa)
+- $d$: cable diameter (mm)
 
-The safety factor for cables is higher than for rods because cables fail without warning and because cable terminations (end fittings) introduce stress concentrations that reduce effective strength. Use SF = 3.0 for preliminary sizing, increasing to SF = 4.0 if cable terminations are not carefully engineered.
-
-Important: The rated breaking load for braided or twisted cables is given for straight pull. Bending at terminations, particularly sharp bends around small-radius pins, can reduce the effective strength by 30 to 50 percent. Your termination design must ensure bend radius exceeds the cable's minimum bend radius specification.
-
----
+The safety factor for cables is higher than for rods because cables fail without warning and because cable terminations (end fittings) introduce stress concentrations that reduce effective strength. $SF$ = 3 is used for preliminary sizing, increasing to $SF$ = 4 if cable terminations are not carefully managed.      
 
 ## 8.3 Rod Sizing
 
-Rods (struts) must satisfy two conditions independently:
+Struts must satisfy two conditions independently:
 
 **Condition 1: Compressive Stress**
 The compressive stress must not exceed the material's compressive strength:
 
-σ_compressive = P / A ≤ σ_c,allowable = σ_c,material / SF_compression
+$$
+\sigma_{\text{compressive}} = \frac{P}{A} \leq \sigma_{c,\text{allowable}} = \frac{\sigma_{c,\text{material}}}{SF_{\text{compression}}}
+$$
 
-For carbon fiber tube, the compressive strength σ_c is approximately 400 to 600 MPa depending on fiber orientation and resin system. Using 450 MPa and SF = 2.5:
+For carbon fiber tube, the compressive strength $\sigma_{c}$ is approximately 400 to 600 MPa depending on fiber orientation and resin system. Using 500 MPa and SF = 2:
 
-σ_c,allowable = 450 / 2.5 = 180 MPa
+$\sigma_{c,\text{allowable}}$ = 250 MPa
 
-For a design compressive load P = 200 N:
+For a design compressive load $P$ = 500 N:
 
-A_required ≥ P / σ_c,allowable = 200 / 180 = 1.11 mm²
+$A_{\text{required}} \geq \frac{P}{\sigma_{c,\text{allowable}}}$ = 2 mm²
 
 This is a very small area, easily satisfied by any commercial tube.
 
 **Condition 2: Euler Buckling**
 The critical buckling load must exceed the design load with the buckling safety factor:
 
-P_cr = π² × E × I / L² ≥ P × SF_buckling
+$$
+P_{\text{cr}} = \frac{\pi^2 E I}{L^2} \geq P \times SF_{\text{buckling}}
+$$
 
 Rearranging for the required second moment of area:
 
-I_required ≥ P × SF_buckling × L² / (π² × E)
+$$
+I_{\text{required}} \geq \frac{P \times SF_{\text{buckling}} \times L^2}{\pi^2 E}
+$$
 
-For carbon fiber tube, E = 70 GPa = 70,000 N/mm² (for a typical unidirectional wrapped tube; note this is much lower than the fiber modulus alone because the structure is a composite). For P = 200 N, SF_buckling = 3.0, L = 400 mm:
+For carbon fiber tube, $E$ = 70 GPa. For P = 500 N, SF_buckling = 3, L = 900 mm:
 
-I_required ≥ 200 × 3.0 × 400² / (π² × 70,000)
-I_required ≥ 200 × 3.0 × 160,000 / 690,000 (using π² ≈ 9.87, I approximate π² × 70,000 = 690,800)
-I_required ≥ 96,000,000 / 690,800
-I_required ≥ 139 mm⁴
+$I_{\text{required}} \geq $ 1760 mm⁴
 
-For a hollow circular tube of outer diameter D and inner diameter d:
+For a hollow circular tube of outer diameter $D$ and inner diameter $d$:
 
-I = π × (D⁴ - d⁴) / 64
+$I = \frac{\pi \left(D^4 - d^4\right)}{64}$
 
-For a tube with D = 8 mm and d = 6 mm (2 mm wall thickness, 1 mm on each side):
+For a tube with $D$ = 20 mm and $d$ = 18 mm:
 
-I = π × (8⁴ - 6⁴) / 64 = π × (4096 - 1296) / 64 = π × 2800 / 64 = 137.4 mm⁴
+$I$ = 2701 mm⁴
 
-This is just barely below the requirement of 139 mm⁴. Moving to D = 8 mm with d = 5 mm (1.5 mm wall):
-
-I = π × (4096 - 625) / 64 = π × 3471 / 64 = 170.2 mm⁴
-
-This satisfies the requirement. However, this increases the mass. You will iterate with actual commercial tube sizes (which come in standard diameters) to find the lightest tube that satisfies both conditions.
+This satisfies the requirement. However, this increases the mass. Now it has to be iterated with actual commercial tube sizes (which come in standard diameters) to find the lightest tube that satisfies both conditions.
 
 Variables:
-- P: design compressive load (N)
-- SF_buckling: safety factor against buckling (dimensionless, typically 2.5 to 3.5)
-- L: strut length (m or mm, consistent with E and I)
-- E: Young's modulus of strut material (MPa = N/mm²)
-- I: second moment of area of strut cross-section (mm⁴)
-- D: outer diameter (mm)
-- d: inner diameter (mm)
-
----
+- $P$: design compressive load
+- $SF_{\text{buckling}}$: safety factor against buckling 
+- $L$: strut length
+- $E$: Young's modulus of strut material 
+- $I$: second moment of area of strut cross-section 
+- $D$: outer diameter
+- $d$: inner diameter     
 
 ## 8.4 Buckling Calculation Assumptions and Validity
 
 The Euler formula assumes:
 1. The column is perfectly straight before loading. Real columns have imperfections.
 2. The load is perfectly axial. Real loads have eccentricities.
-3. The material is linearly elastic until buckling. True for carbon fiber at stresses below the first-ply failure stress.
-4. The ends are pinned (K = 1). For tensegrity struts connected to cables, this is a good approximation because the cable provides negligible rotational constraint.
+3. The material is linearly elastic until buckling.
+4. The ends are pinned (K = 1). For tensegrity struts connected to cables therefore valid because the cable provides negligible rotational constraint.
 
-To account for real-column imperfections, apply the Southwell correction or use the Perry-Robertson formula, which reduces the predicted buckling load by a factor that depends on the initial imperfection ratio. For preliminary design, use the Euler load divided by 1.2 to 1.5 as an empirical correction for imperfections:
+To account for real-column imperfections, use the Euler load divided by 1.2 to 1.5 as an correction for imperfections:
 
-P_cr,effective = P_cr,Euler / 1.3
+$P_{\text{cr,effective}} = \frac{P_{\text{cr,Euler}}}{1.3}$
 
-This is an additional implicit safety margin beyond the SF_buckling you have already applied. This double-counting is acceptable in preliminary design; you refine it in detailed analysis.
-
----
+This double-counting is acceptable in preliminary design; which will be refined in detailed analysis.   
 
 ## 8.5 Stress Calculations
 
-For a tube under combined axial compression P and bending moment M (which occurs if the load has any eccentricity or if the strut is not perfectly straight):
+For a tube under combined axial compression $P$ and bending moment $M$:
 
 The maximum stress at the outer fiber is:
 
-σ_max = P / A + M × c / I
+$\sigma_{\max} = \frac{P}{A} + \frac{Mc}{I}$
 
-where c = D/2 is the distance from the neutral axis to the outer fiber.
+where $c = \frac{D}{2}$is the distance from the neutral axis to the outer fiber.
 
-This is the interaction equation for combined loading. If either term dominates, you can simplify. For tensegrity struts in ideal configuration, M = 0 and the equation reduces to simple compression.
+For tensegrity struts in ideal configuration,$M$= 0 and the equation reduces to simple compression.
 
-However, during impact, the strut may be subjected to transverse forces from cable force changes. These create bending moments in addition to the axial force. Your FEA must capture this combined loading.
-
----
+However, during impact, the strut may be subjected to transverse forces from cable force changes. These create bending moments in addition to the axial force.   
 
 ## 8.6 Strain Calculations
 
-Strain ε is dimensionless (deformation per unit length):
+Strain $\varepsilon$ is dimensionless (deformation per unit length):
 
-ε = σ / E (Hooke's law, axial)
+$$
+\varepsilon = \frac{\sigma}{E}
+$$ (Hooke's law, axial)
 
-For a strut under compressive stress σ:
+For a strut under compressive stress $\sigma$:
 
-ε = σ / E
+$$
+\varepsilon = \frac{T}{A E_{\text{cable}}}
+$$
 
-At σ = 180 MPa (allowable compressive stress) and E = 70,000 MPa:
+At $\sigma$ = 250 MPa (allowable compressive stress) and $E$ = 70,000 MPa:
 
-ε = 180 / 70,000 = 0.00257 = 0.257%
+$\varepsilon$ = 0.00357
 
 This is the compressive strain at the allowable stress. The shortening of the strut is:
 
-δ = ε × L = 0.00257 × 400 = 1.03 mm
+$\delta = \varepsilon L$ = 0.00357 × 900 = 3.2 mm
 
-For a 400 mm strut at allowable stress, the shortening is approximately 1 mm. This is small and does not significantly change the geometry (an assumption you must verify for very long struts or very high loads).
+For a 900 mm strut at allowable stress, the shortening is approximately 3 mm. This is small and does not significantly change the geometry.
 
-For cables under tension T:
+For cables under tension $T$:
 
-ε = T / (A × E_cable)
+$\varepsilon = \frac{T}{A E_{\text{cable}}}$
 
-Dyneema has a very high modulus (approximately 110 to 135 GPa for SK75). The low elongation of Dyneema under load is an advantage for a tensegrity cage because it means the cable geometry changes little from the prestressed state, which simplifies analysis.
-
----
+Dyneema has a very high modulus (approximately 110 to 135 GPa for SK75). The low elongation of Dyneema under load is an advantage for a tensegrity cage because it means the cable geometry changes little from the prestressed state, which simplifies analysis.    
 
 ## 8.7 Safety Factor Selection
 
 Safety factors account for uncertainty in: load estimation, material strength variability, manufacturing imperfections, analysis model accuracy, and failure consequence severity.
 
-For your project, I recommend the following safety factor structure:
+- Strut compressive strength (yielding/fracture): SF = 2
 
-**Strut compressive strength (yielding/fracture): SF = 2.5**
-Justification: Carbon fiber has low material variability when well-manufactured, but the compressive strength of tubes is sensitive to manufacturing quality (fiber misalignment reduces compressive strength). A factor of 2.5 accounts for this.
+- Strut buckling: SF = 3
 
-**Strut buckling: SF = 3.0**
-Justification: Buckling is sensitive to imperfections and dynamic load amplification. The higher factor reflects this sensitivity. Note that for dynamic loads, the effective safety factor against buckling under impact is reduced because the load is applied rapidly and the strut may not have time to buckle before the peak is passed. However, for conservative preliminary design, treat impact loads as quasi-static.
+- Cable tensile strength: SF = 3
 
-**Cable tensile strength: SF = 3.5**
-Justification: Cable terminations introduce stress concentration, fatigue is a concern, and cable failure is sudden and non-repairable in the field. The higher factor provides confidence in field life.
+- Energy absorption capacity: SF = 2.0
 
-**Energy absorption capacity: SF = 2.0**
-Justification: You must be able to absorb twice the calculated design impact energy without exceeding elastic limits. This accounts for pilot errors, unexpected obstacle geometries, and estimation uncertainty in impact speed.
-
-**Transmitted force to drone body: SF = 1.5**
-Justification: The drone body failure force is well-characterized (you measure it), and the consequence of failure is loss of mission rather than injury, so a lower factor is acceptable here.
----
+- Transmitted force to drone body: SF = 1.5    
 
 # SECTION 9: MATERIAL SELECTION
 ## 9.1 Material Selection Framework
