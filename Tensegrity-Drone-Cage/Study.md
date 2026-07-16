@@ -1099,9 +1099,9 @@ Dyneema for tensile efficiency.
 
 # SECTION 10: TENSEGRITY-SPECIFIC ANALYSIS
 ## 10.1 Prestress Design
-The prestress level t₀ (the cable tension in the self-stressed rest state) is a design variable that controls the cage stiffness, stability, and impact response.
+The prestress level $t_{0,\min}$ (the cable tension in the self-stressed rest state) is the design variable that controls the cage stiffness, stability, and impact response.
 
-From Section 7.6, the minimum required prestress in any cable is:
+The minimum required prestress in any cable is:
 
 $t_{0,\min} \ge \max_{\text{all load cases}} \left\{ -\Delta t_{\text{cable, impact}} \right\}$
 
@@ -1109,15 +1109,15 @@ where $\Delta t$_cable,impact is the change in cable tension due to an impact lo
 
 The maximum allowed prestress is bounded by the strut buckling condition:
 
-t₀,max ≤ (P_cr - P_strut,impact) / (P_cr contribution per unit prestress)
+t_{0,\min},max ≤ (P_cr - P_strut,impact) / (P_cr contribution per unit prestress)
 
 In practice, for a preliminary design, you set the prestress level at a value that gives the cage its desired stiffness. The effective cage stiffness k_eff in the impact direction is related to the prestress level and the geometry of the cable network:
 
-k_eff ≈ (N_cables × t₀ × sin²(α)) / L_cable
+k_eff ≈ (N_cables × t_{0,\min} × sin²(α)) / L_cable
 
 where N_cables is the number of cables contributing to resistance in the impact direction, α is the angle each cable makes with the impact direction, and L_cable is the cable length.
 
-This is a geometric approximation that becomes more accurate as you add more cables. It tells you that higher prestress → higher cage stiffness → shorter contact duration → higher peak force. There is an optimal prestress level that minimizes peak transmitted force to the drone while keeping cables in tension. Finding this optimum requires parametric analysis in your simulation.
+This is a geometric approximation that becomes more accurate as you add more cables. It tells you that higher prestress - higher cage stiffness - shorter contact duration - higher peak force. There is an optimal prestress level that minimizes peak transmitted force to the drone while keeping cables in tension. Finding this optimum requires parametric analysis in your simulation.
 
 ---
 
@@ -1221,8 +1221,6 @@ You can verify your design by:
 
 If U_total < E_absorbed, the structure cannot absorb the required energy elastically and some member will reach its failure stress. You must either increase member sizes, increase the number of members, or accept plastic deformation.
 
----
-
 # SECTION 11: REASONABLE ENGINEERING ASSUMPTIONS
 
 ---
@@ -1307,26 +1305,11 @@ Check: 445 mm > 427 mm. Clearance = 18 mm remaining after maximum deformation. T
 
 **Step 2: Select tensegrity topology.**
 
-For a quadcopter with fourfold symmetry, I select a 6-strut tensegrity based on an expanded octahedron topology modified for a spherical cage form. This topology has:
-- 6 struts, each approximately 600 to 700 mm in length
-- 12 main cables (the octahedron edges)
-- 12 additional cables (the equatorial cross-bracing cables)
+For a quadcopter with fourfold symmetry, I select a 6-strut tensegrity based on an icosahedron topology modified for a spherical cage form. This topology has:
+- 6 struts, each approximately 900 mm in length
 - 24 cables total
 
-This topology provides approximately equilateral triangulation of the cage surface, which gives uniform contact point distribution. It has 4 nodes at the equator and 2 nodes at the top and bottom poles.
-
-However, a 6-strut spherical tensegrity has limited aerodynamic openness at the equator where the propellers are. I modify the topology to use a prismatic form with additional equatorial bracing:
-
-**Modified Cage Architecture:**
-- 8 nodes total: 4 at equatorial plane (at quadcopter arm tips) and 4 additional nodes at ±45° elevation
-- I increase to 12 nodes and 8 struts to improve structural redundancy and reduce individual strut loads, modifying to a denser topology
-- 24 main cables + 12 equatorial cables = 36 cables total
-
-This is a more complex structure but gives better protection and redundancy.
-
-For the purpose of this worked example, I will use the simpler 6-strut expanded octahedron to keep the mathematics tractable. In practice you would optimize the topology in software.
-
----
+This topology provides approximately equilateral triangulation of the cage surface, which gives uniform contact point distribution.
 
 ## 12.3 Impact Force Calculation
 
@@ -1512,7 +1495,7 @@ For 6 struts: 6 × 30.7 = 184 g
 
 From the load analysis, the maximum cable tension under impact load is:
 
-t_cable,max = t₀ (prestress) + $\Delta t$ (impact)
+t_cable,max = t_{0,\min} (prestress) + $\Delta t$ (impact)
 
 Estimate: The change in cable tension during impact is on the order of the impact force at the node distributed through the cable network. For a 6-strut tensegrity with 24 cables, the maximum tension change in any cable under a 1602 N impact is approximately:
 
@@ -1522,17 +1505,17 @@ For N_cables_active = 6 cables contributing to resistance in the impact directio
 
 $\Delta t$_cable_max ≈ 1602 / (6 × cos(45°)) = 1602 / (6 × 0.707) = 1602 / 4.24 = 378 N
 
-The prestress t₀ must be such that no cable goes slack on the far side. On the far side from the impact, the impact tends to reduce cable tension. In a symmetric structure, the reduction on the far side equals the increase on the near side (approximately). So:
+The prestress t_{0,\min} must be such that no cable goes slack on the far side. On the far side from the impact, the impact tends to reduce cable tension. In a symmetric structure, the reduction on the far side equals the increase on the near side (approximately). So:
 
-t₀,min = $\Delta t$_cable_max = 378 N
+t_{0,\min},min = $\Delta t$_cable_max = 378 N
 
 Set prestress at 1.5 × minimum:
 
-t₀ = 1.5 × 378 = 567 N
+t_{0,\min} = 1.5 × 378 = 567 N
 
 Maximum cable tension:
 
-t_cable,max = t₀ + $\Delta t$_cable_max = 567 + 378 = 945 N
+t_cable,max = t_{0,\min} + $\Delta t$_cable_max = 567 + 378 = 945 N
 
 Required cable area (using Dyneema SK75, σ_u = 3600 MPa, SF = 3.5):
 
@@ -1602,36 +1585,35 @@ Energy absorption: Need to verify from FEA
 # SECTION 13: SIMULATION PREPARATION
 ---
 ## 13.1 What to Validate with FEA
-Finite element analysis validates the assumptions made in your hand calculations. For a tensegrity cage, the key FEA validations are:
+Finite element analysis validates the assumptions made in hand calculations. For a tensegrity cage, the key FEA validations are:
 
-**Validation 1: Eigenvalue buckling analysis**
-Objective: Find the first buckling mode and confirm it occurs at a load higher than P_design × SF_buckling.
-Software: Any FEA package (ANSYS, Abaqus, NX Nastran) with beam and cable elements.
+1. **Eigenvalue buckling analysis**
+Objective: Find the first buckling mode and confirm it occurs at a load higher than $P_{\text{design}} \times SF_{\text{buckling}}$.
 Model: Beam elements for struts, truss or cable elements for cables, initial strain applied to cables to model prestress.
-Expected outcome: First buckling mode load ≥ P_design × 3.0, occurring in the strut that carries maximum compression.
+Expected outcome: First buckling mode load $\geq P_{\text{design}} \times 3$, occurring in the strut that carries maximum compression.
 
-**Validation 2: Static nonlinear analysis (prestress + external load)**
+2. **Static nonlinear analysis (prestress + external load)**
 Objective: Confirm that no cable goes slack and no strut exceeds allowable stress under each load case, accounting for geometric nonlinearity.
 Parameters to input: Prestress level (applied as initial strain in cables), external impact force as equivalent static load with load factor applied.
 Expected outcome: All cable forces positive (tension), all strut forces below allowable.
 
-**Validation 3: Modal analysis**
+3. **Modal analysis** {for the fine tuning later}
 Objective: Find cage natural frequencies and confirm separation from rotor frequencies.
 Model: Full cage with mass properties of drone lumped at center node.
 Expected outcome: First three natural frequencies plotted against rotor harmonics; confirm no frequencies coincide within ±20 percent.
 
-**Validation 4: Energy absorption verification**
-Objective: Confirm the cage can absorb E_absorbed = 12.24 J (from Section 12.3) elastically.
+4. **Energy absorption verification**
+Objective: Confirm the cage can absorb $E_{\text{absorbed}}$ = 7 J elastically.
 Method: Apply displacement to the impact node corresponding to $\delta_{\max}$ and integrate the force-displacement curve; area under the curve equals the strain energy stored.
-Expected outcome: Strain energy at $\delta_{\max}$ ≥ E_absorbed without any member failure.
----
+Expected outcome: Strain energy at $\delta_{\max} \geq E_{\text{absorbed}}$ without any member failure.    
+
 ## 13.2 Multibody Dynamics Simulation
 Multibody dynamics (MBD) simulation treats the drone as a rigid body and the cage as a flexible structure connected to it.
 
 Key parameters:
 - Drone mass and inertia tensor (from physical measurements)
 - Cage stiffness properties (from FEA)
-- Contact model between cage and wall (Hertzian contact or penalty method)
+- Contact model between cage and wall
 - Coefficient of restitution (initially assumed, validated by comparison with experiment)
 
 The MBD simulation predicts:
@@ -1640,40 +1622,35 @@ The MBD simulation predicts:
 - Cage deformation during impact
 - Rebound trajectory
 
-This is more accurate than the SDOF model used in hand calculations because it captures the spatial distribution of forces and the rotational dynamics of the drone during impact.
+This is more accurate than the SDOF model used in hand calculations because it captures the spatial distribution of forces and the rotational dynamics of the drone during impact.    
 
-Software tools: MSC Adams, Simpack, or even a custom Python simulation using a rigid-body dynamics library with a spring-damper contact model.
----
 ## 13.3 Explicit Impact Simulation
-Explicit time integration (as opposed to implicit) is used for very short, high-rate events like impact. Implicit FEA assumes quasi-static behavior; explicit FEA integrates the equations of motion forward in small time steps.
 
-For your cage impact:
+Explicit time integration is used for very short, high-rate events like impact. Implicit FEA assumes quasi-static behavior; explicit FEA integrates the equations of motion forward in small time steps.
+
+For cage impact:
 - The contact duration is approximately 30 ms
 - An explicit simulation with 10,000 time steps would use $\Delta t$ = 3 microseconds per step
 
 Key settings:
 - Element type: Beam elements for struts, truss elements for cables with tension-only flag
 - Contact definition: Surface-to-node contact between cage outer surface and rigid wall
-- Initial conditions: Cage impacting wall at v = 4 m/s
-- Output requests: Contact force, node displacements, element stresses, strain energy
-
-Software: Abaqus/Explicit, LS-DYNA, RADIOSS
+- Initial conditions: Cage impacting wall at v = 3 m/s
+- Output: Contact force, node displacements, element stresses, strain energy
 
 What to look for:
 - Peak contact force vs. hand calculation estimate (should agree within 30 percent)
 - Maximum cage deformation vs. clearance requirement (must be ≤ available clearance)
 - Member stress peaks vs. allowable (must include SF)
-- Cable tension vs. zero (flag any slack cable events)
----
+- Cable tension (flag any slack cable events)    
+
 ## 13.4 Parameters to Validate Against Physical Testing
-Before final design sign-off, conduct physical testing:
 
-**Drop test (Section 6.2 scenario):** Drop the caged drone from a defined height onto a steel curved surface (a section of 4-foot diameter steel pipe). Measure cage deformation (high-speed camera) and transmitted acceleration (IMU in the drone). Compare with simulation predictions.
+- **Drop test:** Drop the caged drone from a defined height onto a steel curved surface (a section of 4-foot diameter steel pipe). Measure cage deformation (high-speed camera) and transmitted acceleration (IMU in the drone). Compare with simulation predictions.
 
-**Wall impact test:** Propel the drone toward a wall at a defined speed using a controlled launch rig. Measure impact force with a load cell in the wall and transmitted acceleration with the drone IMU.
+- **Wall impact test:** Propel the drone toward a wall at a defined speed using a controlled launch rig. Measure impact force with a load cell in the wall and transmitted acceleration with the drone IMU.
 
-**Fatigue test:** Subject the cage to 20,000 impact cycles at 50 percent of the design impact energy (representing grazing contacts). Inspect for cable fraying, connector loosening, or strut damage.
----
+**Fatigue test:** Subject the cage to 20,000 impact cycles at 50 percent of the design impact energy (representing grazing contacts). Inspect for cable fraying, connector loosening, or strut damage. {not valid for the first order prototype}   
 
 # SECTION 14: ENGINEERING WORKFLOW
 
@@ -1756,76 +1733,55 @@ The complete mathematics to be done:
 5. Cage stiffness $k_{required}$ from energy balance
 6. Contact duration $\Delta t$ from stiffness
 7. Peak force $F_{peak}$ from impulse and contact duration
-8. Apply load factor → F_design
-9. Cage diameter from propeller geometry + clearance margin (including deformation = F_design / k_required)
-10. Equilibrium matrix for selected topology → member force distribution
+8. Apply load factor - $F_{design}$
+9. Cage diameter from propeller geometry + clearance margin including deformation = $\frac{F_{design}}{k_{required}}
+10. Equilibrium matrix for selected topology - member force distribution
 11. Member forces under prestress and impact loads
 12. Member sizing for strength and buckling
 13. Total mass check
-14. Natural frequency check (compare with rotor harmonics)
-15. Safety factor review for each failure mode
----
+14. Natural frequency check (compare with rotor harmonics) {not considered for this phase}
+15. Safety factor review for each failure mode    
+
 ## 14.3 Decision Tree
-At each stage, if you cannot meet a requirement, here is the decision tree:
+At each stage, if a requirement is unsatisfied, here is the decision tree:
 
 **Cannot meet mass budget:**
-→ First, reduce strut diameter (recalculate buckling)
-→ If buckling governs, increase number of struts (shorter struts buck at higher load)
-→ Reduce cable diameter (recalculate strength)
-→ If strength fails, increase number of cables per node (distribute tension)
-→ Consider lighter material (but CFRP and Dyneema are already near optimum)
+- First, reduce strut diameter (recalculate buckling)
+- Consider another geometry is this is unsatisfied with different number of struts and cables.
+- Consider lighter material (but CFRP and Dyneema are already near optimum)
 
 **Cannot meet clearance requirement:**
-→ Increase cage diameter (increases mass)
-→ Increase cage stiffness (increases peak force, which may exceed drone damage threshold)
-→ Both changes must be iterated simultaneously
+- Increase cage diameter (increases mass)
+- Increase cage stiffness (increases peak force, which may exceed drone damage threshold)
+- Both changes must be iterated simultaneously
 
 **Peak transmitted force exceeds drone damage threshold:**
-→ Reduce cage stiffness (longer contact duration, lower peak force)
-→ Increase cage diameter (same stiffness but drone center is further from wall, reducing the geometric amplification of force at the drone body)
-→ Add a compliant isolator between cage and drone (a secondary energy absorber)
-
-**Natural frequency conflict with rotor harmonics:**
-→ Change prestress level (alters geometric stiffness and therefore natural frequencies)
-→ Add localized mass at nodes to lower frequencies
-→ Modify topology to shift frequencies
+- Reduce cage stiffness (longer contact duration, lower peak force)
+- Increase cage diameter (same stiffness but drone center is further from wall, reducing the geometric amplification of force at the drone body)
+- Add a secondary energy absorber between cage and drone. 
 
 **Simulation shows cable slack:**
-→ Increase prestress level
-→ Verify that increased prestress does not violate strut buckling requirement
+- Increase prestress level
+- Verify that increased prestress does not violate strut buckling requirement
 
 **Simulation shows strut buckling before design load:**
-→ Increase strut diameter (increase I)
-→ Reduce strut length (split into shorter struts with intermediate nodes)
-→ Increase number of struts to reduce load per strut
----
-## 14.4 Common Mistakes
-**Mistake 1: Designing for static loads only.**
-Impact is a dynamic event. Static analysis at the impact force does not capture dynamic amplification, contact duration effects, or energy distribution. Always validate with dynamic analysis.
+- Increase strut diameter (increase I)
+- Rethink the geometry choice  
 
-**Mistake 2: Neglecting cable slack under asymmetric loading.**
-A cage that is stable under symmetric loading may have slack cables under oblique impact. Always check all load cases for cable slack.
+## 14.4 Mistakes to look out for
+- Mistake 1: Designing for static loads only.
 
-**Mistake 3: Using catalog fiber strength for composite tubes without reduction for compressive loading.**
-The axial tensile strength of CFRP is approximately 1500 MPa. The axial compressive strength is approximately 400 to 600 MPa, depending on the fiber architecture. Using the tensile value for compression problems is a 3× overestimate of capacity.
+- Mistake 2: Neglecting cable slack under asymmetric loading.
 
-**Mistake 4: Ignoring connector design.**
-Sized perfectly for member forces but not thinking about how to actually connect them. The node connectors are often the critical failure point. Design them with at least as much rigor as the members.
+- Mistake 3: Using catalog fiber strength for composite tubes without reduction for compressive loading.
 
-**Mistake 5: Assuming all energy is absorbed during impact.**
-The coefficient of restitution means the cage returns energy to the drone as rebound velocity. Designing for e = 0 (complete absorption) is overly conservative and can lead to an overbuilt, overweight cage.
+- Mistake 4: Ignoring connector design.
 
-**Mistake 6: Setting pretension by feel rather than calculation.**
-Pretension is a design variable that must be set quantitatively. Too little causes slack cables. Too much wastes your buckling margin. Calculate it and build in a mechanism to measure and set it precisely during assembly.
+- Mistake 5: Assuming all energy is absorbed during impact.
 
-**Mistake 7: Not accounting for the pipe geometry in contact analysis.**
-A flat wall and a cylindrical wall produce different contact geometries, different contact durations, and different force distributions on the cage. The cylindrical pipe wall contact is more localized (point contact rather than line contact), which concentrates forces.
+- Mistake 6: Setting pretension by feel rather than calculation.
 
-**Mistake 8: Overlooking fatigue at cable terminations.**
-Most cable failures in service occur at the terminations where bending is combined with tension. Ensure minimum bend radius is respected, use proper swaged terminations, and derate for fatigue.
----
 ## 14.5 Validation Strategy
-Your validation strategy has three levels:
 
 - **Level 1: Hand calculation verification**
 After each calculation, check the units of the results. 
@@ -1833,8 +1789,8 @@ Check if the magnitude is physically reasonable.
 Check energy balances (energy in = energy out + energy absorbed). 
 Check equilibrium (sum of forces at every node = 0). 
 
-**Level 2: Simulation validation against hand calculations**
-Build your FEA model and run it under the same loading as your hand calculations. The results should agree within 10 to 20 percent for simple load cases. If they differ by more, find the source: is it model setup, boundary conditions, material properties, or a genuine error in one of the two approaches?
+- **Level 2: Simulation validation against hand calculations**
+Build FEA model and run it under the same loading as hand calculations. The results should agree within 10 to 20 percent for simple load cases. If they differ by more, find the source; is it model setup, boundary conditions, material properties, or a genuine error in one of the two approaches?
 
-**Level 3: Physical test validation against simulation**
-Conduct the tests described in Section 13.4. Compare test data with simulation predictions. Acceptable agreement is within 20 to 30 percent for peak forces (due to variability in test conditions and material properties). If the test fails at a lower load than predicted, investigate the failure mode, update your model, and revise the design.
+- **Level 3: Physical test validation against simulation**
+Conduct the tests. Compare test data with simulation predictions. Acceptable agreement is within 20 to 30 percent for peak forces (due to variability in test conditions and material properties). If the test fails at a lower load than predicted, investigate the failure mode, update model, and revise the design.
