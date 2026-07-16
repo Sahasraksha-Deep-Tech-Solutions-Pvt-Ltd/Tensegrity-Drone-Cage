@@ -955,51 +955,36 @@ Safety factors account for uncertainty in: load estimation, material strength va
 
 # SECTION 9: MATERIAL SELECTION
 ## 9.1 Material Selection Framework
-The material selection is to be doen for two completely different parts of the cage:
+The material selection is to be done for two completely different parts of the cage:
 - The struts
 - The strings
 
-These have opposite requirements. 
 Struts must resist compression and buckling; high modulus and compressive strength are primary. 
 Cables must resist tension; high tensile strength and low mass are primary.
 
 The key design variables for material comparison in a mass-constrained structure are specific strength and specific stiffness:
 
-Specific strength = σ_u / $\rho$ (strength per unit density, units: N·m/kg = m²/s²)
-Specific stiffness = E / $\rho$ (stiffness per unit density)
+$\text{Specific strength} = \frac{\sigma_u}{\rho}$
+$\text{Specific stiffness} = \frac{E}{\rho}$ 
 
-where $\rho$ is material density.
-
-These allow you to compare materials fairly on a per-unit-mass basis.
-
----
+where $\rho$ is material density.   
 
 ## 9.2 Carbon Fiber (for Struts)
 
 Carbon fiber reinforced polymer (CFRP) composite is the primary structural material for high-performance drone cages.
 
-Typical properties for a medium-modulus unidirectional CFRP tube:
-- Density: 1.55 g/cm³ (much less than aluminum at 2.70)
-- Young's Modulus (axial): 100 to 150 GPa (fiber-dominated)
-- Tensile strength (axial): 1500 to 2000 MPa
+Typical properties:
+- Density: 1.6 g/cm³
+- Young's Modulus (axial): 70 GPa
+- Tensile strength (axial): 1200 MPa
 - Compressive strength (axial): 400 to 700 MPa (lower due to fiber micro-buckling)
-- Specific stiffness: E/$\rho$ ≈ 65 to 100 GPa/(g/cm³)
+- Specific stiffness: $\frac{E}{\rho} \approz$ 43.75GPa/(g/cm³)
 
-The tube form is most practical. Commercial 3K and 6K wound carbon fiber tubes are available in standard diameters from 5 mm to 20 mm with various wall thicknesses.
-
+The tube form is most practical. 
 Limitations:
 - Compressive strength is more variable than tensile strength and depends heavily on the winding angle and resin quality
 - Carbon fiber is notch-sensitive; any cut, scratch, or impact damage can significantly reduce strength
-- Joints between carbon fiber and metal fittings require careful design to avoid galvanic corrosion and to manage the stress concentration at the interface
 - Carbon fiber is brittle; it does not yield before fracture. Failure is sudden.
-
-Specific properties calculation example: For a CFRP tube with E = 120 GPa and $\rho$ = 1.55 g/cm³ = 1550 kg/m³:
-
-Specific stiffness = 120 × 10⁹ / 1550 = 77.4 × 10⁶ m²/s² = 77.4 MN·m/kg
-
-This is approximately 4 times that of steel and 3 times that of aluminum.
-
----
 
 ## 9.3 Aluminum (for Struts or Connectors)
 
@@ -1014,11 +999,9 @@ Properties:
 
 Aluminum is much heavier than CFRP for the same stiffness. However, it has several advantages: machinability (easy to make precise connectors), ductility (does not fail catastrophically in overload, it deforms), availability, and repairability.
 
-For your cage struts, aluminum is not competitive with carbon fiber on a specific stiffness or specific strength basis. However, aluminum is the correct choice for connectors: the small, geometrically complex end fittings where cables attach to struts. These parts have complex stress states that are difficult to realize in carbon fiber but straightforward to machine in aluminum.
+Aluminum is the correct choice for connectors: the small, geometrically complex end fittings where cables attach to struts. These parts have complex stress states that are difficult to realize in carbon fiber but straightforward to machine in aluminum.
 
 Anodized 7075-T6 aluminum provides good corrosion resistance in the pipeline environment.
-
----
 
 ## 9.4 Titanium (Grade 5, Ti-6Al-4V)
 
@@ -1028,13 +1011,11 @@ Properties:
 - Tensile strength: 950 MPa
 - Specific stiffness: 114 / 4.43 = 25.7 GPa/(g/cm³)
 
-Titanium has similar specific stiffness to aluminum but much higher specific strength. It also has excellent corrosion resistance and fatigue performance.
+Titanium has similar specific stiffness to aluminum but much higher specific strength. It also has excellent corrosion resistance and fatigue performance. It is also insanely heavy.
 
-For cage struts, titanium is competitive with aluminum but not with CFRP. Its primary application in your cage would be for highly loaded connectors where aluminum is not strong enough, or for springs and pretension adjustment hardware.
+Its primary application in cage would be for highly loaded connectors where aluminum is not strong enough, or for springs and pretension adjustment hardware.
 
 Cost: Titanium is expensive, approximately 5 to 10 times the material cost of aluminum. For research hardware, this is acceptable. For production hardware, it pushes cost significantly.
-
----
 
 ## 9.5 Fiberglass (as an Alternative to CFRP)
 
@@ -1044,13 +1025,9 @@ Properties:
 - Tensile strength: 400 to 900 MPa
 - Specific stiffness: 20 to 25 GPa/(g/cm³) (much lower than CFRP)
 
-Fiberglass is significantly inferior to carbon fiber in specific stiffness. For the same buckling resistance, a fiberglass strut must have a much larger second moment of area, which means a larger diameter and more mass.
+Fiberglass is significantly inferior to carbon fiber in specific stiffness.
 
-Fiberglass does have one useful property for your application: it is not electrically conductive. In an environment with electronic sensors, carbon fiber can potentially cause electromagnetic interference due to its conductivity. Fiberglass eliminates this concern.
-
-However, for a mass-constrained cage design, fiberglass will likely not satisfy the structural requirements within the 300 g budget. Use CFRP for structural members.
-
----
+For a mass-constrained cage design, fiberglass will likely not satisfy the structural requirements within the 800 g budget.   
 
 ## 9.6 UHMWPE (Dyneema) Cables
 
@@ -1076,58 +1053,49 @@ Disadvantages:
 - Difficult to splice or terminate without special equipment; requires proper swaged or molded end fittings
 - Poor performance in sharp bending at terminations (stress concentration greatly reduces effective strength)
 
-For termination, the industry standard is spliced loops (covered by a thimble) or injection-molded end fittings. Avoid mechanical crimping of Dyneema without proper dies and tooling; incorrect crimping is a common cause of premature failure.
-
----
-
 ## 9.7 Kevlar Cables
 
-Kevlar (aramid fiber, DuPont) is another high-performance cable material.
+Kevlar is another high-performance cable material.
 
 Properties:
 - Density: 1.44 g/cm³
 - Young's Modulus: 70 to 125 GPa
-- Tensile strength: 2800 to 3600 MPa (fiber); cable form is lower due to lay and construction
+- Tensile strength: 2800 to 3600 MPa (fiber)
 - Specific strength: approximately 2000 kN·m/kg
 
 Kevlar vs. Dyneema trade-off:
-Dyneema is lighter and stronger per unit mass. Kevlar has better resistance to cutting and abrasion (it is the material in body armor). In a pipeline environment where cables may contact sharp pipe features or weld rings, Kevlar's abrasion resistance is a meaningful advantage.
-
-However, Kevlar absorbs moisture and degrades in UV light. For inside a pipeline, moisture absorption is a concern over long service life. Moisture absorption reduces tensile strength by approximately 5 percent, which is modest.
+Dyneema is lighter and stronger per unit mass. Kevlar has better resistance to cutting and abrasion.
 
 The recommendation: Use Dyneema for primary load-carrying cables where weight is critical. Consider Kevlar for cables in locations where abrasion contact with pipe wall features is likely.
 
----
-
 ## 9.8 Trade Study Matrix
 
-For strut material selection, compare using specific stiffness (because buckling is governed by E/$\rho$) and specific compressive strength:
+For strut material selection, compared using specific stiffness and specific compressive strength:
 
-Material | $\rho$ (g/cm³) | E (GPa) | E/$\rho$ (GPa·cm³/g) | σ_c (MPa) | σ_c/$\rho$
-CFRP tube | 1.55 | 120 | 77.4 | 500 | 323
-Al 7075-T6 | 2.80 | 71 | 25.4 | 500 | 179
-Ti-6Al-4V | 4.43 | 114 | 25.7 | 880 | 199
-Fiberglass | 1.90 | 25 | 13.2 | 300 | 158
+| Material | $\rho$ (g/cm³) | $E$ (GPa) | $\frac{E}{\rho}$ (GPa·cm³/g) | $\sigma_{c}$ (MPa) | $\frac{\sigma_{c}}{\rho}$ |
+|---|---|---|---|---|---|
+| CFRP tube | 1.55 | 120 | 77.4 | 500 | 323 |
+| Al 7075-T6 | 2.80 | 71 | 25.4 | 500 | 179 |
+| Ti-6Al-4V | 4.43 | 114 | 25.7 | 880 | 199 |
+| Fiberglass | 1.90 | 25 | 13.2 | 300 | 158 |
 
-CFRP is the clear winner for strut material. The only reason to deviate is cost, repairability, or manufacturing complexity.
+CFRP for strut material. 
 
-For cable material selection, compare using specific tensile strength:
+For cable material selection, compared using specific tensile strength:
 
-Material | $\rho$ (g/cm³) | σ_u (MPa) | σ_u/$\rho$ (MPa·cm³/g)
-Dyneema SK75 | 0.97 | 3600 | 3711
-Kevlar 49 | 1.44 | 2800 | 1944
-PBO (Zylon) | 1.54 | 5800 | 3766
-Steel 1×19 | 7.80 | 1600 | 205
+| Material | $\rho$ (g/cm³) | $\sigma_{u}$ (MPa) | $\frac{\sigma_{c}}{\rho}$ |
+|---|---|---|---|
+| Dyneema SK75 | 0.97 | 3600 | 3711 |
+| Kevlar 49 | 1.44 | 2800 | 1944 |
+| PBO (Zylon) | 1.54 | 5800 | 3766 |
+| Steel 1×19 | 7.80 | 1600 | 205 |
 
-Dyneema is the clear winner for tensile efficiency. PBO (Zylon) is marginally better in specific strength but is very expensive and degrades rapidly in UV light (irrelevant inside a pipe) and moisture, which is relevant.
+Dyneema for tensile efficiency.
 
 **Final material selection:**
 - Struts: Medium-modulus carbon fiber tube (standard wound CFRP tube)
 - Cables: Dyneema SK75 braided cord
-- Connectors: Anodized aluminum 7075-T6
-- Pretension adjustment hardware: Stainless steel barrel adjusters or aluminum turnbuckles
-
----
+- Connectors: Anodized aluminum 7075-T6  
 
 # SECTION 10: TENSEGRITY-SPECIFIC ANALYSIS
 ## 10.1 Prestress Design
